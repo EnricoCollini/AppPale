@@ -1,1 +1,72 @@
 # AppPale
+
+Generatore di schede di allenamento in palestra **senza LLM**: regole e tabelle tratte dai documenti di specifica (metodologie, generatore, enfasi su zone prioritarie), con una componente casuale controllata da `seed` per avere varietà a parità di input.
+
+## Avvio rapido
+
+```bash
+pip install -r requirements.txt
+python backend/app.py          # API + interfaccia su http://localhost:5000
+python -m pytest backend/tests # 113 test
+python backend/scripts/demo.py --giorni 4 --esperienza intermedio --zone glutei --sport corsa --settimane 8
+```
+
+## Cosa fa
+
+1. **Questionario iniziale**: sesso, età, altezza, peso, stile di vita (sedentario/attivo), esperienza (principiante → avanzato), giorni a settimana, minuti per seduta, obiettivo, metodologia/split preferita, modello di progressione, sport praticati (facoltativo), zone da migliorare (facoltativo).
+2. **Piano da 4, 8 o 12 settimane** in blocchi da 4: split scelto con l'albero decisionale, slot per schema motorio, volume per muscolo in serie frazionarie (1 primario, 0,5 secondario), rampa di volume, RIR che scende nel blocco, settimana di scarico secondo il livello, carichi in kg stimati da peso corporeo/livello/sesso e proiettati settimana per settimana.
+3. **Scelta esercizi pesata**: il database è stato ridotto da 351 a **125 esercizi comuni** (`backend/scripts/build_curated_db.py`), ognuno con una `popolarita` 1-10 che fa da probabilità di scelta, corretta da livello, ruolo, enfasi, sport, varietà e sicurezza.
+4. **Alternative per ogni esercizio** ("macchina occupata?"), con almeno un attrezzo diverso.
+5. **Analisi del volume** per gruppo muscolare e per settimana (target, MRV, frequenza), rapporti trazioni/spinte, orizzontale/verticale, ginocchio/anca, durata stimata, RIR medio e tonnellaggio stimato.
+6. **Modifiche**: "non mi piace" (escluso e sostituito ovunque), rigenera, scegli tu, aggiungi o togli esercizi; l'analisi si ricalcola.
+7. **Continuazione**: rimandi il piano concluso con il diario (kg, ripetizioni, RIR) e il motore genera il ciclo successivo tenendo le ancore, ruotando ciò che è in stallo o non gradito, aggiornando volume, carichi (e1RM dal diario), livello e zone prioritarie.
+
+## API
+
+Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
+
+| Metodo | Percorso | Corpo | Cosa fa |
+| --- | --- | --- | --- |
+| GET | `/api/opzioni` | | Valori ammessi per il questionario |
+| GET | `/api/esercizi?q=&schema=&distretto=` | | Ricerca nel database |
+| POST | `/api/piani/genera` | `{profilo, settimane, seed?}` | Modalità 1: nuovo piano |
+| POST | `/api/piani/continua` | `{piano, settimane, seed?, modifiche_profilo?}` | Modalità 2: ciclo successivo |
+| POST | `/api/piani/sostituisci` | `{piano, slot_id, esercizio_id?, motivo}` | `motivo`: `rigenera` \| `non_mi_piace` \| `scelta` |
+| POST | `/api/piani/aggiungi` | `{piano, seduta_id, esercizio_id, serie?}` | Aggiunge un esercizio a una seduta |
+| POST | `/api/piani/rimuovi` | `{piano, slot_id}` | Toglie un esercizio |
+| POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
+| POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |
+
+Formato del diario su ogni esercizio del piano:
+
+```json
+"log": [{"settimana": 1, "serie": [{"kg": 60, "ripetizioni": 8, "rir": 2}]}],
+"gradimento": "non_mi_piace"
+```
+
+(accettato anche `{"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7], "rir": 2}`).
+
+## Struttura
+
+```
+backend/
+  app.py                  API Flask + serve il frontend
+  data/esercizi.json      database curato (generato)
+  data/raw/               database completo originale
+  generator/
+    config.py             tabelle e parametri, con riferimento alle sezioni delle specifiche
+    profile.py            validazione del questionario e derivati (livello, BMI, zone ammesse)
+    templates.py          template di seduta e scelta dello split
+    selection.py          scelta pesata degli esercizi e alternative
+    planner.py            pipeline di generazione, bilanciamento del volume, progressione
+    loads.py              e1RM, carichi, arrotondamenti
+    analysis.py           analisi del volume e dei rapporti
+    continuation.py       modalità continuazione
+    edits.py              modifiche al piano
+    simulate.py           diario simulato per le prove
+  scripts/                build del database curato, demo da terminale
+  tests/
+frontend/                 HTML/CSS/JS senza dipendenze
+```
+
+I numeri marcati `[P]` in `config.py` sono scelte progettuali da tarare sui dati reali, come indicato nelle specifiche.

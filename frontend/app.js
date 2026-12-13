@@ -1,0 +1,523 @@
+// AppPale - frontend minimo per provare le API del generatore.
+// Nessuna dipendenza: il piano vive nel browser (localStorage) e viene
+// rimandato al backend per modifiche e per il ciclo successivo.
+
+const API = "/api";
+const STORAGE_KEY = "apppale.piano";
+
+const state = {
+  opzioni: null,
+  piano: null,
+  bloccoAttivo: 0,
+  settimanaAnalisi: 1,
+  settimanaLog: 1,
+  diario: false,
+  dialog: null, // {modo: "scegli"|"aggiungi", slotId?, sedutaId?, schema?, distretto?}
+};
+
+// ---------------------------------------------------------------- utilità
+const $ = (sel) => document.querySelector(sel);
+
+function h(tag, attrs = {}, ...children) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v === null || v === undefined || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else if (k === "html") el.innerHTML = v; // usato solo con stringhe costanti
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of children.flat()) {
+    if (c === null || c === undefined || c === false) continue;
+    el.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+
+function toast(msg, ms = 3500) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.hidden = true), ms);
+}
+
+async function api(path, body) {
+  const opts = body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) };
+  const res = await fetch(API + path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) {
+    const det = Array.isArray(data.dettagli) ? "\n• " + data.dettagli.join("\n• ") : "";
+    throw new Error((data.errore || `Errore ${res.status}`) + det);
+  }
+  return data;
+}
+
+async function conCaricamento(fn) {
+  document.body.classList.add("loading");
+  try {
+    return await fn();
+  } catch (e) {
+    toast(e.message, 6000);
+    throw e;
+  } finally {
+    document.body.classList.remove("loading");
+  }
+}
+
+function salvaPiano(piano) {
+  state.piano = piano;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(piano));
+  } catch (_) { /* quota piena: si continua in memoria */ }
+  $("#btn-scarica").disabled = !piano;
+}
+
+// ------------------------------------------------------------ onboarding
+function riempiOpzioni(o) {
+  const fill = (sel, items) => {
+    sel.innerHTML = "";
+    for (const it of items) sel.append(h("option", { value: it.id }, it.nome));
+  };
+  fill($("#sel-obiettivo"), o.obiettivi);
+  $("#sel-obiettivo").value = "ibrido";
+  fill($("#sel-metodologia"), o.metodologie.map((m) => ({ id: m.id, nome: m.id === "auto" ? m.nome : `${m.nome} (${m.giorni.join("/")} gg)` })));
+  fill($("#sel-progressione"), o.modelli_progressione);
+
+  const chips = (cont, items, name) => {
+    cont.innerHTML = "";
+    for (const it of items) {
+      const c = h("span", { class: "chip", "data-name": name, "data-id": it.id }, it.nome);
+      c.addEventListener("click", () => c.classList.toggle("on"));
+      cont.append(c);
+    }
+  };
+  chips($("#chips-sport"), o.sport, "sport");
+  chips($("#chips-zone"), o.zone, "zone_prioritarie");
+}
+
+function leggiProfilo() {
+  const f = new FormData($("#form-profilo"));
+  const p = {};
+  for (const [k, v] of f.entries()) p[k] = v;
+  for (const k of ["eta", "giorni", "durata_seduta_min"]) p[k] = parseInt(p[k], 10);
+  for (const k of ["altezza_cm", "peso_kg"]) p[k] = parseFloat(p[k]);
+  p.sport = [...document.querySelectorAll('.chip.on[data-name="sport"]')].map((c) => c.dataset.id);
+  p.zone_prioritarie = [...document.querySelectorAll('.chip.on[data-name="zone_prioritarie"]')].map((c) => c.dataset.id);
+  const settimane = parseInt(p.settimane, 10);
+  const seed = p.seed ? parseInt(p.seed, 10) : null;
+  delete p.settimane;
+  delete p.seed;
+  return { profilo: p, settimane, seed };
+}
+
+function impostaProfilo(p) {
+  const form = $("#form-profilo");
+  for (const [k, v] of Object.entries(p || {})) {
+    const el = form.elements[k];
+    if (el && typeof v !== "object") el.value = v;
+  }
+  document.querySelectorAll(".chip").forEach((c) => {
+    const lista = p[c.dataset.name] || [];
+    c.classList.toggle("on", lista.includes(c.dataset.id));
+  });
+}
+
+async function onGenera(ev) {
+  ev.preventDefault();
+  $("#errori-profilo").hidden = true;
+  const body = leggiProfilo();
+  try {
+    const piano = await conCaricamento(() => api("/piani/genera", body));
+    state.bloccoAttivo = 0;
+    salvaPiano(piano);
+    mostraPiano();
+  } catch (e) {
+    const box = $("#errori-profilo");
+    box.textContent = e.message;
+    box.hidden = false;
+  }
+}
+
+// ------------------------------------------------------------------ piano
+function mostraProfilo() {
+  $("#vista-profilo").hidden = false;
+  $("#vista-piano").hidden = true;
+}
+
+function mostraPiano() {
+  if (!state.piano) return mostraProfilo();
+  $("#vista-profilo").hidden = true;
+  $("#vista-piano").hidden = false;
+  renderHeader();
+  renderContinuita();
+  renderTabs();
+  renderSelettoriSettimana();
+  renderSedute();
+  renderAnalisi();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function renderHeader() {
+  const p = state.piano;
+  const par = p.parametri;
+  const prof = p.profilo;
+  const box = $("#piano-header");
+  box.innerHTML = "";
+  const nomeSport = (id) => (state.opzioni?.sport.find((s) => s.id === id) || { nome: id }).nome;
+  const nomeZona = (id) => (state.opzioni?.zone.find((s) => s.id === id) || { nome: id }).nome;
+  box.append(
+    h("div", { class: "row-between" },
+      h("h1", {}, `Piano di ${par.settimane} settimane · ${par.split_nome}`),
+      h("button", { class: "ghost", onclick: () => { impostaProfilo(prof); mostraProfilo(); } }, "Modifica profilo"),
+    ),
+    h("div", { class: "badges" },
+      h("span", { class: "badge" }, `Livello ${par.livello_nome}`),
+      h("span", { class: "badge" }, par.obiettivo_nome),
+      h("span", { class: "badge" }, `${par.giorni_pesi} sedute/settimana`),
+      h("span", { class: "badge" }, par.modello_progressione_nome),
+      ...par.zone_prioritarie.map((z) => h("span", { class: "badge" }, `Priorità: ${nomeZona(z)} (${par.intensita_enfasi})`)),
+      ...par.sport.map((s) => h("span", { class: "badge grey" }, `Sport: ${nomeSport(s)}`)),
+      h("span", { class: "badge grey" }, `${prof.sesso === "F" ? "Donna" : "Uomo"}, ${prof.eta} anni, ${prof.peso_kg} kg, BMI ${prof.derivati.bmi}`),
+      h("span", { class: "badge grey", title: "Rigenerando con lo stesso seed e gli stessi input ottieni lo stesso piano" }, `seed ${p.generazione.seed}`),
+      p.generazione.modalita === "continuazione" ? h("span", { class: "badge" }, `Continuazione · ciclo ${p.storico.cicli_completati + 1}`) : null,
+    ),
+  );
+  const avvisi = [...(p.avvisi || []), ...(par.note_sport || [])];
+  if (avvisi.length) box.append(h("ul", { class: "avvisi" }, avvisi.map((a) => h("li", {}, a))));
+}
+
+function renderContinuita() {
+  const c = state.piano.continuita;
+  const box = $("#piano-continuita");
+  box.innerHTML = "";
+  box.hidden = !c;
+  if (!c) return;
+  const variazioni = Object.entries(c.variazioni_volume || {});
+  box.append(
+    h("h2", {}, "Cosa è cambiato rispetto al ciclo precedente"),
+    h("p", { class: "muted small" }, `Aderenza ${Math.round(c.aderenza * 100)}% (${c.sedute_eseguite}/${c.sedute_pianificate} sedute registrate) · livello precedente: ${c.livello_precedente}`),
+    variazioni.length
+      ? h("p", { class: "small" }, "Volume iniziale: " + variazioni.map(([g, d]) => `${state.opzioni?.gruppi[g] || g} ${d > 0 ? "+" : ""}${d}`).join(", "))
+      : null,
+    h("div", { class: "table-wrap" },
+      h("table", {},
+        h("thead", {}, h("tr", {}, h("th", {}, "Esercizio"), h("th", {}, "Esito"), h("th", {}, "Decisione"), h("th", {}, "Motivo"))),
+        h("tbody", {}, c.decisioni.map((d) => h("tr", {}, h("td", {}, d.esercizio), h("td", {}, d.stato.replace("_", " ")), h("td", {}, d.decisione), h("td", { class: "muted" }, d.motivo)))),
+      ),
+    ),
+  );
+}
+
+function renderTabs() {
+  const nav = $("#tabs-blocchi");
+  nav.innerHTML = "";
+  state.piano.blocchi.forEach((b, i) => {
+    const w = b.settimane;
+    nav.append(
+      h("button", {
+        class: "tab" + (i === state.bloccoAttivo ? " on" : ""),
+        onclick: () => {
+          state.bloccoAttivo = i;
+          state.settimanaLog = w[0].settimana;
+          state.settimanaAnalisi = w[0].settimana;
+          renderTabs();
+          renderSelettoriSettimana();
+          renderSedute();
+          renderAnalisi();
+        },
+      }, `Blocco ${b.indice} · sett. ${w[0].settimana}-${w[w.length - 1].settimana} · ${b.fase}`),
+    );
+  });
+}
+
+function renderSelettoriSettimana() {
+  const blocco = state.piano.blocchi[state.bloccoAttivo];
+  const tutte = state.piano.analisi.settimane;
+  const selLog = $("#sel-settimana-log");
+  selLog.innerHTML = "";
+  for (const w of blocco.settimane) selLog.append(h("option", { value: w.settimana }, `${w.settimana}${w.tipo === "scarico" ? " (scarico)" : ""}`));
+  if (!blocco.settimane.some((w) => w.settimana === state.settimanaLog)) state.settimanaLog = blocco.settimane[0].settimana;
+  selLog.value = state.settimanaLog;
+
+  const selA = $("#sel-settimana-analisi");
+  selA.innerHTML = "";
+  for (const w of tutte) selA.append(h("option", { value: w.settimana }, `${w.settimana} · blocco ${w.blocco}${w.tipo === "scarico" ? " (scarico)" : ""}`));
+  if (!tutte.some((w) => w.settimana === state.settimanaAnalisi)) state.settimanaAnalisi = tutte[0].settimana;
+  selA.value = state.settimanaAnalisi;
+}
+
+function formatoSerie(ex, w) {
+  const r = ex.ripetizioni;
+  const unita = r.unita === "ripetizioni" ? "" : r.unita === "secondi" ? " s" : " m";
+  return `${w.serie}×${r.min}-${r.max}${unita}`;
+}
+
+function renderSedute() {
+  const cont = $("#sedute");
+  cont.innerHTML = "";
+  const blocco = state.piano.blocchi[state.bloccoAttivo];
+  for (const s of blocco.sedute) {
+    const head = h("tr", {},
+      h("th", {}, "Esercizio"),
+      h("th", {}, "Rec."),
+      ...blocco.settimane.map((w) => h("th", {}, `Sett. ${w.settimana}${w.tipo === "scarico" ? " ↓" : ""}`)),
+      h("th", {}, ""),
+    );
+    const rows = s.esercizi.map((ex) => rigaEsercizio(ex, blocco));
+    cont.append(
+      h("div", { class: "card seduta" },
+        h("h2", {}, h("span", {}, `${s.giorno} · ${s.nome}`), h("small", {}, `~${s.durata_stimata_min} min · ${s.esercizi.length} esercizi`)),
+        h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, head), h("tbody", {}, rows))),
+        h("div", { class: "actions" }, h("button", { class: "ghost mini", onclick: () => apriDialog({ modo: "aggiungi", sedutaId: s.seduta_id }) }, "+ Aggiungi esercizio")),
+      ),
+    );
+  }
+}
+
+function rigaEsercizio(ex, blocco) {
+  const e = ex.esercizio;
+  const nomeCell = h("td", {},
+    h("div", {},
+      h("span", { class: "ex-name" }, e.nome),
+      h("span", { class: "ruolo " + (ex.ruolo === "principale" ? "principale" : "") }, ex.ruolo),
+      ex.prioritario ? h("span", { class: "ruolo prio" }, "priorità") : null,
+      ex.aggiunto_da_utente ? h("span", { class: "ruolo" }, "tua scelta") : null,
+    ),
+    h("div", { class: "ex-meta" }, [e.attrezzatura.join(", "), ex.nota_carico, ex.e1rm_kg ? `e1RM ${ex.fonte_carico === "storico" ? "dal diario" : "stimato"} ${ex.e1rm_kg} kg` : null].filter(Boolean).join(" · ")),
+    ex.alternative?.length
+      ? h("div", { class: "alt" }, "Macchina occupata? ", ex.alternative.map((a) =>
+          h("button", { class: "ghost", title: a.attrezzatura.join(", "), onclick: () => sostituisci(ex.slot_id, a.id, "scelta") }, a.nome)))
+      : null,
+    h("details", { class: "cue" }, h("summary", {}, "Tecnica e progressione"),
+      h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione))),
+    state.diario ? campiDiario(ex, blocco) : null,
+  );
+  const settimane = ex.settimane.map((w) =>
+    h("td", { class: "week" + (w.tipo === "scarico" ? " scarico" : "") },
+      formatoSerie(ex, w), " ", h("span", { class: "muted" }, `RIR ${w.rir}`),
+      w.carico_kg ? h("span", { class: "kg" }, `${w.carico_kg} kg`) : null),
+  );
+  const azioni = h("td", {},
+    h("div", { class: "ex-actions" },
+      h("button", { class: "mini", title: "Proponi un altro esercizio", onclick: () => sostituisci(ex.slot_id, null, "rigenera") }, "↻"),
+      h("button", { class: "mini", title: "Non mi piace: escludilo e sostituiscilo ovunque", onclick: () => sostituisci(ex.slot_id, null, "non_mi_piace") }, "👎"),
+      h("button", { class: "mini", title: "Scegli tu l'esercizio", onclick: () => apriDialog({ modo: "scegli", slotId: ex.slot_id, schema: ex.schema, distretto: ex.distretto }) }, "☰"),
+      h("button", { class: "mini", title: "Togli dal piano", onclick: () => rimuovi(ex.slot_id) }, "✕"),
+    ),
+  );
+  return h("tr", {}, nomeCell, h("td", { class: "muted" }, `${ex.recupero_sec}s`), ...settimane, azioni);
+}
+
+function campiDiario(ex, blocco) {
+  const sett = state.settimanaLog;
+  ex.log = ex.log || [];
+  const voce = ex.log.find((v) => v.settimana === sett) || {};
+  const prima = (voce.serie || [])[0] || {};
+  const pres = ex.settimane.find((w) => w.settimana === sett) || {};
+  const kg = h("input", { type: "number", step: "0.5", placeholder: pres.carico_kg ? `${pres.carico_kg} kg` : "kg", value: prima.kg ?? "" });
+  const rip = h("input", { class: "rip", type: "text", placeholder: "rip. es. 10,9,8", value: (voce.serie || []).map((s) => s.ripetizioni).join(",") });
+  const rir = h("input", { type: "number", min: 0, max: 5, placeholder: "RIR", value: prima.rir ?? "" });
+  const salva = () => {
+    const ripetizioni = rip.value.split(/[,\s]+/).map((x) => parseInt(x, 10)).filter((x) => !isNaN(x));
+    ex.log = ex.log.filter((v) => v.settimana !== sett);
+    if (ripetizioni.length) {
+      const k = kg.value === "" ? null : parseFloat(kg.value);
+      const r = rir.value === "" ? null : parseInt(rir.value, 10);
+      ex.log.push({ settimana: sett, serie: ripetizioni.map((x) => ({ kg: k, ripetizioni: x, rir: r })) });
+    }
+    salvaPiano(state.piano);
+  };
+  for (const el of [kg, rip, rir]) el.addEventListener("change", salva);
+  return h("div", { class: "log-inputs", title: `Diario settimana ${sett}` }, kg, rip, rir);
+}
+
+// --------------------------------------------------------------- analisi
+function renderAnalisi() {
+  const an = state.piano.analisi;
+  $("#legenda-volume").textContent = an.legenda.serie + ". " + an.legenda.frequenza + ".";
+  const w = an.settimane.find((x) => x.settimana === state.settimanaAnalisi) || an.settimane[0];
+  const box = $("#analisi-volume");
+  box.innerHTML = "";
+  const maxScala = Math.max(...w.gruppi.map((g) => Math.max(g.serie, g.mrv || 0, g.target || 0)), 10);
+  box.append(h("div", { class: "vol-row info" }, h("strong", {}, "Gruppo"), h("span", {}, "Serie frazionarie (linea nera = target, rossa = MRV)"), h("span", {}, "serie / target"), h("span", { class: "freq" }, "freq.")));
+  for (const g of w.gruppi) {
+    const stato = g.stato || "info";
+    const bar = h("div", { class: "bar" }, h("div", { class: "fill " + stato, style: `width:${(g.serie / maxScala) * 100}%` }));
+    if (g.target) bar.append(h("div", { class: "target", style: `left:${(g.target / maxScala) * 100}%` }));
+    if (g.mrv) bar.append(h("div", { class: "mrv", style: `left:${(g.mrv / maxScala) * 100}%` }));
+    box.append(
+      h("div", { class: "vol-row" + (g.target === undefined ? " info" : "") },
+        h("span", {}, g.nome, g.tier && g.tier !== "standard" ? h("span", { class: "ruolo" + (g.tier === "prioritario" ? " prio" : "") }, g.tier) : null),
+        bar,
+        h("span", {}, g.target ? `${g.serie} / ${g.target}` : `${g.serie}`),
+        h("span", { class: "freq muted" }, `${g.frequenza}×`),
+      ),
+    );
+  }
+  box.append(h("p", { class: "muted small" }, `Settimana ${w.settimana} (${w.tipo}): ${w.serie_totali} serie totali, RIR medio ${w.rir_medio}. Sedute: ` +
+    w.sedute.map((s) => `${s.seduta} ${s.serie} serie ~${s.durata_min}'`).join(" · ")));
+
+  // andamento
+  const and = $("#analisi-andamento");
+  and.innerHTML = "";
+  const gruppiPrincipali = an.settimane[0].gruppi.filter((g) => g.target !== undefined);
+  and.append(h("div", { class: "table-wrap" }, h("table", {},
+    h("thead", {}, h("tr", {}, h("th", {}, "Sett."), h("th", {}, "Tipo"), h("th", {}, "Serie tot."), h("th", {}, "RIR medio"), h("th", {}, "Tonnellaggio stimato"),
+      ...gruppiPrincipali.map((g) => h("th", { title: g.nome }, g.nome.split(" ")[0])))),
+    h("tbody", {}, an.settimane.map((s) => h("tr", {},
+      h("td", {}, s.settimana), h("td", {}, s.tipo), h("td", {}, s.serie_totali), h("td", {}, s.rir_medio), h("td", {}, `${s.tonnellaggio_stimato_kg.toLocaleString("it-IT")} kg`),
+      ...s.gruppi.filter((g) => g.target !== undefined).map((g) => h("td", { title: g.target ? `target ${g.target}` : "scarico" }, g.serie)),
+    ))),
+  )));
+
+  const rap = $("#analisi-rapporti");
+  rap.innerHTML = "";
+  for (const b of an.blocchi) {
+    const r = b.rapporti;
+    rap.append(h("p", { class: "small" },
+      h("strong", {}, `Blocco ${b.blocco} (${b.fase}): `),
+      `trazioni/spinte ${r.push_pull ?? "-"} · orizzontale/verticale ${r.orizzontale_verticale ?? "-"} · ginocchio/anca ${r.squat_hinge ?? "-"}`,
+      r.schemi_mancanti.length ? ` · schemi mancanti: ${r.schemi_mancanti.join(", ")}` : "",
+    ));
+  }
+  if (an.avvisi.length) rap.append(h("ul", { class: "avvisi" }, an.avvisi.map((a) => h("li", {}, a))));
+}
+
+// ---------------------------------------------------------------- azioni
+async function sostituisci(slotId, esercizioId, motivo) {
+  const piano = await conCaricamento(() => api("/piani/sostituisci", { piano: state.piano, slot_id: slotId, esercizio_id: esercizioId, motivo }));
+  salvaPiano(piano);
+  renderSedute();
+  renderAnalisi();
+  toast(motivo === "non_mi_piace" ? "Escluso e sostituito in tutto il piano" : "Esercizio aggiornato");
+}
+
+async function rimuovi(slotId) {
+  const piano = await conCaricamento(() => api("/piani/rimuovi", { piano: state.piano, slot_id: slotId }));
+  salvaPiano(piano);
+  renderSedute();
+  renderAnalisi();
+  toast("Esercizio rimosso: controlla l'analisi del volume");
+}
+
+async function aggiungi(sedutaId, esercizioId) {
+  const piano = await conCaricamento(() => api("/piani/aggiungi", { piano: state.piano, seduta_id: sedutaId, esercizio_id: esercizioId, serie: 3 }));
+  salvaPiano(piano);
+  renderSedute();
+  renderAnalisi();
+  toast("Esercizio aggiunto");
+}
+
+// dialog di scelta
+let cercaTimer = null;
+function apriDialog(cfg) {
+  state.dialog = cfg;
+  $("#dlg-titolo").textContent = cfg.modo === "aggiungi" ? "Aggiungi un esercizio alla seduta" : "Scegli l'esercizio per questo slot";
+  $("#dlg-cerca").value = "";
+  cercaEsercizi();
+  $("#dlg-esercizi").showModal();
+  $("#dlg-cerca").focus();
+}
+
+async function cercaEsercizi() {
+  const cfg = state.dialog;
+  const params = new URLSearchParams({ q: $("#dlg-cerca").value });
+  if (cfg.modo === "scegli") {
+    params.set("schema", cfg.schema);
+    if (cfg.distretto) params.set("distretto", cfg.distretto);
+  }
+  const data = await api("/esercizi?" + params.toString());
+  const esclusi = new Set(state.piano.profilo.esercizi_esclusi || []);
+  const ul = $("#dlg-risultati");
+  ul.innerHTML = "";
+  for (const e of data.esercizi.filter((x) => !esclusi.has(x.id))) {
+    ul.append(h("li", {
+      onclick: async () => {
+        $("#dlg-esercizi").close();
+        if (cfg.modo === "aggiungi") await aggiungi(cfg.sedutaId, e.id);
+        else await sostituisci(cfg.slotId, e.id, "scelta");
+      },
+    }, h("span", {}, e.nome), h("span", { class: "muted small" }, `${e.schema === "isolamento" ? e.distretto : e.schema} · ${e.attrezzatura[0]} · liv. ${e.livello}`)));
+  }
+  if (!ul.children.length) ul.append(h("li", { class: "muted" }, "Nessun esercizio trovato"));
+}
+
+async function continua() {
+  const settimane = parseInt($("#sel-settimane-cont").value, 10);
+  const nLog = state.piano.blocchi.flatMap((b) => b.sedute.flatMap((s) => s.esercizi)).filter((e) => (e.log || []).length).length;
+  if (!nLog) toast("Il diario è vuoto: il motore assume che il ciclo sia andato come pianificato", 5000);
+  const piano = await conCaricamento(() => api("/piani/continua", { piano: state.piano, settimane }));
+  state.bloccoAttivo = 0;
+  salvaPiano(piano);
+  mostraPiano();
+}
+
+async function simula() {
+  const piano = await conCaricamento(() => api("/piani/simula-log", { piano: state.piano, seed: Math.floor(Math.random() * 1e6) }));
+  salvaPiano(piano);
+  state.diario = true;
+  $("#chk-diario").checked = true;
+  renderSedute();
+  toast("Diario simulato: alcuni esercizi progrediscono, altri sono in stallo, uno è segnato come non gradito");
+}
+
+function scarica() {
+  const blob = new Blob([JSON.stringify(state.piano, null, 2)], { type: "application/json" });
+  const a = h("a", { href: URL.createObjectURL(blob), download: `piano-${state.piano.id.slice(0, 8)}.json` });
+  document.body.append(a);
+  a.click();
+  a.remove();
+}
+
+async function carica(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  try {
+    const piano = JSON.parse(await file.text());
+    if (!piano.blocchi || !piano.profilo) throw new Error("Il file non sembra un piano generato da AppPale");
+    piano.analisi = await api("/piani/analizza", { piano });
+    state.bloccoAttivo = 0;
+    salvaPiano(piano);
+    mostraPiano();
+    toast("Piano caricato. Compila il diario o genera subito il ciclo successivo.");
+  } catch (e) {
+    toast(e.message, 6000);
+  } finally {
+    ev.target.value = "";
+  }
+}
+
+// ------------------------------------------------------------------ avvio
+async function init() {
+  $("#form-profilo").addEventListener("submit", onGenera);
+  $("#btn-nuovo").addEventListener("click", mostraProfilo);
+  $("#btn-scarica").addEventListener("click", scarica);
+  $("#file-carica").addEventListener("change", carica);
+  $("#btn-continua").addEventListener("click", continua);
+  $("#btn-simula").addEventListener("click", simula);
+  $("#chk-diario").addEventListener("change", (e) => { state.diario = e.target.checked; renderSedute(); });
+  $("#sel-settimana-log").addEventListener("change", (e) => { state.settimanaLog = parseInt(e.target.value, 10); renderSedute(); });
+  $("#sel-settimana-analisi").addEventListener("change", (e) => { state.settimanaAnalisi = parseInt(e.target.value, 10); renderAnalisi(); });
+  $("#dlg-cerca").addEventListener("input", () => { clearTimeout(cercaTimer); cercaTimer = setTimeout(cercaEsercizi, 200); });
+
+  try {
+    state.opzioni = await api("/opzioni");
+    riempiOpzioni(state.opzioni);
+  } catch (e) {
+    toast("Backend non raggiungibile: avvia python backend/app.py", 8000);
+    return;
+  }
+  const salvato = localStorage.getItem(STORAGE_KEY);
+  if (salvato) {
+    try {
+      salvaPiano(JSON.parse(salvato));
+      impostaProfilo(state.piano.profilo);
+      mostraPiano();
+    } catch (_) {
+      localStorage.removeItem(STORAGE_KEY);
+    }
+  }
+}
+
+init();

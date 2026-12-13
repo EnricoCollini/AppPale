@@ -1,0 +1,171 @@
+"""Test del motore: modalità "nuova" e invarianti del piano."""
+
+import itertools
+from collections import Counter
+
+import pytest
+
+from generator import genera_piano
+from generator.config import SCHEMI_PRINCIPALI
+from generator.db import get_db
+from generator.profile import ProfileError
+
+BASE = {"sesso": "M", "eta": 30, "altezza_cm": 178, "peso_kg": 75, "stile_vita": "attivo"}
+
+
+def esercizi(piano, blocco=None):
+    blocchi = piano["blocchi"] if blocco is None else [piano["blocchi"][blocco]]
+    return [ex for b in blocchi for s in b["sedute"] for ex in s["esercizi"]]
+
+
+def senza_id(piano):
+    p = dict(piano)
+    p.pop("id")
+    p.pop("creato_il")
+    return p
+
+
+MATRICE = list(
+    itertools.product(
+        [2, 3, 4, 5, 6],
+        ["principiante", "novizio", "intermedio", "avanzato"],
+        ["ipertrofia", "ibrido", "forza", "salute"],
+    )
+)
+
+
+@pytest.mark.parametrize("giorni,esperienza,obiettivo", MATRICE)
+def test_invarianti_matrice(giorni, esperienza, obiettivo):
+    piano = genera_piano({**BASE, "giorni": giorni, "esperienza": esperienza, "obiettivo": obiettivo}, 8, seed=giorni * 7)
+    assert len(piano["blocchi"]) == 2
+    livello = piano["parametri"]["livello"]
+    for b in piano["blocchi"]:
+        assert len(b["settimane"]) == 4
+        schemi = {ex["schema"] for s in b["sedute"] for ex in s["esercizi"]}
+        # V8: tutti gli schemi principali presenti ogni settimana
+        assert set(SCHEMI_PRINCIPALI) <= schemi, set(SCHEMI_PRINCIPALI) - schemi
+        for s in b["sedute"]:
+            assert s["esercizi"], "seduta vuota"
+            ids = [ex["esercizio"]["id"] for ex in s["esercizi"]]
+            assert len(ids) == len(set(ids)), "esercizio ripetuto nella stessa seduta"
+            if livello == 1:
+                assert len(s["esercizi"]) <= 6  # V11
+            for ex in s["esercizi"]:
+                assert len(ex["settimane"]) == 4
+                assert all(w["serie"] >= 1 for w in ex["settimane"])
+                e = get_db().get(ex["esercizio"]["id"])
+                assert e["livello"] <= livello + 1
+    # nessun gruppo oltre 10 serie frazionarie per seduta nella prima settimana [GEN 2.3]
+    for s in piano["analisi"]["settimane"][0]["sedute"]:
+        assert not s["gruppi_oltre_tetto"], s
+
+
+def test_stesso_seed_stesso_piano():
+    prof = {**BASE, "giorni": 4, "esperienza": "intermedio"}
+    a = genera_piano(prof, 12, seed=42)
+    b = genera_piano(prof, 12, seed=42)
+    assert senza_id(a) == senza_id(b)
+
+
+def test_seed_diversi_danno_varieta():
+    prof = {**BASE, "giorni": 4, "esperienza": "intermedio"}
+    insiemi = [frozenset(ex["esercizio"]["id"] for ex in esercizi(genera_piano(prof, 4, seed=s))) for s in range(6)]
+    assert len(set(insiemi)) >= 5
+
+
+def test_esercizi_popolari_piu_frequenti():
+    """La lat machine (popolarità 10) esce più spesso del pulldown alla macchina (5)."""
+    c = Counter()
+    for s in range(60):
+        piano = genera_piano({**BASE, "giorni": 3, "esperienza": "novizio"}, 4, seed=s)
+        c.update(ex["esercizio"]["id"] for ex in esercizi(piano) if ex["schema"] == "pull_verticale")
+    assert c["lat_pulldown"] > c["machine_pulldown"]
+
+
+def test_scarico_dimezza_serie_e_alza_rir():
+    piano = genera_piano({**BASE, "giorni": 4, "esperienza": "intermedio"}, 4, seed=1)
+    for ex in esercizi(piano):
+        carico, scarico = ex["settimane"][2], ex["settimane"][3]
+        assert scarico["tipo"] == "scarico"
+        assert scarico["serie"] <= max(1, -(-carico["serie"] // 2))
+        assert scarico["rir"] == 4
+
+
+def test_principiante_senza_scarico_in_4_settimane_e_rir_alto():
+    piano = genera_piano({**BASE, "giorni": 3, "esperienza": "principiante"}, 4, seed=1)
+    for ex in esercizi(piano):
+        assert all(w["tipo"] == "carico" for w in ex["settimane"])
+        assert all(w["rir"] >= 2 for w in ex["settimane"])
+
+
+def test_carichi_crescono_nel_blocco():
+    piano = genera_piano({**BASE, "giorni": 4, "esperienza": "novizio"}, 4, seed=3)
+    for ex in esercizi(piano):
+        kg = [w["carico_kg"] for w in ex["settimane"] if w["tipo"] == "carico" and w["carico_kg"]]
+        assert kg == sorted(kg)
+
+
+def test_zona_prioritaria_aumenta_volume():
+    prof = {**BASE, "giorni": 4, "esperienza": "intermedio"}
+    base = genera_piano(prof, 4, seed=5)
+    prio = genera_piano({**prof, "zone_prioritarie": ["braccia"]}, 4, seed=5)
+
+    def vol(p, g):
+        return next(r["serie"] for r in p["analisi"]["settimane"][0]["gruppi"] if r["gruppo"] == g)
+
+    assert vol(prio, "bicipiti") > vol(base, "bicipiti")
+    assert vol(prio, "tricipiti") > vol(base, "tricipiti")
+    assert prio["parametri"]["target_volume"]["bicipiti"]["tier"] == "prioritario"
+
+
+def test_limite_zone_prioritarie_principiante():
+    piano = genera_piano({**BASE, "giorni": 3, "esperienza": "principiante", "zone_prioritarie": ["glutei", "braccia"]}, 4, seed=1)
+    assert piano["parametri"]["zone_prioritarie"] == ["glutei"]
+    assert any("in coda" in a for a in piano["avvisi"])
+
+
+def test_sport_aggiunge_volume_mirato():
+    prof = {**BASE, "giorni": 4, "esperienza": "novizio"}
+    corsa = genera_piano({**prof, "sport": ["corsa"]}, 4, seed=2)
+    t = corsa["parametri"]["target_volume"]
+    assert t["femorali"]["tier"] == "sport" and t["femorali"]["sport"] == 2
+    assert corsa["parametri"]["note_sport"]
+
+
+def test_esercizi_esclusi_mai_presenti():
+    escl = ["barbell_bench_press", "lat_pulldown", "leg_press", "back_squat_high_bar"]
+    for s in range(10):
+        piano = genera_piano({**BASE, "giorni": 4, "esperienza": "intermedio", "esercizi_esclusi": escl}, 8, seed=s)
+        assert not {ex["esercizio"]["id"] for ex in esercizi(piano)} & set(escl)
+
+
+def test_alternative_proposte():
+    piano = genera_piano({**BASE, "giorni": 3, "esperienza": "novizio"}, 4, seed=9)
+    for ex in esercizi(piano):
+        if ex["ruolo"] in ("principale", "secondario"):
+            assert ex["alternative"], ex["esercizio"]["id"]
+            assert ex["esercizio"]["id"] not in {a["id"] for a in ex["alternative"]}
+
+
+def test_blocchi_successivi_ruotano_accessori_ma_tengono_principali():
+    piano = genera_piano({**BASE, "giorni": 4, "esperienza": "intermedio"}, 12, seed=11)
+    b1, b2 = piano["blocchi"][0], piano["blocchi"][1]
+    princ1 = [ex["esercizio"]["id"] for s in b1["sedute"] for ex in s["esercizi"] if ex["ruolo"] == "principale"]
+    princ2 = [ex["esercizio"]["id"] for s in b2["sedute"] for ex in s["esercizi"] if ex["ruolo"] == "principale"]
+    assert princ1 == princ2
+    tutti1 = {ex["esercizio"]["id"] for ex in esercizi(piano, 0)}
+    tutti2 = {ex["esercizio"]["id"] for ex in esercizi(piano, 1)}
+    assert tutti1 != tutti2
+
+
+def test_profilo_invalido():
+    with pytest.raises(ProfileError):
+        genera_piano({**BASE, "giorni": 9}, 4)
+    with pytest.raises(ValueError):
+        genera_piano({**BASE, "giorni": 3}, 5)
+
+
+def test_giorni_oltre_il_massimo_per_livello():
+    piano = genera_piano({**BASE, "giorni": 6, "esperienza": "principiante"}, 4, seed=1)
+    assert piano["parametri"]["giorni_pesi"] == 4
+    assert len(piano["blocchi"][0]["sedute"]) == 4

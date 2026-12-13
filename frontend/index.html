@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppPale · Generatore di schede</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AppPale <span>generatore di schede</span></div>
+    <div class="topbar-actions">
+      <button type="button" class="ghost" id="btn-nuovo">Nuovo profilo</button>
+      <label class="ghost file-btn">Carica JSON<input type="file" id="file-carica" accept="application/json,.json" hidden></label>
+      <button type="button" class="ghost" id="btn-scarica" disabled>Scarica JSON</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================= Onboarding ======================= -->
+    <section id="vista-profilo" class="card">
+      <h1>Conosciamoci</h1>
+      <p class="muted">Rispondi a qualche domanda: il motore sceglie split, esercizi, volume e carichi con regole fisse e un pizzico di casualità.</p>
+      <form id="form-profilo">
+        <fieldset>
+          <legend>Chi sei</legend>
+          <div class="grid">
+            <label>Sesso
+              <select name="sesso"><option value="M">Uomo</option><option value="F">Donna</option></select>
+            </label>
+            <label>Età <input type="number" name="eta" min="14" max="90" value="30" required></label>
+            <label>Altezza (cm) <input type="number" name="altezza_cm" min="120" max="230" value="178" required></label>
+            <label>Peso (kg) <input type="number" name="peso_kg" min="35" max="250" step="0.5" value="75" required></label>
+            <label>Stile di vita
+              <select name="stile_vita"><option value="attivo">Attivo</option><option value="sedentario">Sedentario</option></select>
+            </label>
+            <label>Esperienza in palestra
+              <select name="esperienza">
+                <option value="principiante">Principiante (meno di 6 mesi)</option>
+                <option value="novizio">Novizio (6-18 mesi)</option>
+                <option value="intermedio">Intermedio (1,5-4 anni)</option>
+                <option value="avanzato">Avanzato (oltre 4 anni)</option>
+              </select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Come ti alleni</legend>
+          <div class="grid">
+            <label>Giorni a settimana
+              <select name="giorni"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option></select>
+            </label>
+            <label>Minuti per seduta <input type="number" name="durata_seduta_min" min="30" max="150" step="5" value="60"></label>
+            <label>Obiettivo <select name="obiettivo" id="sel-obiettivo"></select></label>
+            <label>Metodologia preferita <select name="metodologia" id="sel-metodologia"></select></label>
+            <label>Progressione <select name="modello_progressione" id="sel-progressione"></select></label>
+            <label>Durata del piano
+              <select name="settimane"><option value="4">4 settimane</option><option value="8" selected>8 settimane</option><option value="12">12 settimane</option></select>
+            </label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Altri sport (facoltativo)</legend>
+          <p class="muted small">Il programma aggiunge lavoro di supporto ai muscoli usati nello sport e al core.</p>
+          <div class="chips" id="chips-sport"></div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Zone da migliorare (facoltativo)</legend>
+          <p class="muted small">Più volume e frequenza sulle zone scelte, senza togliere nessuno schema. Il numero massimo dipende da livello, giorni e minuti.</p>
+          <div class="chips" id="chips-zone"></div>
+          <label class="inline">Intensità dell'enfasi
+            <select name="intensita_enfasi"><option value="moderata">Moderata</option><option value="forte">Forte</option></select>
+          </label>
+        </fieldset>
+
+        <details class="advanced">
+          <summary>Opzioni avanzate</summary>
+          <label class="inline">Seed (stessi input + stesso seed = stesso piano) <input type="number" name="seed" placeholder="casuale"></label>
+        </details>
+
+        <div class="actions">
+          <button type="submit" class="primary" id="btn-genera">Genera la scheda</button>
+        </div>
+        <div id="errori-profilo" class="error" hidden></div>
+      </form>
+    </section>
+
+    <!-- ======================= Piano ======================= -->
+    <section id="vista-piano" hidden>
+      <div class="card" id="piano-header"></div>
+      <div class="card" id="piano-continuita" hidden></div>
+
+      <nav class="tabs" id="tabs-blocchi"></nav>
+
+      <div class="toolbar card">
+        <div>
+          <strong>Diario</strong>
+          <label class="inline">settimana <select id="sel-settimana-log"></select></label>
+          <label class="switch"><input type="checkbox" id="chk-diario"> mostra i campi per registrare kg, ripetizioni e RIR</label>
+        </div>
+      </div>
+
+      <div id="sedute"></div>
+
+      <div class="card">
+        <h2>Analisi del volume</h2>
+        <p class="muted small" id="legenda-volume"></p>
+        <div class="row-between">
+          <label class="inline">Settimana <select id="sel-settimana-analisi"></select></label>
+          <div class="legend">
+            <span class="dot ok"></span>in target
+            <span class="dot sotto"></span>sotto
+            <span class="dot sopra"></span>sopra
+            <span class="dot oltre_mrv"></span>oltre MRV
+          </div>
+        </div>
+        <div id="analisi-volume"></div>
+        <h3>Andamento settimana per settimana</h3>
+        <div id="analisi-andamento"></div>
+        <h3>Rapporti tra schemi</h3>
+        <div id="analisi-rapporti"></div>
+      </div>
+
+      <div class="card">
+        <h2>Ciclo successivo</h2>
+        <p class="muted">Finito il mesociclo, rimanda il piano con il diario compilato: il motore tiene le ancore, ruota ciò che è in stallo o ti annoia, aggiorna volume e carichi.</p>
+        <div class="row">
+          <label class="inline">Nuovo ciclo di
+            <select id="sel-settimane-cont"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select> settimane
+          </label>
+          <button type="button" class="ghost" id="btn-simula">Simula un diario (demo)</button>
+          <button type="button" class="primary" id="btn-continua">Genera il ciclo successivo</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- dialog di ricerca esercizi -->
+  <dialog id="dlg-esercizi">
+    <form method="dialog" class="dlg">
+      <h3 id="dlg-titolo">Scegli un esercizio</h3>
+      <input type="search" id="dlg-cerca" placeholder="Cerca per nome…" autocomplete="off">
+      <ul id="dlg-risultati"></ul>
+      <div class="actions"><button value="annulla" class="ghost">Chiudi</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
