@@ -119,3 +119,14 @@ def scheda_breve(e: dict) -> dict:
         "schema": e["schema"],
         "distretto": e.get("distretto"),
     }
+
+
+def scheda_piano(e: dict) -> dict:
+    """Esercizio come appare nel piano: scheda breve, indicazioni tecniche e
+    contributo ai gruppi muscolari (per contare le serie per muscolo dal diario)."""
+    return {
+        **scheda_breve(e),
+        "cue_tecnici": e.get("cue_tecnici", []),
+        "controindicazioni": e.get("controindicazioni", []),
+        "gruppi": {g: c for g, c in e.get("contributi", {}).items() if c > 0},
+    }

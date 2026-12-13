@@ -343,11 +343,17 @@ function campiDiario(ex, blocco) {
       serie.push({ kg: kg.value === "" ? ultimoKg : parseFloat(kg.value), ripetizioni: parseInt(rip.value, 10) });
     }
     ex.log = ex.log.filter((v) => v.settimana !== sett);
-    if (serie.length) ex.log.push({ settimana: sett, serie });
+    // la data (se registrata dall'app sul telefono) resta
+    if (serie.length) ex.log.push(voce.data ? { settimana: sett, data: voce.data, serie } : { settimana: sett, serie });
     salvaPiano(state.piano);
     renderGrafico();
   };
   const box = h("div", { class: "log-sets", title: `Diario settimana ${sett}: kg e ${unita} per ogni serie` });
+  const mem = memoriaEsercizi(state.piano)[ex.esercizio.id];
+  if (mem && mem.ultime_serie.length) {
+    const testo = mem.ultime_serie.map((x) => (x.kg ? `${x.kg}×${x.ripetizioni}` : `${x.ripetizioni}`)).join(", ");
+    box.append(h("div", { class: "muted small" }, `Ultime serie: ${testo}${mem.e1rm_kg ? ` · e1RM ${mem.e1rm_kg} kg` : ""}`));
+  }
   righe.forEach(({ kg, rip }, i) => {
     kg.addEventListener("change", salva);
     rip.addEventListener("change", salva);
@@ -424,6 +430,38 @@ function serieDiario(voce) {
   const rip = Array.isArray(voce.ripetizioni) ? voce.ripetizioni : [voce.ripetizioni];
   const kg = Array.isArray(voce.kg) ? voce.kg : rip.map(() => voce.kg);
   return rip.map((r, i) => ({ kg: kg[Math.min(i, kg.length - 1)], ripetizioni: r }));
+}
+
+// Memoria per esercizio: ultime 3 serie (storico dei cicli precedenti + diario) ed
+// e1RM dell'ultima seduta. Stessa regola di backend/generator/diario.py e dell'app.
+const RIR_ASSUNTO = 1;
+function e1rmSerie(x) {
+  const kg = parseFloat(x.kg), r = parseInt(x.ripetizioni, 10);
+  if (!(kg > 0) || !(r > 0)) return null;
+  const rir = x.rir === undefined || x.rir === null ? RIR_ASSUNTO : parseInt(x.rir, 10);
+  return r + rir > 15 ? null : kg * (1 + (r + rir) / 30);
+}
+
+function memoriaEsercizi(piano, n = 3) {
+  const out = {};
+  for (const [id, hh] of Object.entries((piano.storico || {}).esercizi || {})) {
+    if (hh.ultime_serie && hh.ultime_serie.length) out[id] = { ultime_serie: hh.ultime_serie.slice(-n), e1rm_kg: hh.e1rm_kg ?? null };
+  }
+  const voci = [];
+  for (const b of piano.blocchi) for (const s of b.sedute) for (const ex of s.esercizi) {
+    for (const voce of ex.log || []) {
+      const serie = serieDiario(voce);
+      if (serie.length) voci.push({ id: ex.esercizio.id, k: [voce.settimana || 0, voce.data || "", s.indice || 0, ex.ordine || 0], serie, voce });
+    }
+  }
+  const cmp = (a, b) => { for (let i = 0; i < 4; i++) { if (a.k[i] < b.k[i]) return -1; if (a.k[i] > b.k[i]) return 1; } return 0; };
+  for (const v of voci.sort(cmp)) {
+    const m = (out[v.id] = out[v.id] || { ultime_serie: [], e1rm_kg: null });
+    m.ultime_serie = m.ultime_serie.concat(v.serie.map((x) => ({ kg: x.kg, ripetizioni: x.ripetizioni, settimana: v.k[0] }))).slice(-n);
+    const best = Math.max(...v.serie.map(e1rmSerie).filter((x) => x));
+    if (best > 0) m.e1rm_kg = Math.floor(best * 10 + 0.5) / 10;
+  }
+  return out;
 }
 
 // tonnellaggio (kg × ripetizioni) e serie registrate nel diario, per settimana

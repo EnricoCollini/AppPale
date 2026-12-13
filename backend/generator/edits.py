@@ -11,7 +11,7 @@ import random
 
 from . import analysis
 from .config import SCHEMI_CORE
-from .db import get_db, scheda_breve
+from .db import get_db, scheda_piano
 from .loads import arrotonda, carico_da_e1rm, e1rm
 from .planner import Generatore, durata_seduta
 from .profile import normalizza_profilo
@@ -64,7 +64,7 @@ def _ricostruisci(g: Generatore, piano: dict, b_idx: int, seduta: dict, ex: dict
     pres = g.prescrizione(sl, {"focus": seduta.get("focus")}, blocco, n_carico, _settimane_carico_precedenti(piano, b_idx))
     nuovo = {
         **ex,
-        "esercizio": {**scheda_breve(e), "cue_tecnici": e.get("cue_tecnici", []), "controindicazioni": e.get("controindicazioni", [])},
+        "esercizio": scheda_piano(e),
         "alternative": alternative(e, sl, g.sel),
         **pres,
         "log": [],

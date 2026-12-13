@@ -1,0 +1,343 @@
+{
+ "descrizione": "Esempio di piano con diario: lo leggono i test del backend (backend/tests/test_diario.py) e dell'app (mobile/test). Se cambi il formato, aggiorna entrambi.",
+ "piano": {
+  "id": "esempio",
+  "versione_schema": "1.1",
+  "profilo": {},
+  "parametri": {
+   "settimane": 2
+  },
+  "storico": {
+   "cicli_completati": 1,
+   "esercizi": {
+    "barbell_bench_press": {
+     "cicli": 1,
+     "stalli_consecutivi": 0,
+     "ultime_serie": [
+      {
+       "kg": 55,
+       "ripetizioni": 8,
+       "settimana": 4,
+       "data": "2026-11-20"
+      },
+      {
+       "kg": 57.5,
+       "ripetizioni": 7,
+       "settimana": 4,
+       "data": "2026-11-20"
+      },
+      {
+       "kg": 57.5,
+       "ripetizioni": 6,
+       "settimana": 4,
+       "data": "2026-11-20"
+      }
+     ],
+     "e1rm_kg": 72.8,
+     "data": "2026-11-20"
+    },
+    "barbell_row": {
+     "cicli": 1,
+     "stalli_consecutivi": 0,
+     "ultime_serie": [
+      {
+       "kg": 50,
+       "ripetizioni": 10,
+       "settimana": 4
+      }
+     ],
+     "e1rm_kg": 68.3,
+     "data": null
+    }
+   }
+  },
+  "blocchi": [
+   {
+    "indice": 1,
+    "fase": "accumulo",
+    "settimane": [
+     {
+      "settimana": 1,
+      "tipo": "carico"
+     },
+     {
+      "settimana": 2,
+      "tipo": "carico"
+     }
+    ],
+    "sedute": [
+     {
+      "seduta_id": "b1-s1",
+      "indice": 1,
+      "nome": "A",
+      "esercizi": [
+       {
+        "slot_id": "x-barbell_bench_press",
+        "ordine": 1,
+        "ruolo": "principale",
+        "esercizio": {
+         "id": "barbell_bench_press",
+         "nome": "Panca piana con bilanciere",
+         "gruppi": {
+          "pettorali": 1,
+          "tricipiti": 0.5
+         }
+        },
+        "ripetizioni": {
+         "min": 6,
+         "max": 8,
+         "unita": "ripetizioni"
+        },
+        "settimane": [
+         {
+          "settimana": 1,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         },
+         {
+          "settimana": 2,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         }
+        ],
+        "log": [
+         {
+          "settimana": 2,
+          "data": "2026-12-08",
+          "serie": [
+           {
+            "kg": 62.5,
+            "ripetizioni": 6
+           },
+           {
+            "kg": 62.5,
+            "ripetizioni": 5
+           }
+          ]
+         },
+         {
+          "settimana": 1,
+          "data": "2026-12-01",
+          "serie": [
+           {
+            "kg": 60,
+            "ripetizioni": 8
+           },
+           {
+            "kg": 60,
+            "ripetizioni": 8
+           },
+           {
+            "kg": 60,
+            "ripetizioni": 7
+           }
+          ]
+         }
+        ],
+        "gradimento": null
+       },
+       {
+        "slot_id": "x-plank",
+        "ordine": 2,
+        "ruolo": "principale",
+        "esercizio": {
+         "id": "plank",
+         "nome": "Plank",
+         "gruppi": {
+          "addome": 1
+         }
+        },
+        "ripetizioni": {
+         "min": 6,
+         "max": 8,
+         "unita": "ripetizioni"
+        },
+        "settimane": [
+         {
+          "settimana": 1,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         },
+         {
+          "settimana": 2,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         }
+        ],
+        "log": [
+         {
+          "settimana": 1,
+          "data": "2026-12-01",
+          "serie": [
+           {
+            "kg": null,
+            "ripetizioni": 45
+           },
+           {
+            "kg": null,
+            "ripetizioni": 40
+           }
+          ]
+         }
+        ],
+        "gradimento": null
+       }
+      ],
+      "esiti": [
+       {
+        "settimana": 1,
+        "stato": "completata",
+        "data": "2026-12-01"
+       },
+       {
+        "settimana": 2,
+        "stato": "completata",
+        "data": "2026-12-08"
+       }
+      ]
+     },
+     {
+      "seduta_id": "b1-s2",
+      "indice": 2,
+      "nome": "B",
+      "esercizi": [
+       {
+        "slot_id": "x-barbell_row",
+        "ordine": 1,
+        "ruolo": "principale",
+        "esercizio": {
+         "id": "barbell_row",
+         "nome": "Rematore con bilanciere",
+         "gruppi": {
+          "dorsali": 1,
+          "bicipiti": 0.5
+         }
+        },
+        "ripetizioni": {
+         "min": 6,
+         "max": 8,
+         "unita": "ripetizioni"
+        },
+        "settimane": [
+         {
+          "settimana": 1,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         },
+         {
+          "settimana": 2,
+          "tipo": "carico",
+          "serie": 3,
+          "rir": 2,
+          "carico_kg": 60
+         }
+        ],
+        "log": [
+         {
+          "settimana": 1,
+          "kg": [
+           50,
+           52.5
+          ],
+          "ripetizioni": [
+           10,
+           8
+          ]
+         }
+        ],
+        "gradimento": null
+       }
+      ],
+      "esiti": [
+       {
+        "settimana": 2,
+        "stato": "saltata"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ "atteso": {
+  "memoria": {
+   "barbell_bench_press": {
+    "ultime_serie": [
+     {
+      "kg": 60,
+      "ripetizioni": 7,
+      "settimana": 1,
+      "data": "2026-12-01"
+     },
+     {
+      "kg": 62.5,
+      "ripetizioni": 6,
+      "settimana": 2,
+      "data": "2026-12-08"
+     },
+     {
+      "kg": 62.5,
+      "ripetizioni": 5,
+      "settimana": 2,
+      "data": "2026-12-08"
+     }
+    ],
+    "e1rm_kg": 77.1
+   },
+   "barbell_row": {
+    "ultime_serie": [
+     {
+      "kg": 50,
+      "ripetizioni": 10,
+      "settimana": 4
+     },
+     {
+      "kg": 50,
+      "ripetizioni": 10,
+      "settimana": 1
+     },
+     {
+      "kg": 52.5,
+      "ripetizioni": 8,
+      "settimana": 1
+     }
+    ],
+    "e1rm_kg": 68.3
+   },
+   "plank": {
+    "ultime_serie": [
+     {
+      "kg": null,
+      "ripetizioni": 45,
+      "settimana": 1,
+      "data": "2026-12-01"
+     },
+     {
+      "kg": null,
+      "ripetizioni": 40,
+      "settimana": 1,
+      "data": "2026-12-01"
+     }
+    ],
+    "e1rm_kg": null
+   }
+  },
+  "sedute": {
+   "pianificate": 4,
+   "completate": 3,
+   "saltate": 1,
+   "da_fare": 0,
+   "concluso": true
+  }
+ }
+}
