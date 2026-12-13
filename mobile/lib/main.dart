@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'archivio.dart';
+import 'catalogo.dart';
 import 'diario.dart';
 import 'progressi.dart';
 import 'seduta.dart';
@@ -42,10 +43,16 @@ class Stato extends ChangeNotifier {
   Stato(this.archivio);
   final Archivio archivio;
   Json? piano;
+  Catalogo? catalogo;
   bool caricato = false;
   Timer? _timer;
 
   Future<void> avvia() async {
+    try {
+      catalogo = Catalogo.daJson(await rootBundle.loadString('assets/catalogo.json', cache: false));
+    } catch (_) {
+      catalogo = null; // senza catalogo restano le alternative del piano
+    }
     piano = await archivio.carica();
     caricato = true;
     notifyListeners();

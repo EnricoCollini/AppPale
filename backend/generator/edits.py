@@ -10,11 +10,10 @@ import math
 import random
 
 from . import analysis
-from .config import SCHEMI_CORE
 from .db import get_db, scheda_piano
 from .diario import memoria_esercizi
 from .loads import arrotonda, carico_da_e1rm, e1rm, scheda_alternativa
-from .planner import Generatore, durata_seduta
+from .planner import Generatore, durata_seduta, ruolo_aggiunta
 from .profile import normalizza_profilo
 from .selection import alternative, scegli
 
@@ -177,12 +176,7 @@ def sostituisci(
     return _aggiorna(piano)
 
 
-def _ruolo_per(e: dict) -> str:
-    if e["schema"] in SCHEMI_CORE or e.get("distretto") == "addome":
-        return "core"
-    if e["schema"] == "isolamento":
-        return "isolamento"
-    return "accessorio"
+_ruolo_per = ruolo_aggiunta
 
 
 def aggiungi(piano: dict, seduta_id: str, esercizio_id: str, serie: int = 3, tutti_i_blocchi: bool = True, seed: int | None = None) -> dict:

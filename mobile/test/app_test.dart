@@ -3,15 +3,21 @@ import 'dart:io';
 
 import 'package:apppale_palestra/archivio.dart';
 import 'package:apppale_palestra/main.dart';
+import 'package:apppale_palestra/ricerca.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:material_ui/material_ui.dart';
 
 /// Il piano si legge da file (I/O vero): si aspetta che lo spinner sparisca.
 Future<void> attendiCaricamento(WidgetTester tester) async {
-  for (var i = 0; i < 50 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; i++) {
+  for (var i = 0; i < 200 && find.byType(CircularProgressIndicator).evaluate().isNotEmpty; i++) {
     await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
     await tester.pump();
+  }
+  // lascia finire il resto dell'I/O (catalogo, piano)
+  for (var i = 0; i < 40; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 30)));
+    await tester.pump(const Duration(milliseconds: 100));
   }
   await tester.pumpAndSettle();
 }
@@ -105,5 +111,40 @@ void main() {
     expect(find.textContaining('40 kg suggeriti'), findsOneWidget);
     final salvato = jsonDecode(File('${dir.path}/piano.json').readAsStringSync());
     expect(salvato['profilo']['esercizi_esclusi'], ['barbell_bench_press']);
+  });
+
+  testWidgets('aggiungo un esercizio cercandolo nel catalogo', (tester) async {
+    final dir = Directory.systemTemp.createTempSync('apppale');
+    final d = jsonDecode(File('../shared/diario_esempio.json').readAsStringSync()) as Map<String, dynamic>;
+    final piano = d['piano'] as Map<String, dynamic>;
+    piano['parametri'] = {'stime_e1rm': {'dumbbell_lateral_raise': 20.0}};
+    for (final s in (piano['blocchi'][0]['sedute'] as List)) {
+      (s as Map).remove('esiti');
+      for (final ex in s['esercizi'] as List) {
+        (ex as Map)['log'] = [];
+      }
+    }
+    File('${dir.path}/piano.json').writeAsStringSync(jsonEncode(piano));
+    await tester.pumpWidget(AppPale(archivio: Archivio(dir)));
+    await attendiCaricamento(tester);
+    await tester.scrollUntilVisible(find.text('Aggiungi esercizio'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, -200));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aggiungi esercizio'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.descendant(of: find.byType(PaginaRicerca), matching: find.byType(TextField)), 'alzate laterali manubri');
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Alzate laterali con manubri'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Aggiungi'));
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Alzate laterali con manubri', skipOffstage: false), findsOneWidget);
+    final salvato = jsonDecode(File('${dir.path}/piano.json').readAsStringSync());
+    final ids = [for (final ex in salvato['blocchi'][0]['sedute'][0]['esercizi']) ex['esercizio']['id']];
+    expect(ids, contains('dumbbell_lateral_raise'));
   });
 }
