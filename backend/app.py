@@ -231,24 +231,24 @@ def api_simula_log():
 # ---------------------------------------------------------------------------
 @app.get("/")
 def index():
-    return send_from_directory(FRONTEND, "index.html")
+    return send_from_directory(FRONTEND, "index.html", max_age=0)
 
 
 @app.get("/animazioni/indice.json")
 def animazioni_indice():
-    return send_from_directory(ANIMAZIONI, "indice.json")
+    return send_from_directory(ANIMAZIONI, "indice.json", max_age=0)
 
 
 @app.get("/animazioni/sprite/<path:nome>")
 def animazioni_sprite(nome: str):
-    r = send_from_directory(ANIMAZIONI / "sprite", nome)
-    r.cache_control.max_age = 86400
-    return r
+    return send_from_directory(ANIMAZIONI / "sprite", nome, max_age=0)
 
 
 @app.get("/<path:path>")
 def statici(path: str):
-    return send_from_directory(FRONTEND, path)
+    # max_age=0: il browser ricontrolla i file a ogni apertura, così dopo un
+    # git pull non resta con il vecchio app.js in cache
+    return send_from_directory(FRONTEND, path, max_age=0)
 
 
 if __name__ == "__main__":
