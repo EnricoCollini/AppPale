@@ -24,19 +24,37 @@ from .planner import genera_piano
 SETTIMANE_MAX_ZONA = 16
 
 
+# Il RIR non si chiede all'utente: per stimare l'e1RM dal diario si assume un
+# margine costante di 1 ripetizione (serie allenante vicina al cedimento).
+# Essendo costante tra le settimane, il confronto progresso/stallo resta
+# coerente; le stime dei carichi risultano leggermente prudenti [GEN 8.3] [P].
+RIR_ASSUNTO = 1
+
+
 def _serie_log(voce: dict) -> list[dict]:
-    """Accetta sia {"serie": [{kg, ripetizioni, rir}]} sia {kg, ripetizioni: int|list, rir}."""
+    """Normalizza una voce del diario in una lista di serie {kg, ripetizioni}.
+
+    Formati accettati:
+    - {"settimana": 1, "serie": [{"kg": 40, "ripetizioni": 6}, {"kg": 45, "ripetizioni": 8}]}
+    - {"settimana": 1, "kg": [40, 45, 50], "ripetizioni": [6, 8, 10]}   (piramide)
+    - {"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7]}              (stesso peso)
+    Un eventuale "rir" presente nel JSON viene usato, ma non è richiesto.
+    """
     if isinstance(voce.get("serie"), list):
-        return [s for s in voce["serie"] if s]
+        return [s for s in voce["serie"] if s and s.get("ripetizioni") not in (None, "")]
     rip = voce.get("ripetizioni")
     if rip is None:
         return []
     rip_list = rip if isinstance(rip, list) else [rip]
-    return [{"kg": voce.get("kg"), "ripetizioni": r, "rir": voce.get("rir")} for r in rip_list]
+    kg = voce.get("kg")
+    kg_list = kg if isinstance(kg, list) else [kg] * len(rip_list)
+    if len(kg_list) < len(rip_list):  # meno pesi che serie: l'ultimo peso vale per le restanti
+        kg_list = kg_list + [kg_list[-1] if kg_list else None] * (len(rip_list) - len(kg_list))
+    return [{"kg": k, "ripetizioni": r, "rir": voce.get("rir")} for k, r in zip(kg_list, rip_list)]
 
 
 def _misura(serie: list[dict]) -> tuple[float | None, int]:
-    """(miglior e1RM della seduta, ripetizioni totali). RIR mancante = 2 [GEN 8.3, prudente]."""
+    """(miglior e1RM tra le serie della seduta, ripetizioni totali)."""
     best = None
     tot = 0
     for s in serie:
@@ -45,7 +63,7 @@ def _misura(serie: list[dict]) -> tuple[float | None, int]:
         kg = s.get("kg")
         if kg and r > 0:
             rir = s.get("rir")
-            rir = 2 if rir is None else int(rir)
+            rir = RIR_ASSUNTO if rir is None else int(rir)
             if r + rir <= 15:
                 v = e1rm(float(kg), r, rir)
                 best = v if best is None else max(best, v)

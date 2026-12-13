@@ -18,6 +18,7 @@ def simula_log(piano: dict, seed: int = 0, prob_stallo: float = 0.2, prob_saltat
     in_stallo = {eid for eid in ids if rng.random() < prob_stallo}
     rifiutabili = sorted({ex["esercizio"]["id"] for ex in tutti if ex["ruolo"] != "principale"})
     rifiutati = set(rng.sample(rifiutabili, min(non_graditi, len(rifiutabili))))
+    a_piramide = {eid for eid in ids if rng.random() < 0.25}
 
     for b in p["blocchi"]:
         for s in b["sedute"]:
@@ -29,17 +30,21 @@ def simula_log(piano: dict, seed: int = 0, prob_stallo: float = 0.2, prob_saltat
                     r = ex["ripetizioni"]
                     stallo = ex["esercizio"]["id"] in in_stallo
                     k = w["settimana"] - b["settimane"][0]["settimana"]
+                    piramide = ex["esercizio"]["id"] in a_piramide and pres["carico_kg"]
                     serie = []
                     for i in range(pres["serie"]):
                         if stallo:
                             rip = r["min"]
                             kg = ex["settimane"][0]["carico_kg"]
-                            rir = max(0, pres["rir"] - 1)
                         else:
                             rip = min(r["max"], r["min"] + k + rng.randint(0, 2) - (1 if i == pres["serie"] - 1 else 0))
                             kg = pres["carico_kg"]
-                            rir = pres["rir"] + rng.choice([-1, 0, 0, 1])
-                        serie.append({"kg": kg, "ripetizioni": max(1, rip), "rir": max(0, rir)})
+                        if piramide and kg:
+                            # piramide: peso che sale e ripetizioni che scendono serie dopo serie
+                            passo = 2.5 * (pres["serie"] - 1 - i)
+                            kg = max(2.5, kg - passo)
+                            rip = rip + (pres["serie"] - 1 - i)
+                        serie.append({"kg": kg, "ripetizioni": max(1, rip)})
                     ex.setdefault("log", []).append({"settimana": w["settimana"], "serie": serie})
     for ex in tutti:
         if ex["esercizio"]["id"] in rifiutati:

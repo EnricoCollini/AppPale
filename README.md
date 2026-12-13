@@ -37,14 +37,14 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 | POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
 | POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |
 
-Formato del diario su ogni esercizio del piano:
+Formato del diario su ogni esercizio del piano: una voce per settimana, peso e ripetizioni per ogni serie (così si registrano anche piramidi e serie a scalare). Il RIR non si chiede: per stimare l'e1RM il motore assume 1 ripetizione di margine, uguale in tutte le settimane, così il confronto progresso/stallo resta coerente.
 
 ```json
-"log": [{"settimana": 1, "serie": [{"kg": 60, "ripetizioni": 8, "rir": 2}]}],
+"log": [{"settimana": 1, "serie": [{"kg": 40, "ripetizioni": 10}, {"kg": 45, "ripetizioni": 8}, {"kg": 50, "ripetizioni": 6}]}],
 "gradimento": "non_mi_piace"
 ```
 
-(accettato anche `{"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7], "rir": 2}`).
+Accettati anche `{"settimana": 1, "kg": [40, 45, 50], "ripetizioni": [10, 8, 6]}` e `{"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7]}`.
 
 ## Struttura
 

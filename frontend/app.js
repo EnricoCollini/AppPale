@@ -310,26 +310,41 @@ function rigaEsercizio(ex, blocco) {
 }
 
 function campiDiario(ex, blocco) {
+  // Una riga per serie: peso e ripetizioni possono cambiare a ogni serie (es. piramide 40/45/50 kg x 10/8/6).
+  // Il RIR non si chiede: il motore lo stima.
   const sett = state.settimanaLog;
   ex.log = ex.log || [];
   const voce = ex.log.find((v) => v.settimana === sett) || {};
-  const prima = (voce.serie || [])[0] || {};
+  const registrate = voce.serie || [];
   const pres = ex.settimane.find((w) => w.settimana === sett) || {};
-  const kg = h("input", { type: "number", step: "0.5", placeholder: pres.carico_kg ? `${pres.carico_kg} kg` : "kg", value: prima.kg ?? "" });
-  const rip = h("input", { class: "rip", type: "text", placeholder: "rip. es. 10,9,8", value: (voce.serie || []).map((s) => s.ripetizioni).join(",") });
-  const rir = h("input", { type: "number", min: 0, max: 5, placeholder: "RIR", value: prima.rir ?? "" });
+  const unita = ex.ripetizioni.unita === "ripetizioni" ? "rip." : ex.ripetizioni.unita === "secondi" ? "sec" : "metri";
+  const nSerie = Math.max(pres.serie || 1, registrate.length);
+  const righe = [];
+  for (let i = 0; i < nSerie; i++) {
+    const r = registrate[i] || {};
+    const kg = h("input", { type: "number", step: "0.5", min: 0, placeholder: pres.carico_kg ? `${pres.carico_kg}` : "kg", value: r.kg ?? "" });
+    const rip = h("input", { type: "number", min: 0, placeholder: unita, value: r.ripetizioni ?? "" });
+    righe.push({ kg, rip });
+  }
   const salva = () => {
-    const ripetizioni = rip.value.split(/[,\s]+/).map((x) => parseInt(x, 10)).filter((x) => !isNaN(x));
-    ex.log = ex.log.filter((v) => v.settimana !== sett);
-    if (ripetizioni.length) {
-      const k = kg.value === "" ? null : parseFloat(kg.value);
-      const r = rir.value === "" ? null : parseInt(rir.value, 10);
-      ex.log.push({ settimana: sett, serie: ripetizioni.map((x) => ({ kg: k, ripetizioni: x, rir: r })) });
+    const serie = [];
+    let ultimoKg = null;
+    for (const { kg, rip } of righe) {
+      if (kg.value !== "") ultimoKg = parseFloat(kg.value);
+      if (rip.value === "") continue;
+      serie.push({ kg: kg.value === "" ? ultimoKg : parseFloat(kg.value), ripetizioni: parseInt(rip.value, 10) });
     }
+    ex.log = ex.log.filter((v) => v.settimana !== sett);
+    if (serie.length) ex.log.push({ settimana: sett, serie });
     salvaPiano(state.piano);
   };
-  for (const el of [kg, rip, rir]) el.addEventListener("change", salva);
-  return h("div", { class: "log-inputs", title: `Diario settimana ${sett}` }, kg, rip, rir);
+  const box = h("div", { class: "log-sets", title: `Diario settimana ${sett}: kg e ${unita} per ogni serie` });
+  righe.forEach(({ kg, rip }, i) => {
+    kg.addEventListener("change", salva);
+    rip.addEventListener("change", salva);
+    box.append(h("div", { class: "log-inputs" }, h("span", { class: "muted small" }, `S${i + 1}`), kg, h("span", { class: "muted small" }, "kg ×"), rip));
+  });
+  return box;
 }
 
 // --------------------------------------------------------------- analisi

@@ -111,3 +111,34 @@ def test_modifiche_profilo_in_continuazione():
     p2 = continua_piano(roundtrip(p1), 4, seed=6, modifiche_profilo={"giorni": 3, "zone_prioritarie": ["spalle"]})
     assert p2["parametri"]["giorni_pesi"] == 3
     assert p2["parametri"]["zone_prioritarie"] == ["spalle"]
+
+
+def test_diario_piramide_senza_rir():
+    """Peso e ripetizioni diversi per serie, nessun RIR: la progressione si legge lo stesso."""
+    p1 = genera_piano(BASE, 4, seed=5)
+    ex = p1["blocchi"][0]["sedute"][0]["esercizi"][0]
+    ex["log"] = [
+        {"settimana": 1, "serie": [{"kg": 40, "ripetizioni": 10}, {"kg": 45, "ripetizioni": 8}, {"kg": 50, "ripetizioni": 6}]},
+        {"settimana": 3, "kg": [42.5, 47.5, 52.5], "ripetizioni": [10, 8, 6]},
+    ]
+    info = analizza_log(p1)["esercizi"][ex["esercizio"]["id"]]
+    assert info["stato"] == "progresso"
+    # e1RM dalla serie migliore con RIR assunto 1: 52,5 x (1 + 7/30)
+    assert info["e1rm_finale"] == round(52.5 * (1 + 7 / 30), 1)
+
+
+def test_diario_piramide_stallo():
+    p1 = genera_piano(BASE, 4, seed=5)
+    ex = p1["blocchi"][0]["sedute"][0]["esercizi"][0]
+    serie = [{"kg": 40, "ripetizioni": 10}, {"kg": 45, "ripetizioni": 8}, {"kg": 50, "ripetizioni": 6}]
+    ex["log"] = [{"settimana": 1, "serie": serie}, {"settimana": 3, "serie": serie}]
+    assert analizza_log(p1)["esercizi"][ex["esercizio"]["id"]]["stato"] == "stallo"
+
+
+def test_simulazione_senza_rir():
+    p = simula_log(genera_piano(BASE, 4, seed=5), seed=1)
+    for b in p["blocchi"]:
+        for s in b["sedute"]:
+            for ex in s["esercizi"]:
+                for v in ex["log"]:
+                    assert all("rir" not in x for x in v["serie"])

@@ -90,9 +90,9 @@ td.week .kg { display: block; color: var(--muted); font-size: 0.8rem; }
 .alt { margin-top: 4px; font-size: 0.8rem; color: var(--muted); }
 .alt button { padding: 1px 6px; font-size: 0.78rem; margin: 2px 2px 0 0; }
 .ex-actions { display: flex; flex-wrap: wrap; gap: 4px; }
-.log-inputs { display: flex; gap: 4px; margin-top: 6px; }
-.log-inputs input { width: 70px; padding: 4px 6px; font-size: 0.8rem; }
-.log-inputs input.rip { width: 90px; }
+.log-sets { margin-top: 6px; display: flex; flex-direction: column; gap: 3px; }
+.log-inputs { display: flex; gap: 4px; align-items: center; }
+.log-inputs input { width: 68px; padding: 3px 6px; font-size: 0.8rem; }
 details.cue summary { cursor: pointer; color: var(--accent); font-size: 0.78rem; }
 details.cue ul { margin: 4px 0; padding-left: 16px; font-size: 0.8rem; color: var(--muted); }
 
