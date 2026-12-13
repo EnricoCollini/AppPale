@@ -114,3 +114,47 @@ def test_modifica_valori_non_validi(piano):
         modifica_prescrizione(piano, sid, ripetizioni_min=12, ripetizioni_max=8)
     with pytest.raises(EditError):
         modifica_prescrizione(piano, sid)
+
+
+def test_modifica_solo_una_settimana(piano):
+    from generator.edits import modifica_prescrizione, sostituisci
+
+    ex = next(x for x in tutti(piano) if x["settimane"][1]["carico_kg"])
+    p = modifica_prescrizione(piano, ex["slot_id"], serie=7, settimane=[2], tutti_i_blocchi=False)
+    m = next(x for x in tutti(p) if x["slot_id"] == ex["slot_id"])
+    assert m["settimane"][1]["serie"] == 7 and m["settimane"][1]["modificata_da_utente"]
+    # le altre settimane restano come erano
+    for i in (0, 2, 3):
+        assert m["settimane"][i]["serie"] == ex["settimane"][i]["serie"]
+        assert not m["settimane"][i].get("modificata_da_utente")
+    # piramide solo in settimana 3: ripetizioni e kg di quella settimana
+    p = modifica_prescrizione(p, ex["slot_id"], schema_ripetizioni=[10, 8, 6], settimane=[3], tutti_i_blocchi=False)
+    m = next(x for x in tutti(p) if x["slot_id"] == ex["slot_id"])
+    w3 = m["settimane"][2]
+    assert w3["serie"] == 3 and w3["schema_ripetizioni"] == [10, 8, 6] and (w3.get("ripetizioni") or m["ripetizioni"])["min"] == 6
+    assert m["settimane"][1]["serie"] == 7  # la settimana 2 non si tocca
+    # l'analisi conta le serie della settimana modificata
+    sett2 = p["analisi"]["settimane"][1]["serie_totali"]
+    assert sett2 == piano["analisi"]["settimane"][1]["serie_totali"] - ex["settimane"][1]["serie"] + 7
+    # cambiando esercizio le modifiche per settimana restano
+    s = sostituisci(p, ex["slot_id"], seed=4)
+    m2 = next(x for x in tutti(s) if x["slot_id"] == ex["slot_id"])
+    assert m2["settimane"][1]["serie"] == 7 and m2["settimane"][2].get("schema_ripetizioni") == [10, 8, 6]
+
+
+def test_modifica_tutte_le_settimane_azzera_le_singole(piano):
+    from generator.edits import modifica_prescrizione
+
+    ex = piano["blocchi"][0]["sedute"][0]["esercizi"][0]
+    p = modifica_prescrizione(piano, ex["slot_id"], serie=7, settimane=[2])
+    p = modifica_prescrizione(p, ex["slot_id"], serie=3)
+    m = next(x for x in tutti(p) if x["slot_id"] == ex["slot_id"])
+    assert all(not w.get("modificata_da_utente") for w in m["settimane"])
+    assert m["settimane"][1]["serie"] == 3
+
+
+def test_settimana_inesistente(piano):
+    from generator.edits import modifica_prescrizione
+
+    with pytest.raises(EditError):
+        modifica_prescrizione(piano, piano["blocchi"][0]["sedute"][0]["esercizi"][0]["slot_id"], serie=3, settimane=[99])

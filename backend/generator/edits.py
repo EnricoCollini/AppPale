@@ -12,6 +12,7 @@ import random
 from . import analysis
 from .config import SCHEMI_CORE
 from .db import get_db, scheda_breve
+from .loads import arrotonda, carico_da_e1rm, e1rm
 from .planner import Generatore, durata_seduta
 from .profile import normalizza_profilo
 from .selection import alternative, scegli
@@ -71,6 +72,18 @@ def _ricostruisci(g: Generatore, piano: dict, b_idx: int, seduta: dict, ex: dict
     }
     if ex.get("modificato_da_utente"):
         nuovo["modificato_da_utente"] = True
+    # le modifiche dell'utente su singole settimane restano (con i kg riadattati)
+    for w_old, w in zip(ex["settimane"], nuovo["settimane"]):
+        if not w_old.get("modificata_da_utente"):
+            continue
+        w["modificata_da_utente"] = True
+        for k in ("ripetizioni", "schema_ripetizioni"):
+            if k in w_old:
+                w[k] = w_old[k]
+        rr = w.get("ripetizioni")
+        if rr and w.get("carico_kg") and rr["unita"] == "ripetizioni" and nuovo["ripetizioni"]["unita"] == "ripetizioni":
+            e1 = e1rm(w["carico_kg"], nuovo["ripetizioni"]["min"], w["rir"])
+            w["carico_kg"] = arrotonda(e, carico_da_e1rm(e1, rr["min"], w["rir"]))
     return nuovo
 
 
@@ -226,8 +239,12 @@ def modifica_prescrizione(
     schema_ripetizioni: list[int] | None = None,
     tutti_i_blocchi: bool = True,
     seed: int | None = None,
+    settimane: list[int] | None = None,
 ) -> dict:
     """L'utente cambia numero di serie e/o ripetizioni di un esercizio.
+
+    - settimane: numeri delle settimane da modificare (es. [2]). Se assente,
+      la modifica vale per tutte le settimane dell'esercizio.
 
     - serie: vale per tutte le settimane di carico; nello scarico si dimezza [GEN 6.2].
     - ripetizioni_min / ripetizioni_max: nuovo range.
@@ -261,6 +278,16 @@ def modifica_prescrizione(
     if serie is None and ripetizioni_min is None and ripetizioni_max is None:
         raise EditError("indica almeno serie, ripetizioni o schema_ripetizioni")
 
+    if settimane:
+        try:
+            settimane = sorted({int(x) for x in settimane})
+        except (TypeError, ValueError):
+            raise EditError("settimane: lista di numeri di settimana")
+        tutte = {w["settimana"] for b in piano["blocchi"] for w in b["settimane"]}
+        if not set(settimane) <= tutte:
+            raise EditError(f"settimane non presenti nel piano: {sorted(set(settimane) - tutte)}")
+        return _modifica_settimane(piano, ex0, slot_id, settimane, serie, ripetizioni_min, ripetizioni_max, schema_ripetizioni, tutti_i_blocchi)
+
     for b_idx, b in enumerate(piano["blocchi"]):
         for s in b["sedute"]:
             for i, ex in enumerate(s["esercizi"]):
@@ -277,9 +304,12 @@ def modifica_prescrizione(
                 if not 1 <= rr["min"] <= rr["max"] <= 100:
                     raise EditError("ripetizioni: serve 1 ≤ minimo ≤ massimo")
                 mod = {**ex, "ripetizioni": rr, "modificato_da_utente": True}
+                # modifica su tutte le settimane: si azzerano le modifiche per singola settimana
+                base = [{k: v for k, v in w.items() if k not in ("ripetizioni", "schema_ripetizioni", "modificata_da_utente")} for w in ex["settimane"]]
+                mod["settimane"] = base
                 if serie is not None:
                     mod["settimane"] = [
-                        {**w, "serie": serie if w["tipo"] == "carico" else max(1, math.ceil(serie / 2))} for w in ex["settimane"]
+                        {**w, "serie": serie if w["tipo"] == "carico" else max(1, math.ceil(serie / 2))} for w in base
                     ]
                 e = db.get(ex["esercizio"]["id"])
                 nuovo = _ricostruisci(g, piano, b_idx, s, mod, e)
@@ -290,4 +320,49 @@ def modifica_prescrizione(
                 else:
                     nuovo.pop("schema_ripetizioni", None)
                 s["esercizi"][i] = nuovo
+    return _aggiorna(piano)
+
+
+def _modifica_settimane(piano, ex0, slot_id, settimane, serie, rmin, rmax, schema, tutti_i_blocchi):
+    """Modifica solo alcune settimane: serie, ripetizioni e kg della singola settimana.
+
+    I kg si ricalcolano con lo stesso e1RM implicito nel carico già pianificato
+    per quella settimana, così cambiano solo per effetto delle nuove ripetizioni."""
+    db = get_db()
+    for b in piano["blocchi"]:
+        for s in b["sedute"]:
+            for ex in s["esercizi"]:
+                stesso = ex["slot_id"] == slot_id or (
+                    tutti_i_blocchi and ex.get("chiave_slot") == ex0.get("chiave_slot") and ex["esercizio"]["id"] == ex0["esercizio"]["id"]
+                )
+                if not stesso:
+                    continue
+                e = db.get(ex["esercizio"]["id"])
+                for w in ex["settimane"]:
+                    if w["settimana"] not in settimane:
+                        continue
+                    vecchio = w.get("ripetizioni") or ex["ripetizioni"]
+                    rr = dict(vecchio)
+                    if rmin is not None:
+                        rr["min"] = int(rmin)
+                    if rmax is not None:
+                        rr["max"] = int(rmax)
+                    if not 1 <= rr["min"] <= rr["max"] <= 100:
+                        raise EditError("ripetizioni: serve 1 ≤ minimo ≤ massimo")
+                    if serie is not None:
+                        # su più settimane insieme lo scarico resta a metà serie
+                        w["serie"] = max(1, math.ceil(serie / 2)) if (w["tipo"] == "scarico" and len(settimane) > 1) else serie
+                    if rr != ex["ripetizioni"]:
+                        w["ripetizioni"] = rr
+                    else:
+                        w.pop("ripetizioni", None)
+                    if schema is not None:
+                        w["schema_ripetizioni"] = schema
+                    else:
+                        w.pop("schema_ripetizioni", None)
+                    if w.get("carico_kg") and rr["unita"] == "ripetizioni" and e and rr["min"] != vecchio["min"]:
+                        e1 = e1rm(w["carico_kg"], vecchio["min"], w["rir"])
+                        w["carico_kg"] = arrotonda(e, carico_da_e1rm(e1, rr["min"], w["rir"]))
+                    w["modificata_da_utente"] = True
+                ex["modificato_da_utente"] = True
     return _aggiorna(piano)

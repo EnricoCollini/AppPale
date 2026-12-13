@@ -248,8 +248,8 @@ function renderSelettoriSettimana() {
 }
 
 function formatoSerie(ex, w) {
-  const r = ex.ripetizioni;
-  const sc = ex.schema_ripetizioni;
+  const r = w.ripetizioni || ex.ripetizioni;
+  const sc = w.schema_ripetizioni || (w.ripetizioni ? null : ex.schema_ripetizioni);
   if (sc && w.tipo === "carico" && w.serie === sc.length) return sc.join("/");
   const unita = r.unita === "ripetizioni" ? "" : r.unita === "secondi" ? " s" : " m";
   return `${w.serie}×${r.min}-${r.max}${unita}`;
@@ -259,14 +259,16 @@ function renderSedute() {
   const cont = $("#sedute");
   cont.innerHTML = "";
   const blocco = state.piano.blocchi[state.bloccoAttivo];
+  // con il diario aperto si vede solo la settimana che si sta registrando
+  const visibili = state.diario ? blocco.settimane.filter((w) => w.settimana === state.settimanaLog) : blocco.settimane;
   for (const s of blocco.sedute) {
     const head = h("tr", {},
       h("th", {}, "Esercizio"),
       h("th", {}, "Rec."),
-      ...blocco.settimane.map((w) => h("th", {}, `Sett. ${w.settimana}${w.tipo === "scarico" ? " ↓" : ""}`)),
+      ...visibili.map((w) => h("th", {}, `Sett. ${w.settimana}${w.tipo === "scarico" ? " (scarico)" : ""}`)),
       h("th", {}, ""),
     );
-    const rows = s.esercizi.map((ex) => rigaEsercizio(ex, blocco));
+    const rows = s.esercizi.map((ex) => rigaEsercizio(ex, blocco, visibili));
     cont.append(
       h("div", { class: "card seduta" },
         h("h2", {}, h("span", {}, `${s.giorno} · ${s.nome}`), h("small", {}, `~${s.durata_stimata_min} min · ${s.esercizi.length} esercizi`)),
@@ -277,7 +279,8 @@ function renderSedute() {
   }
 }
 
-function rigaEsercizio(ex, blocco) {
+function rigaEsercizio(ex, blocco, visibili) {
+  const numeri = new Set(visibili.map((w) => w.settimana));
   const e = ex.esercizio;
   const nomeCell = h("td", {},
     h("div", {},
@@ -296,10 +299,11 @@ function rigaEsercizio(ex, blocco) {
       h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione))),
     state.diario ? campiDiario(ex, blocco) : null,
   );
-  const settimane = ex.settimane.map((w) =>
+  const settimane = ex.settimane.filter((w) => numeri.has(w.settimana)).map((w) =>
     h("td", { class: "week" + (w.tipo === "scarico" ? " scarico" : "") },
       formatoSerie(ex, w), " ", h("span", { class: "muted" }, `RIR ${w.rir}`),
-      w.carico_kg ? h("span", { class: "kg" }, ex.schema_ripetizioni && w.tipo === "carico" ? `${w.carico_kg} kg sulla serie da ${ex.ripetizioni.min}` : `${w.carico_kg} kg`) : null),
+      w.carico_kg ? h("span", { class: "kg" }, (w.schema_ripetizioni || (!w.ripetizioni && ex.schema_ripetizioni)) && w.tipo === "carico" ? `${w.carico_kg} kg sulla serie da ${(w.ripetizioni || ex.ripetizioni).min}` : `${w.carico_kg} kg`) : null,
+      w.modificata_da_utente ? h("span", { class: "kg" }, "✎ modificata") : null),
   );
   const azioni = h("td", {},
     h("div", { class: "ex-actions" },
@@ -327,7 +331,7 @@ function campiDiario(ex, blocco) {
   for (let i = 0; i < nSerie; i++) {
     const r = registrate[i] || {};
     const kg = h("input", { type: "number", step: "0.5", min: 0, placeholder: pres.carico_kg ? `${pres.carico_kg}` : "kg", value: r.kg ?? "" });
-    const rip = h("input", { type: "number", min: 0, placeholder: ex.schema_ripetizioni?.[i] ?? unita, value: r.ripetizioni ?? "" });
+    const rip = h("input", { type: "number", min: 0, placeholder: (pres.schema_ripetizioni || ex.schema_ripetizioni)?.[i] ?? unita, value: r.ripetizioni ?? "" });
     righe.push({ kg, rip });
   }
   const salva = () => {
@@ -429,24 +433,41 @@ async function aggiungi(sedutaId, esercizioId) {
 }
 
 // dialog di modifica serie/ripetizioni
-let modificaSlot = null;
+let modificaEx = null;
 function apriModifica(ex) {
-  modificaSlot = ex.slot_id;
+  modificaEx = ex;
   const f = $("#form-modifica");
-  const primaCarico = ex.settimane.find((w) => w.tipo === "carico") || ex.settimane[0];
   $("#mod-titolo").textContent = `Serie e ripetizioni · ${ex.esercizio.nome}`;
-  f.elements.serie.value = primaCarico.serie;
-  f.elements.rip_min.value = ex.ripetizioni.min;
-  f.elements.rip_max.value = ex.ripetizioni.max;
-  f.elements.schema.value = (ex.schema_ripetizioni || []).join(",");
-  f.elements.tutti.checked = true;
+  const sel = f.elements.ambito;
+  sel.innerHTML = "";
+  for (const w of ex.settimane) sel.append(h("option", { value: w.settimana }, `Solo settimana ${w.settimana}${w.tipo === "scarico" ? " (scarico)" : ""}`));
+  sel.append(h("option", { value: "blocco" }, "Tutte le settimane di questo blocco"));
+  sel.append(h("option", { value: "piano" }, "Tutte le settimane di tutti i blocchi"));
+  const preferita = ex.settimane.find((w) => w.settimana === state.settimanaLog) || ex.settimane[0];
+  sel.value = preferita.settimana;
+  riempiModifica();
   $("#dlg-modifica").showModal();
 }
 
-async function salvaModifica() {
-  if ($("#dlg-modifica").returnValue !== "ok" || !modificaSlot) return;
+function riempiModifica() {
   const f = $("#form-modifica");
-  const body = { piano: state.piano, slot_id: modificaSlot, tutti_i_blocchi: f.elements.tutti.checked };
+  const ex = modificaEx;
+  const v = f.elements.ambito.value;
+  const w = ex.settimane.find((x) => String(x.settimana) === v) || ex.settimane.find((x) => x.tipo === "carico") || ex.settimane[0];
+  const r = w.ripetizioni || ex.ripetizioni;
+  f.elements.serie.value = w.serie;
+  f.elements.rip_min.value = r.min;
+  f.elements.rip_max.value = r.max;
+  f.elements.schema.value = (w.schema_ripetizioni || (w.ripetizioni ? [] : ex.schema_ripetizioni) || []).join(",");
+}
+
+async function salvaModifica() {
+  if ($("#dlg-modifica").returnValue !== "ok" || !modificaEx) return;
+  const f = $("#form-modifica");
+  const ambito = f.elements.ambito.value;
+  const body = { piano: state.piano, slot_id: modificaEx.slot_id, tutti_i_blocchi: ambito === "piano" };
+  if (ambito === "blocco") body.settimane = modificaEx.settimane.map((w) => w.settimana);
+  else if (ambito !== "piano") body.settimane = [parseInt(ambito, 10)];
   const schema = f.elements.schema.value.split(/[,\s/]+/).map((x) => parseInt(x, 10)).filter((x) => !isNaN(x));
   if (schema.length) body.schema_ripetizioni = schema;
   else {
@@ -458,7 +479,7 @@ async function salvaModifica() {
   salvaPiano(piano);
   renderSedute();
   renderAnalisi();
-  toast("Serie e ripetizioni aggiornate: guarda l'analisi del volume");
+  toast(body.settimane?.length === 1 ? `Settimana ${body.settimane[0]} aggiornata` : "Serie e ripetizioni aggiornate");
 }
 
 // dialog di scelta
@@ -552,6 +573,7 @@ async function init() {
   $("#sel-settimana-log").addEventListener("change", (e) => { state.settimanaLog = parseInt(e.target.value, 10); renderSedute(); });
   $("#sel-settimana-analisi").addEventListener("change", (e) => { state.settimanaAnalisi = parseInt(e.target.value, 10); renderAnalisi(); });
   $("#dlg-modifica").addEventListener("close", salvaModifica);
+  $("#form-modifica").elements.ambito.addEventListener("change", riempiModifica);
   $("#dlg-cerca").addEventListener("input", () => { clearTimeout(cercaTimer); cercaTimer = setTimeout(cercaEsercizi, 200); });
 
   try {

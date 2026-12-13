@@ -33,7 +33,7 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 | POST | `/api/piani/continua` | `{piano, settimane, seed?, modifiche_profilo?}` | Modalità 2: ciclo successivo |
 | POST | `/api/piani/sostituisci` | `{piano, slot_id, esercizio_id?, motivo}` | `motivo`: `rigenera` \| `non_mi_piace` \| `scelta` |
 | POST | `/api/piani/aggiungi` | `{piano, seduta_id, esercizio_id, serie?}` | Aggiunge un esercizio a una seduta |
-| POST | `/api/piani/modifica` | `{piano, slot_id, serie?, ripetizioni_min?, ripetizioni_max?, schema_ripetizioni?}` | Cambia serie e ripetizioni (es. piramide `[12, 10, 8, 6]`) |
+| POST | `/api/piani/modifica` | `{piano, slot_id, serie?, ripetizioni_min?, ripetizioni_max?, schema_ripetizioni?, settimane?, tutti_i_blocchi?}` | Cambia serie e ripetizioni (es. piramide `[12, 10, 8, 6]`). Con `settimane: [2]` solo quelle settimane, senza `settimane` tutte (lo scarico prende metà serie) |
 | POST | `/api/piani/rimuovi` | `{piano, slot_id}` | Toglie un esercizio |
 | POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
 | POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |

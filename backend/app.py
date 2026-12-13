@@ -200,6 +200,7 @@ def api_modifica():
             data.get("schema_ripetizioni"),
             bool(data.get("tutti_i_blocchi", True)),
             _seed(data),
+            data.get("settimane"),
         )
     )
 

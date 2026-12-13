@@ -54,8 +54,9 @@ def analizza(piano: dict) -> dict:
                     serie_s += n
                     durata_sec += n * (SECONDI_PER_SERIE + RECUPERO_SEC.get(ex["ruolo"], 75))
                     rir_pesati += n * pres["rir"]
-                    if pres.get("carico_kg") and ex["ripetizioni"]["unita"] == "ripetizioni":
-                        tonnellaggio += n * ex["ripetizioni"]["min"] * pres["carico_kg"]
+                    rr = pres.get("ripetizioni") or ex["ripetizioni"]
+                    if pres.get("carico_kg") and rr["unita"] == "ripetizioni":
+                        tonnellaggio += n * rr["min"] * pres["carico_kg"]
                     for g, c in _contributi(ex).items():
                         if g in vs:
                             vs[g] += c * n
