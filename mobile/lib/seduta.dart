@@ -4,8 +4,10 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'catalogo.dart';
 import 'diario.dart';
 import 'main.dart';
+import 'ricerca.dart';
 
 String formattaKg(dynamic kg) {
   final v = numero(kg);
@@ -62,6 +64,44 @@ class SedutaView extends StatelessWidget {
     if (valore != null) onEsito();
   }
 
+  Future<void> _aggiungi(BuildContext context) async {
+    final catalogo = stato.catalogo!;
+    final piano = stato.piano!;
+    final presenti = {for (final ex in esercizi(allenamento.seduta)) idEsercizio(ex)};
+    final esclusi = {...(((piano['profilo'] as Map?)?['esercizi_esclusi'] as List?) ?? []).map((e) => e.toString())};
+    final c = await Navigator.of(context).push<Json>(MaterialPageRoute(
+      builder: (_) => PaginaRicerca(catalogo: catalogo, titolo: 'Aggiungi a ${allenamento.nome}', escludi: {...presenti, ...esclusi}),
+    ));
+    if (c == null || !context.mounted) return;
+    var serie = 3;
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c2) => StatefulBuilder(
+        builder: (c2, setD) => AlertDialog(
+          title: Text(c['nome'].toString()),
+          content: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Lo aggiungo a ${allenamento.nome} in tutte le settimane del piano (nello scarico metà serie).'),
+            const SizedBox(height: 12),
+            Row(children: [
+              const Text('Serie'),
+              const Spacer(),
+              IconButton(onPressed: serie > 1 ? () => setD(() => serie--) : null, icon: const Icon(Icons.remove)),
+              Text('$serie', style: Theme.of(c2).textTheme.titleMedium),
+              IconButton(onPressed: serie < 6 ? () => setD(() => serie++) : null, icon: const Icon(Icons.add)),
+            ]),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c2, false), child: const Text('Annulla')),
+            FilledButton(onPressed: () => Navigator.pop(c2, true), child: const Text('Aggiungi')),
+          ],
+        ),
+      ),
+    );
+    if (ok != true) return;
+    aggiungiEsercizio(piano, intero(allenamento.seduta['indice']) ?? 0, c, catalogo, serie: serie);
+    stato.modificato(subito: true);
+  }
+
   @override
   Widget build(BuildContext context) {
     final a = allenamento;
@@ -96,10 +136,20 @@ class SedutaView extends StatelessWidget {
           SchedaEsercizio(
             key: ValueKey('${a.chiave}/${ex['slot_id']}/${esercizioFatto(ex, a.settimana)['id']}'),
             piano: stato.piano!,
+            catalogo: stato.catalogo,
             esercizio: ex,
             settimana: a.settimana,
             memoria: memoria,
             onModificato: stato.modificato,
+          ),
+        if (stato.catalogo != null)
+          Align(
+            alignment: Alignment.centerLeft,
+            child: TextButton.icon(
+              onPressed: () => _aggiungi(context),
+              icon: const Icon(Icons.add),
+              label: const Text('Aggiungi esercizio'),
+            ),
           ),
         const SizedBox(height: 8),
         if (esitoEsplicito(a.seduta, a.settimana) == null) ...[
@@ -140,12 +190,14 @@ class SchedaEsercizio extends StatefulWidget {
   const SchedaEsercizio({
     super.key,
     required this.piano,
+    required this.catalogo,
     required this.esercizio,
     required this.settimana,
     required this.memoria,
     required this.onModificato,
   });
   final Json piano;
+  final Catalogo? catalogo;
   final Json esercizio;
   final int settimana;
   final Map<String, Memoria> memoria;
@@ -215,6 +267,23 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
     _salva();
   }
 
+  Future<void> _rimuovi() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text('Togliere ${fatto['nome']}?'),
+        content: const Text('Lo tolgo da questa seduta in tutte le settimane del piano.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Togli')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    rimuoviEsercizio(widget.piano, ex);
+    widget.onModificato(subito: true);
+  }
+
   Future<void> _swap() async {
     final t = Theme.of(context).textTheme;
     final cs = Theme.of(context).colorScheme;
@@ -265,11 +334,49 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
                 ),
               ),
           if (alternative.isEmpty) const Padding(padding: EdgeInsets.all(16), child: Text('Nessuna alternativa nel piano.')),
+          if (widget.catalogo != null)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.search),
+              title: const Text('Cerca un altro esercizio'),
+              subtitle: const Text('Tutto il catalogo, come nella webapp'),
+              onTap: () => Navigator.pop(c, (const <String, dynamic>{}, 'cerca')),
+            ),
         ]),
       ),
     );
     if (scelta == null || !mounted) return;
-    final (alt, modo) = scelta;
+    var (alt, modo) = scelta;
+    if (modo == 'cerca') {
+      final esclusi = {...(((widget.piano['profilo'] as Map?)?['esercizi_esclusi'] as List?) ?? []).map((e) => e.toString())};
+      final c = await Navigator.of(context).push<Json>(MaterialPageRoute(
+        builder: (_) => PaginaRicerca(
+          catalogo: widget.catalogo!,
+          titolo: 'Al posto di ${fatto['nome']}',
+          simileA: slot,
+          escludi: {fatto['id'].toString(), idEsercizio(ex), ...esclusi},
+        ),
+      ));
+      if (c == null || !mounted) return;
+      alt = alternativaDaCatalogo(c, widget.piano);
+      final kg = caricoAlternativa(ex, widget.settimana, alt, widget.memoria);
+      final m = await showDialog<String>(
+        context: context,
+        builder: (c2) => AlertDialog(
+          title: Text(c['nome'].toString()),
+          content: Text('Al posto di ${fatto['nome']}${kg != null ? ', circa ${formattaKg(kg)} kg' : ''}.'),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c2), child: const Text('Annulla')),
+            TextButton(onPressed: () => Navigator.pop(c2, 'oggi'), child: const Text('Solo oggi')),
+            TextButton(onPressed: () => Navigator.pop(c2, 'piano'), child: const Text('Per tutto il piano')),
+          ],
+        ),
+      );
+      if (m == null || !mounted) return;
+      modo = m;
+      // resta tra le alternative, così il nome si ritrova anche nel diario
+      if (!alternative.any((a) => a['id'] == alt['id'])) ex['alternative'] = [...alternative, alt];
+    }
     if (modo == 'oggi') {
       scambiaSoloOggi(ex, widget.settimana, alt['id'] == idEsercizio(ex) ? null : alt);
       widget.onModificato(subito: true);
@@ -330,6 +437,13 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Text(e['nome'].toString(), style: t.titleMedium)),
+            if (rimovibile(widget.piano, ex))
+              IconButton(
+                visualDensity: VisualDensity.compact,
+                tooltip: 'Togli dal piano',
+                icon: const Icon(Icons.delete_outline),
+                onPressed: _rimuovi,
+              ),
             IconButton(
               visualDensity: VisualDensity.compact,
               tooltip: 'Cambia esercizio',

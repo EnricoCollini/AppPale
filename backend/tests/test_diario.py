@@ -24,7 +24,7 @@ def test_esercizio_ha_gruppi_muscolari():
         for ex in s["esercizi"]:
             assert ex["esercizio"]["gruppi"], ex["esercizio"]["id"]
             assert all(0 < c <= 1 for c in ex["esercizio"]["gruppi"].values())
-    assert p["versione_schema"] == "1.2"
+    assert p["versione_schema"] == "1.3"
 
 
 def test_e1rm_con_rir_assunto():
@@ -174,3 +174,27 @@ def test_modifiche_dalla_webapp_non_perdono_il_diario():
     voce = _primo(p)["log"][0]
     assert voce["esercizio_id"] == vecchio and voce["serie"] == [{"kg": 50, "ripetizioni": 8}]
     assert memoria_esercizi(p)[vecchio]["ultime_serie"][0]["kg"] == 50
+
+
+def test_catalogo_app_allineato():
+    """mobile/assets/catalogo.json deve corrispondere al database (rigenera con
+    python backend/scripts/esporta_catalogo.py)."""
+    import importlib.util
+
+    script = Path(__file__).resolve().parents[1] / "scripts" / "esporta_catalogo.py"
+    spec = importlib.util.spec_from_file_location("esporta_catalogo", script)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    assert mod.DESTINAZIONE.read_text(encoding="utf-8") == mod.testo()
+
+
+def test_stime_e1rm_nel_piano():
+    p = genera_piano(BASE, 4, seed=10)
+    stime = p["parametri"]["stime_e1rm"]
+    assert len(stime) > 20 and all(v > 0 for v in stime.values())
+    # le alternative usano le stesse stime
+    for s in p["blocchi"][0]["sedute"]:
+        for ex in s["esercizi"]:
+            for a in ex["alternative"]:
+                if a["e1rm_kg"]:
+                    assert a["e1rm_kg"] == stime[a["id"]]
