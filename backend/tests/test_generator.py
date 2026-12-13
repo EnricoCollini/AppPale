@@ -169,3 +169,18 @@ def test_giorni_oltre_il_massimo_per_livello():
     piano = genera_piano({**BASE, "giorni": 6, "esperienza": "principiante"}, 4, seed=1)
     assert piano["parametri"]["giorni_pesi"] == 4
     assert len(piano["blocchi"][0]["sedute"]) == 4
+
+
+def test_piano_lungo_ruota_accessori_tra_blocchi():
+    from generator.planner import genera_piano
+
+    for seed in (5, 6, 7, 8):
+        p = genera_piano({"sesso": "M", "eta": 30, "giorni": 3, "esperienza": "intermedio"}, 12, seed)
+        ids = [
+            {e["esercizio"]["id"] for s in b["sedute"] for e in s["esercizi"] if e["ruolo"] != "principale"}
+            for b in p["blocchi"]
+        ]
+        # ogni blocco cambia almeno un terzo degli accessori, e il blocco 3 non torna uguale al blocco 1
+        assert len(ids[1] - ids[0]) >= len(ids[0]) / 3
+        assert len(ids[2] - ids[1]) >= len(ids[1]) / 3
+        assert len(ids[2] & ids[0]) <= len(ids[0]) / 2

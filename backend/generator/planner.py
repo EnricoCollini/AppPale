@@ -712,22 +712,37 @@ class Generatore:
         }
 
     # -------------------------------------------------------------- blocchi
-    def ruota(self, sedute, usati_prec: set[str], quota: float = 0.4):
-        """Nuovo blocco: tiene i principali, ruota una parte di accessori e isolamenti
-        [GEN 7.2, Kassiano 2022: variare poco e con criterio]."""
+    def ruota(self, sedute, storico: set[str], quota: float = 0.5):
+        """Nuovo blocco: tiene i principali, ruota circa metà di accessori e isolamenti
+        [GEN 7.2, Kassiano 2022: variare poco e con criterio].
+
+        Ruota prima gli slot rimasti uguali nel blocco precedente e preferisce
+        esercizi mai usati nei blocchi precedenti (storico), così nei piani da
+        8-12 settimane il blocco 3 non torna uguale al blocco 1."""
         ruotabili = [(s, sl) for s in sedute for sl in s["slots"] if sl["ruolo"] != "principale"]
         n = max(1, round(len(ruotabili) * quota)) if ruotabili else 0
-        scelti = self.rng.sample(ruotabili, min(n, len(ruotabili)))
+        prec = getattr(self, "_ruotati_prec", set())
+        fermi = [x for x in ruotabili if id(x[1]) not in prec]
+        appena = [x for x in ruotabili if id(x[1]) in prec]
+        self.rng.shuffle(fermi)
+        self.rng.shuffle(appena)
+        scelti = (fermi + appena)[:n]
         usati = {sl["esercizio"]["id"] for s in sedute for sl in s["slots"]}
         cambiati = 0
+        ruotati = set()
         for s, sl in scelti:
             vecchio = sl["esercizio"]
             seduta_altri = [x["esercizio"] for x in s["slots"] if x is not sl]
-            nuovo = scegli(sl, self.sel, seduta_altri, usati - {vecchio["id"]}, escludi={vecchio["id"]})
+            nuovo = scegli(sl, self.sel, seduta_altri, usati - {vecchio["id"]}, escludi=storico | usati) or scegli(
+                sl, self.sel, seduta_altri, usati - {vecchio["id"]}, escludi={vecchio["id"]}
+            )
             if nuovo:
                 sl["esercizio"] = nuovo
                 usati.add(nuovo["id"])
+                storico.add(nuovo["id"])
+                ruotati.add(id(sl))
                 cambiati += 1
+        self._ruotati_prec = ruotati
         return cambiati
 
     def esporta_blocco(self, sedute, blocco, n_carico, settimane_carico_prec, b_idx) -> dict:
@@ -788,10 +803,10 @@ class Generatore:
         blocchi_def = struttura_blocchi(self.settimane, self.L, self.p["obiettivo"])
         blocchi = []
         settimane_carico = 0
+        storico = {sl["esercizio"]["id"] for s in sedute for sl in s["slots"]}
         for b_idx, blocco in enumerate(blocchi_def):
             if b_idx > 0:
-                usati_prec = {sl["esercizio"]["id"] for s in sedute for sl in s["slots"]}
-                self.ruota(sedute, usati_prec)
+                self.ruota(sedute, storico)
                 self.bilancia(sedute, target_settimana(self.target, b_idx, 0), usati=usati)
                 self.bilancia_push_pull(sedute)
                 self.controlla_durata(sedute)
