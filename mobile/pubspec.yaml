@@ -57,6 +57,17 @@ dev_dependencies:
 flutter:
   assets:
     - assets/catalogo.json
+    - assets/animazioni/
+    - assets/animazioni/sprite/
+
+  # font pixel (SIL Open Font License, testi in assets/fonts)
+  fonts:
+    - family: PressStart2P
+      fonts:
+        - asset: assets/fonts/PressStart2P-Regular.ttf
+    - family: PixelifySans
+      fonts:
+        - asset: assets/fonts/PixelifySans.ttf
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

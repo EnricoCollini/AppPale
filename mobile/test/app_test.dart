@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:apppale_palestra/archivio.dart';
 import 'package:apppale_palestra/main.dart';
 import 'package:apppale_palestra/ricerca.dart';
+import 'package:apppale_palestra/sprite.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:material_ui/material_ui.dart';
@@ -23,6 +24,7 @@ Future<void> attendiCaricamento(WidgetTester tester) async {
 }
 
 void main() {
+  SpriteEsercizio.animazioniAttive = false;
   testWidgets('senza piano chiede di importarlo', (tester) async {
     final dir = Directory.systemTemp.createTempSync('apppale');
     await tester.pumpWidget(AppPale(archivio: Archivio(dir)));
@@ -55,7 +57,8 @@ void main() {
     await tester.scrollUntilVisible(find.text('Seduta completata'), 300, scrollable: find.byType(Scrollable).first);
     expect(find.text('Seduta completata'), findsOneWidget);
     // registro una serie e chiudo la seduta: si passa alla prossima e il file è salvato
-    await tester.scrollUntilVisible(find.text('S1').first, -300, scrollable: find.byType(Scrollable).first);
+    await tester.drag(find.byType(Scrollable).first, const Offset(0, 3000));
+    await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField).at(0), '62,5');
     await tester.enterText(find.byType(TextField).at(1), '8');
     await tester.scrollUntilVisible(find.text('Seduta completata'), 300, scrollable: find.byType(Scrollable).first);

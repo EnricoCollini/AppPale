@@ -8,6 +8,8 @@ import 'catalogo.dart';
 import 'diario.dart';
 import 'main.dart';
 import 'ricerca.dart';
+import 'sprite.dart';
+import 'tema.dart';
 
 String formattaKg(dynamic kg) {
   final v = numero(kg);
@@ -116,7 +118,7 @@ class SedutaView extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 4, 4, 8),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(a.nome, style: t.headlineSmall),
+            Text(a.nome.toUpperCase(), style: t.headlineSmall),
             Text(
               ['Settimana ${a.settimana}', if (a.tipo == 'scarico') 'scarico: carichi leggeri', if (a.seduta['durata_stimata_min'] != null) '~${a.seduta['durata_stimata_min']} min']
                   .join(' · '),
@@ -267,6 +269,23 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
     _salva();
   }
 
+  void _tecnica(List<Object> cue) {
+    final t = Theme.of(context).textTheme;
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (_) => SafeArea(
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), children: [
+          Center(child: SpriteEsercizio(esercizioId: fatto['id'].toString(), lato: 192)),
+          const SizedBox(height: 14),
+          Text(fatto['nome'].toString(), style: t.titleMedium),
+          for (final c in cue) Padding(padding: const EdgeInsets.only(top: 6), child: Text('▸ $c')),
+        ]),
+      ),
+    );
+  }
+
   Future<void> _rimuovi() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -310,12 +329,17 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
             ),
           for (final a in alternative)
             if (a['id'] != fatto['id'])
-              Card(
-                margin: const EdgeInsets.only(top: 8),
+              Riquadro(
+                margin: const EdgeInsets.only(top: 10, right: 4),
+                padding: const EdgeInsets.fromLTRB(10, 10, 6, 2),
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                  padding: EdgeInsets.zero,
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(a['nome'].toString(), style: t.titleSmall),
+                    Row(children: [
+                      SpriteEsercizio(esercizioId: a['id'].toString(), lato: 48, animata: false),
+                      const SizedBox(width: 10),
+                      Expanded(child: Text(a['nome'].toString(), style: t.titleMedium?.copyWith(fontSize: 17))),
+                    ]),
                     Text(
                       [
                         (a['attrezzatura'] as List?)?.join(', ') ?? '',
@@ -430,12 +454,18 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
     final sost = ex['sostituzione'] as Map?;
     final cue = (e['cue_tecnici'] as List?)?.cast<Object>() ?? const [];
 
-    return Card(
-      margin: const EdgeInsets.symmetric(vertical: 6),
+    return Riquadro(
+      accento: soloOggi ? Arcade.ciano : null,
+      padding: const EdgeInsets.fromLTRB(12, 12, 8, 6),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 8),
+        padding: EdgeInsets.zero,
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            GestureDetector(
+              onTap: () => _tecnica(cue),
+              child: SpriteEsercizio(esercizioId: e['id'].toString(), lato: 72),
+            ),
+            const SizedBox(width: 10),
             Expanded(child: Text(e['nome'].toString(), style: t.titleMedium)),
             if (rimovibile(widget.piano, ex))
               IconButton(
@@ -450,22 +480,12 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
               icon: const Icon(Icons.swap_horiz),
               onPressed: _swap,
             ),
-            if (cue.isNotEmpty)
-              IconButton(
-                visualDensity: VisualDensity.compact,
-                tooltip: 'Tecnica',
-                icon: const Icon(Icons.info_outline),
-                onPressed: () => showModalBottomSheet<void>(
-                  context: context,
-                  showDragHandle: true,
-                  builder: (_) => SafeArea(
-                    child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), children: [
-                      Text(e['nome'].toString(), style: t.titleMedium),
-                      for (final c in cue) Padding(padding: const EdgeInsets.only(top: 6), child: Text('• $c')),
-                    ]),
-                  ),
-                ),
-              ),
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: 'Tecnica',
+              icon: const Icon(Icons.info_outline),
+              onPressed: () => _tecnica(cue),
+            ),
           ]),
           if (soloOggi)
             Text('Solo oggi, al posto di ${(ex['esercizio'] as Map)['nome']}', style: t.labelMedium?.copyWith(color: cs.tertiary))
@@ -474,13 +494,13 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
           Text(
             [testoPrescrizione(ex, widget.settimana), if (kgPiano.isNotEmpty) '$kgPiano kg suggeriti', if (ex['recupero_sec'] != null) 'rec. ${ex['recupero_sec']}"']
                 .join(' · '),
-            style: t.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
+            style: const TextStyle(fontFamily: Arcade.pixel, fontSize: 9.5, height: 1.7, color: Arcade.muted),
           ),
           if (mem != null && mem.ultimeSerie.isNotEmpty)
             Container(
               margin: const EdgeInsets.only(top: 8),
               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(color: cs.secondaryContainer, borderRadius: BorderRadius.circular(8)),
+              decoration: BoxDecoration(color: cs.secondaryContainer, border: const Border(left: BorderSide(color: Arcade.giallo, width: 4))),
               child: Row(children: [
                 Icon(Icons.history, size: 18, color: cs.onSecondaryContainer),
                 const SizedBox(width: 6),
@@ -488,11 +508,11 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
                   child: Text(
                     'Ultime: ${mem.ultimeSerie.map((s) => formattaKg(s['kg']).isEmpty ? '${s['ripetizioni']}' : '${formattaKg(s['kg'])}×${s['ripetizioni']}').join('  ')}'
                     '${mem.data != null ? '  (${formattaData(mem.data)})' : ''}',
-                    style: t.bodyMedium?.copyWith(color: cs.onSecondaryContainer),
+                    style: const TextStyle(fontFamily: Arcade.pixel, fontSize: 9.5, height: 1.7, color: Arcade.testo),
                   ),
                 ),
                 if (mem.e1rmKg != null)
-                  Text('1RM ~${formattaKg(mem.e1rmKg)}', style: t.labelLarge?.copyWith(color: cs.onSecondaryContainer)),
+                  Text('e1RM ${formattaKg(mem.e1rmKg)}', style: t.labelLarge?.copyWith(color: cs.onSecondaryContainer)),
               ]),
             ),
           const SizedBox(height: 6),
@@ -556,7 +576,10 @@ class _Campo extends StatelessWidget {
       keyboardType: TextInputType.numberWithOptions(decimal: decimali),
       inputFormatters: [FilteringTextInputFormatter.allow(RegExp(decimali ? r'[0-9.,]' : r'[0-9]'))],
       textAlign: TextAlign.center,
+      // numeri nel font pixel "a blocchi": cifre più leggibili in palestra
+      style: const TextStyle(fontFamily: Arcade.pixel, fontSize: 13, color: Arcade.testo),
       decoration: InputDecoration(
+        hintStyle: const TextStyle(fontFamily: Arcade.pixel, fontSize: 13, color: Arcade.muted),
         isDense: true,
         hintText: hint,
         suffixText: suffisso,

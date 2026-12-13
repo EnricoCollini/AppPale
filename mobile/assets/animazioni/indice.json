@@ -1,0 +1,712 @@
+{
+ "versione": 1,
+ "frame": [
+  64,
+  64
+ ],
+ "animazioni": {
+  "split_squat_manubri": {
+   "file": "sprite/split_squat_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "split_squat_corpo_libero": {
+   "file": "sprite/split_squat_corpo_libero.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "affondo_indietro_manubri": {
+   "file": "sprite/affondo_indietro_manubri.png",
+   "n_frame": 25,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "affondo_indietro_corpo_libero": {
+   "file": "sprite/affondo_indietro_corpo_libero.png",
+   "n_frame": 25,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "squat_bulgaro": {
+   "file": "sprite/squat_bulgaro.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "step_up_manubri": {
+   "file": "sprite/step_up_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "hyperextension_45": {
+   "file": "sprite/hyperextension_45.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "curl_manubri": {
+   "file": "sprite/curl_manubri.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "curl_bilanciere": {
+   "file": "sprite/curl_bilanciere.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "curl_cavo": {
+   "file": "sprite/curl_cavo.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "curl_panca_scott": {
+   "file": "sprite/curl_panca_scott.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pushdown_cavo": {
+   "file": "sprite/pushdown_cavo.png",
+   "n_frame": 17,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "french_press_manubrio": {
+   "file": "sprite/french_press_manubrio.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "estensioni_tricipiti_cavo": {
+   "file": "sprite/estensioni_tricipiti_cavo.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "alzate_frontali": {
+   "file": "sprite/alzate_frontali.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "alzate_posteriori": {
+   "file": "sprite/alzate_posteriori.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "plank": {
+   "file": "sprite/plank.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "hollow_body": {
+   "file": "sprite/hollow_body.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "crunch": {
+   "file": "sprite/crunch.png",
+   "n_frame": 17,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "crunch_cavo": {
+   "file": "sprite/crunch_cavo.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "crunch_macchina": {
+   "file": "sprite/crunch_macchina.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "ginocchia_al_petto_sbarra": {
+   "file": "sprite/ginocchia_al_petto_sbarra.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "leg_raise_sbarra": {
+   "file": "sprite/leg_raise_sbarra.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "dead_bug": {
+   "file": "sprite/dead_bug.png",
+   "n_frame": 32,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "bird_dog": {
+   "file": "sprite/bird_dog.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "ab_wheel": {
+   "file": "sprite/ab_wheel.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pallof_press": {
+   "file": "sprite/pallof_press.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pallof_press_in_ginocchio": {
+   "file": "sprite/pallof_press_in_ginocchio.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "farmer_walk": {
+   "file": "sprite/farmer_walk.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "suitcase_carry": {
+   "file": "sprite/suitcase_carry.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "alzate_laterali_manubri": {
+   "file": "sprite/alzate_laterali_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "alzate_laterali_cavo": {
+   "file": "sprite/alzate_laterali_cavo.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "alzate_laterali_macchina": {
+   "file": "sprite/alzate_laterali_macchina.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "scrollate_manubri": {
+   "file": "sprite/scrollate_manubri.png",
+   "n_frame": 16,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "scrollate_bilanciere": {
+   "file": "sprite/scrollate_bilanciere.png",
+   "n_frame": 16,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "pectoral_machine": {
+   "file": "sprite/pectoral_machine.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "reverse_pec_deck": {
+   "file": "sprite/reverse_pec_deck.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "croci_ai_cavi": {
+   "file": "sprite/croci_ai_cavi.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "croci_cavi_dal_basso": {
+   "file": "sprite/croci_cavi_dal_basso.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "abduzioni_macchina": {
+   "file": "sprite/abduzioni_macchina.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "adduzioni_macchina": {
+   "file": "sprite/adduzioni_macchina.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "abduzioni_cavo": {
+   "file": "sprite/abduzioni_cavo.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "woodchop_cavo": {
+   "file": "sprite/woodchop_cavo.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "russian_twist": {
+   "file": "sprite/russian_twist.png",
+   "n_frame": 16,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "leg_extension": {
+   "file": "sprite/leg_extension.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "leg_curl_seduto": {
+   "file": "sprite/leg_curl_seduto.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "leg_curl_sdraiato": {
+   "file": "sprite/leg_curl_sdraiato.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "nordic_curl": {
+   "file": "sprite/nordic_curl.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "slanci_glutei_cavo": {
+   "file": "sprite/slanci_glutei_cavo.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "calf_in_piedi": {
+   "file": "sprite/calf_in_piedi.png",
+   "n_frame": 17,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "calf_seduto": {
+   "file": "sprite/calf_seduto.png",
+   "n_frame": 17,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "calf_leg_press": {
+   "file": "sprite/calf_leg_press.png",
+   "n_frame": 17,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "hip_thrust": {
+   "file": "sprite/hip_thrust.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "ponte_glutei": {
+   "file": "sprite/ponte_glutei.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "leg_press": {
+   "file": "sprite/leg_press.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "panca_piana_bilanciere": {
+   "file": "sprite/panca_piana_bilanciere.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "panca_piana_manubri": {
+   "file": "sprite/panca_piana_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "croci_manubri": {
+   "file": "sprite/croci_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pullover_manubrio": {
+   "file": "sprite/pullover_manubrio.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "skull_crusher": {
+   "file": "sprite/skull_crusher.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "panca_inclinata_bilanciere": {
+   "file": "sprite/panca_inclinata_bilanciere.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "panca_inclinata_manubri": {
+   "file": "sprite/panca_inclinata_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "curl_panca_inclinata": {
+   "file": "sprite/curl_panca_inclinata.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "panca_declinata": {
+   "file": "sprite/panca_declinata.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "plank_laterale": {
+   "file": "sprite/plank_laterale.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "plank_laterale_ginocchia": {
+   "file": "sprite/plank_laterale_ginocchia.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "chest_press": {
+   "file": "sprite/chest_press.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "push_up": {
+   "file": "sprite/push_up.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "push_up_ginocchia": {
+   "file": "sprite/push_up_ginocchia.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "lento_avanti_bilanciere": {
+   "file": "sprite/lento_avanti_bilanciere.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "lento_in_piedi_manubri": {
+   "file": "sprite/lento_in_piedi_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "lento_seduto_manubri": {
+   "file": "sprite/lento_seduto_manubri.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "lento_seduto_macchina": {
+   "file": "sprite/lento_seduto_macchina.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "dip_parallele": {
+   "file": "sprite/dip_parallele.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "squat_bilanciere": {
+   "file": "sprite/squat_bilanciere.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "front_squat": {
+   "file": "sprite/front_squat.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "goblet_squat": {
+   "file": "sprite/goblet_squat.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "squat_corpo_libero": {
+   "file": "sprite/squat_corpo_libero.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "belt_squat": {
+   "file": "sprite/belt_squat.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "hack_squat": {
+   "file": "sprite/hack_squat.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "stacco_da_terra": {
+   "file": "sprite/stacco_da_terra.png",
+   "n_frame": 23,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "stacco_rumeno_bilanciere": {
+   "file": "sprite/stacco_rumeno_bilanciere.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "stacco_rumeno_manubri": {
+   "file": "sprite/stacco_rumeno_manubri.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "kettlebell_swing": {
+   "file": "sprite/kettlebell_swing.png",
+   "n_frame": 13,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pull_through_cavo": {
+   "file": "sprite/pull_through_cavo.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "rematore_bilanciere": {
+   "file": "sprite/rematore_bilanciere.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "rematore_manubri": {
+   "file": "sprite/rematore_manubri.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "rematore_manubrio_un_braccio": {
+   "file": "sprite/rematore_manubrio_un_braccio.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "rematore_petto_appoggiato": {
+   "file": "sprite/rematore_petto_appoggiato.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pulley_basso": {
+   "file": "sprite/pulley_basso.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "rematore_inverso": {
+   "file": "sprite/rematore_inverso.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "trazioni": {
+   "file": "sprite/trazioni.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "trazioni_zavorrate": {
+   "file": "sprite/trazioni_zavorrate.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "lat_machine": {
+   "file": "sprite/lat_machine.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pulldown_braccia_tese": {
+   "file": "sprite/pulldown_braccia_tese.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "face_pull": {
+   "file": "sprite/face_pull.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  }
+ },
+ "esercizi": {
+  "ab_crunch_machine": "crunch_macchina",
+  "ab_wheel_rollout_kneeling": "ab_wheel",
+  "arnold_press": "lento_seduto_manubri",
+  "assisted_dip_machine": "dip_parallele",
+  "assisted_pull_up_machine": "trazioni",
+  "back_extension_45": "hyperextension_45",
+  "back_squat_high_bar": "squat_bilanciere",
+  "back_squat_low_bar": "squat_bilanciere",
+  "barbell_bench_press": "panca_piana_bilanciere",
+  "barbell_bent_over_row": "rematore_bilanciere",
+  "barbell_curl": "curl_bilanciere",
+  "barbell_hip_thrust": "hip_thrust",
+  "barbell_overhead_press": "lento_avanti_bilanciere",
+  "barbell_romanian_deadlift": "stacco_rumeno_bilanciere",
+  "barbell_shrug": "scrollate_bilanciere",
+  "belt_squat": "belt_squat",
+  "bird_dog": "bird_dog",
+  "bodyweight_squat": "squat_corpo_libero",
+  "bulgarian_split_squat_dumbbell": "squat_bulgaro",
+  "cable_crossover": "croci_ai_cavi",
+  "cable_crunch": "crunch_cavo",
+  "cable_curl": "curl_cavo",
+  "cable_glute_kickback": "slanci_glutei_cavo",
+  "cable_hip_abduction": "abduzioni_cavo",
+  "cable_lateral_raise": "alzate_laterali_cavo",
+  "cable_pallof_press": "pallof_press",
+  "cable_pull_through": "pull_through_cavo",
+  "cable_pushdown": "pushdown_cavo",
+  "cable_rear_delt_fly": "reverse_pec_deck",
+  "cable_woodchop": "woodchop_cavo",
+  "chest_press_machine": "chest_press",
+  "chest_supported_dumbbell_row": "rematore_petto_appoggiato",
+  "chin_up": "trazioni",
+  "close_grip_bench_press": "panca_piana_bilanciere",
+  "close_grip_lat_pulldown": "lat_machine",
+  "conventional_deadlift": "stacco_da_terra",
+  "crunch": "crunch",
+  "dead_bug": "dead_bug",
+  "decline_bench_press": "panca_declinata",
+  "dumbbell_bench_press": "panca_piana_manubri",
+  "dumbbell_bent_over_row": "rematore_manubri",
+  "dumbbell_curl": "curl_manubri",
+  "dumbbell_fly": "croci_manubri",
+  "dumbbell_front_raise": "alzate_frontali",
+  "dumbbell_lateral_raise": "alzate_laterali_manubri",
+  "dumbbell_pullover": "pullover_manubrio",
+  "dumbbell_reverse_lunge": "affondo_indietro_manubri",
+  "dumbbell_romanian_deadlift": "stacco_rumeno_manubri",
+  "dumbbell_shrug": "scrollate_manubri",
+  "dumbbell_split_squat": "split_squat_manubri",
+  "dumbbell_step_up": "step_up_manubri",
+  "dumbbell_suitcase_hold": "suitcase_carry",
+  "dumbbell_walking_lunge": "affondo_indietro_manubri",
+  "face_pull": "face_pull",
+  "farmer_carry_dumbbell": "farmer_walk",
+  "front_plank": "plank",
+  "front_squat": "front_squat",
+  "glute_bridge": "ponte_glutei",
+  "glute_kickback_machine": "slanci_glutei_cavo",
+  "goblet_squat_dumbbell": "goblet_squat",
+  "hack_squat": "hack_squat",
+  "half_kneeling_pallof_press": "pallof_press_in_ginocchio",
+  "hammer_curl": "curl_manubri",
+  "hanging_knee_raise": "ginocchia_al_petto_sbarra",
+  "hanging_leg_raise": "leg_raise_sbarra",
+  "heels_elevated_goblet_squat": "goblet_squat",
+  "hip_abduction_machine": "abduzioni_macchina",
+  "hip_adduction_machine": "adduzioni_macchina",
+  "hip_thrust_machine": "hip_thrust",
+  "hollow_body_hold": "hollow_body",
+  "incline_barbell_bench_press": "panca_inclinata_bilanciere",
+  "incline_dumbbell_curl": "curl_panca_inclinata",
+  "incline_dumbbell_press": "panca_inclinata_manubri",
+  "inverted_row": "rematore_inverso",
+  "kettlebell_swing": "kettlebell_swing",
+  "knee_push_up": "push_up_ginocchia",
+  "lat_pulldown": "lat_machine",
+  "lateral_raise_machine": "alzate_laterali_macchina",
+  "leg_extension": "leg_extension",
+  "leg_press": "leg_press",
+  "leg_press_calf_raise": "calf_leg_press",
+  "low_to_high_cable_fly": "croci_cavi_dal_basso",
+  "lying_leg_curl": "leg_curl_sdraiato",
+  "machine_pulldown": "lat_machine",
+  "machine_row": "pulley_basso",
+  "neutral_grip_pull_up": "trazioni",
+  "nordic_curl": "nordic_curl",
+  "one_arm_dumbbell_row": "rematore_manubrio_un_braccio",
+  "overhead_cable_extension": "estensioni_tricipiti_cavo",
+  "overhead_dumbbell_extension": "french_press_manubrio",
+  "parallel_bar_dip": "dip_parallele",
+  "pec_deck": "pectoral_machine",
+  "pendulum_squat": "hack_squat",
+  "preacher_curl_machine": "curl_panca_scott",
+  "pull_up": "trazioni",
+  "push_up": "push_up",
+  "rear_delt_dumbbell_fly": "alzate_posteriori",
+  "reverse_lunge_bodyweight": "affondo_indietro_corpo_libero",
+  "reverse_pec_deck": "reverse_pec_deck",
+  "russian_twist_bodyweight": "russian_twist",
+  "seated_cable_row": "pulley_basso",
+  "seated_calf_raise_machine": "calf_seduto",
+  "seated_dumbbell_shoulder_press": "lento_seduto_manubri",
+  "seated_leg_curl": "leg_curl_seduto",
+  "short_lever_copenhagen_plank": "plank_laterale",
+  "shoulder_press_machine": "lento_seduto_macchina",
+  "side_plank": "plank_laterale",
+  "side_plank_knees": "plank_laterale_ginocchia",
+  "single_arm_cable_row": "pulley_basso",
+  "single_leg_extension": "leg_extension",
+  "skull_crusher": "skull_crusher",
+  "smith_bench_press": "panca_piana_bilanciere",
+  "smith_bulgarian_split_squat": "squat_bulgaro",
+  "smith_machine_squat": "squat_bilanciere",
+  "smith_shoulder_press": "lento_seduto_macchina",
+  "split_squat_bodyweight": "split_squat_corpo_libero",
+  "standing_calf_raise_machine": "calf_in_piedi",
+  "standing_dumbbell_shoulder_press": "lento_in_piedi_manubri",
+  "straight_arm_pulldown": "pulldown_braccia_tese",
+  "suitcase_carry_dumbbell": "suitcase_carry",
+  "sumo_deadlift": "stacco_da_terra",
+  "t_bar_row": "rematore_bilanciere",
+  "trap_bar_deadlift": "stacco_da_terra",
+  "tricep_extension_machine": "pushdown_cavo",
+  "weighted_pull_up": "trazioni_zavorrate"
+ }
+}

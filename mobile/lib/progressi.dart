@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'diario.dart';
 import 'seduta.dart' show formattaKg;
+import 'tema.dart';
 
 class TabProgressi extends StatefulWidget {
   const TabProgressi({super.key, required this.piano});
@@ -67,7 +68,7 @@ class _TabProgressiState extends State<TabProgressi> {
           settimane: sett,
           serie: [
             SerieGrafico('e1RM stimato', cs.primary, e1),
-            SerieGrafico('Kg più alto', cs.tertiary, kg),
+            SerieGrafico('Kg più alto', Arcade.rosso, kg),
           ],
           formato: (v) => '${formattaKg(v.round())} kg',
         ),
@@ -113,13 +114,9 @@ class _TabProgressiState extends State<TabProgressi> {
             child: Row(children: [
               SizedBox(width: 120, child: Text(etichetteGruppi[g.key] ?? g.key, overflow: TextOverflow.ellipsis)),
               Expanded(
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(4),
-                  child: LinearProgressIndicator(
-                    value: math.min(1, g.value.fatte / g.value.pianificate),
-                    minHeight: 10,
-                    backgroundColor: cs.surfaceContainerHighest,
-                  ),
+                child: BarraABlocchi(
+                  valore: math.min(1, g.value.fatte / g.value.pianificate),
+                  colore: g.value.fatte >= g.value.pianificate ? Arcade.verde : Arcade.giallo,
                 ),
               ),
               SizedBox(

@@ -13,6 +13,8 @@ App Flutter da usare in palestra con il piano generato dalla webapp. Funziona of
 
 Importando un piano nuovo, la memoria delle ultime serie per esercizio non si perde: passa nello storico del piano nuovo (lo fa anche la webapp quando genera la continuazione).
 
+Stile arcade come la webapp: stessa palette delle animazioni, font pixel (Press Start 2P e Pixelify Sans, SIL Open Font License, licenze in `assets/fonts`), riquadri squadrati. Ogni esercizio mostra la sua animazione pixel art (tocca lo sprite per vederla grande con la tecnica), anche offline.
+
 ## Build dell'APK sul PC (Windows)
 
 Serve Flutter **3.50 o più recente** (`flutter upgrade`) e Android Studio con l'Android SDK.
@@ -40,6 +42,10 @@ lib/seduta.dart      registrazione di una seduta
 lib/progressi.dart   grafici dei progressi
 lib/catalogo.dart    catalogo esercizi offline: ricerca, swap, aggiunta a una seduta
 lib/ricerca.dart     pagina di ricerca nel catalogo
+lib/tema.dart        stile arcade (palette, font, riquadri, barre a blocchi)
+lib/sprite.dart      animazioni pixel art degli esercizi
 assets/catalogo.json generato da backend/scripts/esporta_catalogo.py (non modificarlo a mano)
+assets/animazioni/   copia di shared/animazioni, fatta dallo stesso script
+assets/fonts/        font pixel e licenze
 test/                test; diario_test.dart legge ../shared/diario_esempio.json come il backend
 ```

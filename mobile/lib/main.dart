@@ -15,6 +15,8 @@ import 'catalogo.dart';
 import 'diario.dart';
 import 'progressi.dart';
 import 'seduta.dart';
+import 'sprite.dart';
+import 'tema.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,12 +29,10 @@ class AppPale extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const seme = Color(0xFF2E7D5B);
     return MaterialApp(
       title: 'AppPale',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: seme)),
-      darkTheme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: seme, brightness: Brightness.dark)),
+      theme: Arcade.tema(),
       home: Home(archivio: archivio ?? Archivio()),
     );
   }
@@ -48,6 +48,7 @@ class Stato extends ChangeNotifier {
   Timer? _timer;
 
   Future<void> avvia() async {
+    await IndiceAnimazioni.carica();
     try {
       catalogo = Catalogo.daJson(await rootBundle.loadString('assets/catalogo.json', cache: false));
     } catch (_) {
@@ -231,7 +232,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     final titoli = ['Allenamento', 'Piano', 'Progressi'];
     return Scaffold(
       appBar: AppBar(
-        title: Text(titoli[tab]),
+        title: Text(titoli[tab].toUpperCase()),
         actions: [
           IconButton(tooltip: 'Esporta JSON', icon: const Icon(Icons.upload_file), onPressed: esportaPiano),
           PopupMenuButton<String>(
@@ -269,9 +270,11 @@ class Benvenuto extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            Icon(Icons.fitness_center, size: 64, color: Theme.of(context).colorScheme.primary),
-            const SizedBox(height: 16),
-            Text('AppPale', style: t.headlineMedium, textAlign: TextAlign.center),
+            const Center(child: SpriteEsercizio(esercizioId: 'back_squat_high_bar', lato: 160)),
+            const SizedBox(height: 20),
+            Text('APPPALE',
+                style: t.headlineMedium?.copyWith(shadows: const [Shadow(color: Arcade.rosso, offset: Offset(3, 3))]),
+                textAlign: TextAlign.center),
             const SizedBox(height: 8),
             Text(
               'Genera il piano nella webapp sul PC, scaricalo con "Scarica JSON" e importalo qui. '
@@ -302,11 +305,12 @@ class TabOggi extends StatelessWidget {
     final prossimo = prossimoAllenamento(piano);
     if (prossimo == null) {
       return ListView(padding: const EdgeInsets.all(16), children: [
-        Card(
+        Riquadro(
+          accento: Arcade.giallo,
           child: Padding(
-            padding: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(4),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Ciclo finito 🎉', style: Theme.of(context).textTheme.titleLarge),
+              Text('CICLO FINITO!', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               Text('${st.completate} sedute completate, ${st.saltate} saltate. '
                   'Esporta il JSON e caricalo nella webapp per continuare la preparazione.'),

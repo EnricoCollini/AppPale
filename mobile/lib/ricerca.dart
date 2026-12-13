@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'catalogo.dart';
 import 'diario.dart';
+import 'sprite.dart';
 
 class PaginaRicerca extends StatefulWidget {
   const PaginaRicerca({super.key, required this.catalogo, required this.titolo, this.simileA, this.escludi = const {}});
@@ -69,6 +70,7 @@ class _PaginaRicercaState extends State<PaginaRicerca> {
                   itemBuilder: (_, i) {
                     final e = risultati[i];
                     return ListTile(
+                      leading: SpriteEsercizio(esercizioId: e['id'].toString(), lato: 44, animata: false),
                       title: Text(e['nome'].toString()),
                       subtitle: Text(_descrizione(e)),
                       onTap: () => Navigator.pop(context, e),

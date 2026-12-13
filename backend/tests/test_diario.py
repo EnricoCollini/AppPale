@@ -176,16 +176,31 @@ def test_modifiche_dalla_webapp_non_perdono_il_diario():
     assert memoria_esercizi(p)[vecchio]["ultime_serie"][0]["kg"] == 50
 
 
-def test_catalogo_app_allineato():
-    """mobile/assets/catalogo.json deve corrispondere al database (rigenera con
-    python backend/scripts/esporta_catalogo.py)."""
+def _script_esporta():
     import importlib.util
 
     script = Path(__file__).resolve().parents[1] / "scripts" / "esporta_catalogo.py"
     spec = importlib.util.spec_from_file_location("esporta_catalogo", script)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def test_catalogo_app_allineato():
+    """mobile/assets/catalogo.json deve corrispondere al database (rigenera con
+    python backend/scripts/esporta_catalogo.py)."""
+    mod = _script_esporta()
     assert mod.DESTINAZIONE.read_text(encoding="utf-8") == mod.testo()
+
+
+def test_animazioni_app_allineate():
+    """mobile/assets/animazioni deve essere la copia di shared/animazioni (stesso comando)."""
+    mod = _script_esporta()
+    attesi = mod.file_animazioni()
+    presenti = sorted(p.relative_to(mod.ANIMAZIONI_APP) for p in mod.ANIMAZIONI_APP.rglob("*") if p.is_file())
+    assert presenti == sorted(attesi)
+    for rel in attesi:
+        assert (mod.ANIMAZIONI_APP / rel).read_bytes() == (mod.ANIMAZIONI / rel).read_bytes(), rel
 
 
 def test_stime_e1rm_nel_piano():
