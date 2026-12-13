@@ -8,7 +8,11 @@
 // Cosa scrive l'app nel piano:
 // - esercizio.log: [{settimana, data, serie: [{kg, ripetizioni}]}]
 //   (solo le serie fatte davvero: 2 voci se ne hai fatte 2 su 3);
+//   con "esercizio_id" se quel giorno hai fatto un'alternativa (swap "solo oggi");
 // - seduta.esiti: [{settimana, stato: "completata"|"saltata", data}];
+// - swap "per tutto il piano": esercizio.esercizio diventa l'alternativa,
+//   esercizio.sostituzione = {da, da_nome, motivo, data}, il vecchio torna tra
+//   le alternative e (se non ti piace) va in profilo.esercizi_esclusi;
 // - all'import di un piano nuovo, storico.esercizi[id].ultime_serie/e1rm_kg
 //   per gli esercizi che il piano nuovo non ricorda ancora.
 
@@ -128,8 +132,22 @@ String testoPrescrizione(Json ex, int settimana) {
   final serie = p['serie'] ?? '?';
   if (schema is List && schema.isNotEmpty) return '$serie serie: ${schema.join('/')}$u';
   final min = rr['min'], max = rr['max'];
-  final range = min == max ? '$min' : '$min-$max';
-  return '$serie × $range$u';
+  if (min == null || min == max) return '$serie × ${min ?? '?'}$u';
+  return '$serie × ${ripetizioniIndicative(ex, settimana)}$u ($min-$max)';
+}
+
+/// Ripetizioni da proporre per la serie [indice]: quelle dello schema serie per
+/// serie (piramide), altrimenti il centro del range arrotondato per eccesso
+/// (6-8 -> 7, 8-12 -> 10). Come ripetizioni_indicative nel backend.
+int? ripetizioniIndicative(Json ex, int settimana, [int indice = 0]) {
+  final p = prescrizione(ex, settimana);
+  final schema = p['schema_ripetizioni'] ?? ex['schema_ripetizioni'];
+  if (schema is List && schema.isNotEmpty) return intero(schema[indice < schema.length ? indice : schema.length - 1]);
+  final rr = (p['ripetizioni'] ?? ex['ripetizioni']) as Map? ?? {};
+  final lo = intero(rr['min']);
+  if (lo == null) return null;
+  final hi = intero(rr['max']) ?? lo;
+  return (lo + hi + 1) ~/ 2;
 }
 
 // ------------------------------------------------------------------- diario
@@ -146,8 +164,14 @@ void registraSerie(Json ex, int settimana, List<Json> serie, {String? data}) {
   final vecchia = voceDiario(ex, settimana);
   log.removeWhere((v) => intero(v['settimana']) == settimana);
   final valide = serie.where((s) => s['ripetizioni'] != null).toList();
-  if (valide.isNotEmpty) {
-    log.add({'settimana': settimana, 'data': vecchia?['data'] ?? data ?? oggiIso(), 'serie': valide});
+  final fatto = vecchia?['esercizio_id'];
+  if (valide.isNotEmpty || fatto != null) {
+    log.add({
+      'settimana': settimana,
+      if (valide.isNotEmpty || vecchia?['data'] != null) 'data': vecchia?['data'] ?? data ?? oggiIso(),
+      'esercizio_id': ?fatto,
+      'serie': valide,
+    });
   }
   ex['log'] = log;
 }
@@ -273,7 +297,7 @@ List<_Voce> _cronologia(Json piano) {
         for (final v in (ex['log'] as List? ?? [])) {
           final serie = serieVoce(v as Json);
           if (serie.isEmpty) continue;
-          voci.add(_Voce((ex['esercizio'] as Map)['id'].toString(), intero(v['settimana']) ?? 0, v['data']?.toString() ?? '',
+          voci.add(_Voce((v['esercizio_id'] ?? (ex['esercizio'] as Map)['id']).toString(), intero(v['settimana']) ?? 0, v['data']?.toString() ?? '',
               intero(s['indice']) ?? 0, intero(ex['ordine']) ?? 0, serie));
         }
       }
@@ -332,6 +356,144 @@ int ereditaMemoria(Json nuovo, Json? vecchio) {
   }
   storico['esercizi'] = es;
   nuovo['storico'] = storico;
+  return n;
+}
+
+// --------------------------------------------------------------------- swap
+const _passiAttrezzo = {'bilanciere': 2.5, 'trap_bar': 2.5, 'multipower': 2.5, 'manubri': 2.0, 'kettlebell': 4.0, 'macchina': 5.0, 'cavi': 2.5};
+
+/// Passo dei kg dell'esercizio (come passo_attrezzo nel backend).
+double passoKg(Map esercizio) {
+  final p = numero(esercizio['passo_kg']);
+  if (p != null && p > 0) return p;
+  final attr = esercizio['attrezzatura'];
+  return _passiAttrezzo[attr is List && attr.isNotEmpty ? attr.first : null] ?? 2.5;
+}
+
+/// Kg arrotondati per difetto al passo dell'attrezzo (come arrotonda nel backend).
+double arrotondaKg(double kg, double passo) {
+  final v = (kg / passo + 1e-9).floorToDouble() * passo;
+  return v < passo ? passo : double.parse(v.toStringAsFixed(2));
+}
+
+String idEsercizio(Json ex) => (ex['esercizio'] as Map)['id'].toString();
+
+/// L'esercizio fatto davvero in quella settimana (l'alternativa scelta "solo oggi", o quello dello slot).
+Json esercizioFatto(Json ex, int settimana) {
+  final id = voceDiario(ex, settimana)?['esercizio_id']?.toString();
+  if (id == null || id == idEsercizio(ex)) return Map<String, dynamic>.from(ex['esercizio'] as Map);
+  for (final a in (ex['alternative'] as List? ?? [])) {
+    if ((a as Map)['id'] == id) return Map<String, dynamic>.from(a);
+  }
+  final sost = ex['sostituzione'] as Map?;
+  if (sost != null && sost['da'] == id) return {'id': id, 'nome': sost['da_nome'] ?? id};
+  return {'id': id, 'nome': id};
+}
+
+/// e1RM da usare per un esercizio: dal diario se l'hai già fatto, altrimenti la stima del piano.
+double? e1rmPer(Map esercizio, Map<String, Memoria> memoria) =>
+    memoria[esercizio['id'].toString()]?.e1rmKg ?? numero(esercizio['e1rm_kg']);
+
+/// Kg per un'alternativa in una settimana: stessa intensità (kg / e1RM) prevista
+/// per l'esercizio dello slot, applicata all'e1RM dell'alternativa.
+double? caricoAlternativa(Json ex, int settimana, Map alt, Map<String, Memoria> memoria) {
+  final e1Alt = e1rmPer(alt, memoria);
+  if (e1Alt == null) return null;
+  final p = prescrizione(ex, settimana);
+  final kg = numero(p['carico_kg']);
+  final e1Slot = numero(ex['e1rm_kg']);
+  double base;
+  if (kg != null && e1Slot != null && e1Slot > 0) {
+    base = e1Alt * kg / e1Slot;
+  } else {
+    final rr = (p['ripetizioni'] ?? ex['ripetizioni']) as Map? ?? {};
+    final r = intero(rr['min']) ?? 8;
+    final rir = intero(p['rir']) ?? 2;
+    base = e1Alt / (1 + (r + rir) / 30);
+  }
+  return arrotondaKg(base, passoKg(alt));
+}
+
+/// Swap "solo oggi" (macchina occupata): la voce della settimana ricorda l'esercizio
+/// fatto davvero. Con [alt] null si torna all'esercizio dello slot.
+void scambiaSoloOggi(Json ex, int settimana, Map? alt) {
+  final log = [for (final v in (ex['log'] as List? ?? [])) v as Json];
+  final voce = voceDiario(ex, settimana);
+  log.removeWhere((v) => intero(v['settimana']) == settimana);
+  final serie = voce == null ? <Json>[] : serieVoce(voce);
+  final id = alt?['id']?.toString();
+  if (id != null && id != idEsercizio(ex)) {
+    log.add({'settimana': settimana, if (voce?['data'] != null) 'data': voce!['data'], 'esercizio_id': id, 'serie': serie});
+  } else if (serie.isNotEmpty) {
+    log.add({'settimana': settimana, if (voce?['data'] != null) 'data': voce!['data'], 'serie': serie});
+  }
+  ex['log'] = log;
+}
+
+/// Swap "per tutto il piano": ogni slot con l'esercizio [vecchioId] passa ad [alt],
+/// con i kg ricalcolati; il diario già scritto resta del vecchio esercizio.
+/// Con [nonMiPiace] il vecchio va negli esclusi del profilo (la webapp non lo ripropone).
+/// Restituisce quanti slot ha cambiato.
+int sostituisciNelPiano(Json piano, String vecchioId, Map alt, {bool nonMiPiace = true, String? data}) {
+  final memoria = memoriaEsercizi(piano);
+  final nuovoId = alt['id'].toString();
+  final e1Nuovo = e1rmPer(alt, memoria);
+  final passo = passoKg(alt);
+  var n = 0;
+  for (final b in blocchi(piano)) {
+    for (final s in sedute(b)) {
+      for (final ex in esercizi(s)) {
+        if (idEsercizio(ex) != vecchioId) continue;
+        n++;
+        // il diario già scritto resta attribuito all'esercizio fatto
+        for (final v in (ex['log'] as List? ?? [])) {
+          (v as Map).putIfAbsent('esercizio_id', () => vecchioId);
+          if (v['esercizio_id'] == nuovoId) v.remove('esercizio_id');
+        }
+        final vecchio = Map<String, dynamic>.from(ex['esercizio'] as Map);
+        final e1Vecchio = numero(ex['e1rm_kg']);
+        final alternative = [
+          {...vecchio, 'e1rm_kg': e1rmPer(vecchio, memoria) ?? e1Vecchio, 'passo_kg': passoKg(vecchio)},
+          for (final a in (ex['alternative'] as List? ?? []))
+            if ((a as Map)['id'] != nuovoId) Map<String, dynamic>.from(a),
+        ];
+        // kg: stessa intensità di prima sul nuovo e1RM
+        for (final w in (ex['settimane'] as List? ?? [])) {
+          final kg = numero(w['carico_kg']);
+          double? nuovoKg;
+          if (e1Nuovo != null && kg != null && e1Vecchio != null && e1Vecchio > 0) {
+            nuovoKg = arrotondaKg(e1Nuovo * kg / e1Vecchio, passo);
+          } else if (e1Nuovo != null) {
+            final rr = (w['ripetizioni'] ?? ex['ripetizioni']) as Map? ?? {};
+            nuovoKg = arrotondaKg(e1Nuovo / (1 + ((intero(rr['min']) ?? 8) + (intero(w['rir']) ?? 2)) / 30), passo);
+          }
+          w['carico_kg'] = nuovoKg;
+        }
+        final sost = ex['sostituzione'] as Map?;
+        ex['esercizio'] = {for (final e in alt.entries) if (e.key != 'e1rm_kg' && e.key != 'passo_kg') e.key.toString(): e.value};
+        ex['alternative'] = alternative;
+        ex['e1rm_kg'] = e1Nuovo == null ? null : arrotonda1(e1Nuovo);
+        ex['fonte_carico'] = memoria[nuovoId]?.e1rmKg != null ? 'storico' : 'stima';
+        ex['gradimento'] = null;
+        if (sost != null && sost['da'] == nuovoId) {
+          ex.remove('sostituzione'); // tornato all'esercizio originale
+        } else {
+          ex['sostituzione'] = {
+            'da': sost?['da'] ?? vecchioId,
+            'da_nome': sost?['da_nome'] ?? vecchio['nome'],
+            'motivo': nonMiPiace ? 'non_mi_piace' : 'scelta',
+            'data': data ?? oggiIso(),
+          };
+        }
+      }
+    }
+  }
+  final profilo = (piano['profilo'] as Map?)?.cast<String, dynamic>() ?? <String, dynamic>{};
+  final esclusi = {...((profilo['esercizi_esclusi'] as List?) ?? []).map((e) => e.toString())};
+  esclusi.remove(nuovoId);
+  if (nonMiPiace && n > 0) esclusi.add(vecchioId);
+  profilo['esercizi_esclusi'] = esclusi.toList()..sort();
+  piano['profilo'] = profilo;
   return n;
 }
 

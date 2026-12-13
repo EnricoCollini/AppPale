@@ -94,10 +94,11 @@ class SedutaView extends StatelessWidget {
         ),
         for (final ex in lista)
           SchedaEsercizio(
-            key: ValueKey('${a.chiave}/${ex['slot_id']}'),
+            key: ValueKey('${a.chiave}/${ex['slot_id']}/${esercizioFatto(ex, a.settimana)['id']}'),
+            piano: stato.piano!,
             esercizio: ex,
             settimana: a.settimana,
-            memoria: memoria[(ex['esercizio'] as Map)['id'].toString()],
+            memoria: memoria,
             onModificato: stato.modificato,
           ),
         const SizedBox(height: 8),
@@ -136,11 +137,19 @@ class _Riga {
 }
 
 class SchedaEsercizio extends StatefulWidget {
-  const SchedaEsercizio({super.key, required this.esercizio, required this.settimana, required this.memoria, required this.onModificato});
+  const SchedaEsercizio({
+    super.key,
+    required this.piano,
+    required this.esercizio,
+    required this.settimana,
+    required this.memoria,
+    required this.onModificato,
+  });
+  final Json piano;
   final Json esercizio;
   final int settimana;
-  final Memoria? memoria;
-  final VoidCallback onModificato;
+  final Map<String, Memoria> memoria;
+  final void Function({bool subito}) onModificato;
 
   @override
   State<SchedaEsercizio> createState() => _SchedaEsercizioState();
@@ -151,6 +160,14 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
 
   Json get ex => widget.esercizio;
   Json get pres => prescrizione(ex, widget.settimana);
+  Json get fatto => esercizioFatto(ex, widget.settimana);
+  bool get soloOggi => fatto['id'] != idEsercizio(ex);
+  Memoria? get mem => widget.memoria[fatto['id'].toString()];
+
+  /// Kg previsti per l'esercizio di oggi (ricalcolati se è un'alternativa).
+  String get kgPrevisti => soloOggi
+      ? formattaKg(caricoAlternativa(ex, widget.settimana, fatto, widget.memoria))
+      : formattaKg(pres['carico_kg']);
 
   @override
   void initState() {
@@ -173,7 +190,7 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
   }
 
   /// Le serie con le ripetizioni scritte; un kg vuoto prende quello della serie prima.
-  void _salva() {
+  void _salva({bool subito = false}) {
     final serie = <Json>[];
     double? ultimoKg;
     for (final r in righe) {
@@ -184,39 +201,127 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
       serie.add({'kg': kg ?? ultimoKg, 'ripetizioni': rip});
     }
     registraSerie(ex, widget.settimana, serie);
-    widget.onModificato();
+    widget.onModificato(subito: subito);
   }
 
-  /// Kg suggerito per il placeholder: quello della serie sopra, poi l'ultimo usato, poi quello del piano.
+  /// ✓ sulla riga: la serie fatta come proposta (kg e ripetizioni suggeriti).
+  void _confermaRiga(int i) {
+    final r = righe[i];
+    final kg = _suggerimentoKg(i);
+    if (r.kg.text.trim().isEmpty && numero(kg) != null) r.kg.text = kg;
+    final rip = ripetizioniIndicative(ex, widget.settimana, i);
+    if (r.rip.text.trim().isEmpty && rip != null) r.rip.text = '$rip';
+    setState(() {});
+    _salva();
+  }
+
+  Future<void> _swap() async {
+    final t = Theme.of(context).textTheme;
+    final cs = Theme.of(context).colorScheme;
+    final slot = Map<String, dynamic>.from(ex['esercizio'] as Map);
+    final alternative = [for (final a in (ex['alternative'] as List? ?? [])) Map<String, dynamic>.from(a as Map)];
+    final sost = ex['sostituzione'] as Map?;
+    final scelta = await showModalBottomSheet<(Map, String)>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), children: [
+          Text('Cambia ${fatto['nome']}', style: t.titleMedium),
+          const SizedBox(height: 4),
+          Text('Solo oggi: macchina occupata, il piano resta com\'è. '
+              'Per tutto il piano: non ti piace, lo sostituisci ovunque e la webapp non lo riproporrà.',
+              style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant)),
+          if (soloOggi)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.undo),
+              title: Text('Torna a ${slot['nome']}'),
+              onTap: () => Navigator.pop(c, (slot, 'oggi')),
+            ),
+          for (final a in alternative)
+            if (a['id'] != fatto['id'])
+              Card(
+                margin: const EdgeInsets.only(top: 8),
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(12, 10, 12, 4),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    Text(a['nome'].toString(), style: t.titleSmall),
+                    Text(
+                      [
+                        (a['attrezzatura'] as List?)?.join(', ') ?? '',
+                        if (sost != null && sost['da'] == a['id']) 'era nel piano',
+                        if (widget.memoria[a['id']]?.ultimeSerie.isNotEmpty ?? false)
+                          'ultime: ${widget.memoria[a['id']]!.ultimeSerie.map((x) => '${formattaKg(x['kg'])}×${x['ripetizioni']}').join(' ')}',
+                        if (caricoAlternativa(ex, widget.settimana, a, widget.memoria) case final kg?) '~${formattaKg(kg)} kg',
+                      ].where((x) => x.isNotEmpty).join(' · '),
+                      style: t.bodySmall?.copyWith(color: cs.onSurfaceVariant),
+                    ),
+                    Row(mainAxisAlignment: MainAxisAlignment.end, children: [
+                      TextButton(onPressed: () => Navigator.pop(c, (a, 'oggi')), child: const Text('Solo oggi')),
+                      TextButton(onPressed: () => Navigator.pop(c, (a, 'piano')), child: const Text('Per tutto il piano')),
+                    ]),
+                  ]),
+                ),
+              ),
+          if (alternative.isEmpty) const Padding(padding: EdgeInsets.all(16), child: Text('Nessuna alternativa nel piano.')),
+        ]),
+      ),
+    );
+    if (scelta == null || !mounted) return;
+    final (alt, modo) = scelta;
+    if (modo == 'oggi') {
+      scambiaSoloOggi(ex, widget.settimana, alt['id'] == idEsercizio(ex) ? null : alt);
+      widget.onModificato(subito: true);
+      return;
+    }
+    final vecchio = idEsercizio(ex);
+    final tornaIndietro = sost != null && sost['da'] == alt['id'];
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tornaIndietro ? 'Rimetti ${alt['nome']}?' : 'Sostituire ${slot['nome']}?'),
+        content: Text(tornaIndietro
+            ? 'Torna nel piano al posto di ${slot['nome']}, in tutte le sedute.'
+            : '${alt['nome']} prende il suo posto in tutte le sedute del piano, con i kg ricalcolati. '
+                'Le serie già registrate restano a ${slot['nome']}, che non verrà più proposto nel prossimo ciclo.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Sostituisci')),
+        ],
+      ),
+    );
+    if (ok != true) return;
+    // un eventuale "solo oggi" su questa settimana viene assorbito dallo swap
+    if (soloOggi && fatto['id'] == alt['id']) scambiaSoloOggi(ex, widget.settimana, null);
+    sostituisciNelPiano(widget.piano, vecchio, alt, nonMiPiace: !tornaIndietro);
+    widget.onModificato(subito: true);
+  }
+
+  /// Kg suggerito: quello della serie sopra, poi quello previsto, poi l'ultimo usato.
   String _suggerimentoKg(int i) {
     for (var j = i - 1; j >= 0; j--) {
       if (righe[j].kg.text.trim().isNotEmpty) return righe[j].kg.text.trim();
     }
-    final ultime = widget.memoria?.ultimeSerie ?? const [];
+    if (kgPrevisti.isNotEmpty) return kgPrevisti;
+    final ultime = mem?.ultimeSerie ?? const [];
     final daMemoria = ultime.isNotEmpty ? formattaKg(ultime.last['kg']) : '';
-    if (daMemoria.isNotEmpty) return daMemoria;
-    final pianificato = formattaKg(pres['carico_kg']);
-    return pianificato.isNotEmpty ? pianificato : 'kg';
+    return daMemoria.isNotEmpty ? daMemoria : 'kg';
   }
 
-  String _suggerimentoRip(int i) {
-    final schema = pres['schema_ripetizioni'] ?? ex['schema_ripetizioni'];
-    if (schema is List && i < schema.length) return schema[i].toString();
-    final rr = (pres['ripetizioni'] ?? ex['ripetizioni']) as Map? ?? {};
-    return rr['min'] == null ? 'rip' : (rr['min'] == rr['max'] ? '${rr['min']}' : '${rr['min']}-${rr['max']}');
-  }
+  String _suggerimentoRip(int i) => ripetizioniIndicative(ex, widget.settimana, i)?.toString() ?? 'rip';
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final t = Theme.of(context).textTheme;
-    final e = ex['esercizio'] as Map;
+    final e = fatto;
     final u = unita(ex);
     final etichettaRip = u == 'secondi' ? 'sec' : (u == 'metri' ? 'm' : 'rip');
-    final kgPiano = formattaKg(pres['carico_kg']);
-    final mem = widget.memoria;
+    final kgPiano = kgPrevisti;
+    final mem = this.mem;
+    final sost = ex['sostituzione'] as Map?;
     final cue = (e['cue_tecnici'] as List?)?.cast<Object>() ?? const [];
-    final alternative = [for (final a in (ex['alternative'] as List? ?? [])) (a as Map)['nome'].toString()];
 
     return Card(
       margin: const EdgeInsets.symmetric(vertical: 6),
@@ -225,10 +330,16 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Expanded(child: Text(e['nome'].toString(), style: t.titleMedium)),
-            if (cue.isNotEmpty || alternative.isNotEmpty)
+            IconButton(
+              visualDensity: VisualDensity.compact,
+              tooltip: 'Cambia esercizio',
+              icon: const Icon(Icons.swap_horiz),
+              onPressed: _swap,
+            ),
+            if (cue.isNotEmpty)
               IconButton(
                 visualDensity: VisualDensity.compact,
-                tooltip: 'Tecnica e alternative',
+                tooltip: 'Tecnica',
                 icon: const Icon(Icons.info_outline),
                 onPressed: () => showModalBottomSheet<void>(
                   context: context,
@@ -237,16 +348,15 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
                     child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(20, 0, 20, 20), children: [
                       Text(e['nome'].toString(), style: t.titleMedium),
                       for (final c in cue) Padding(padding: const EdgeInsets.only(top: 6), child: Text('• $c')),
-                      if (alternative.isNotEmpty) ...[
-                        const SizedBox(height: 12),
-                        Text('Macchina occupata? Alternative', style: t.titleSmall),
-                        for (final a in alternative) Padding(padding: const EdgeInsets.only(top: 4), child: Text('• $a')),
-                      ],
                     ]),
                   ),
                 ),
               ),
           ]),
+          if (soloOggi)
+            Text('Solo oggi, al posto di ${(ex['esercizio'] as Map)['nome']}', style: t.labelMedium?.copyWith(color: cs.tertiary))
+          else if (sost != null)
+            Text('Al posto di ${sost['da_nome'] ?? sost['da']}', style: t.labelMedium?.copyWith(color: cs.onSurfaceVariant)),
           Text(
             [testoPrescrizione(ex, widget.settimana), if (kgPiano.isNotEmpty) '$kgPiano kg suggeriti', if (ex['recupero_sec'] != null) 'rec. ${ex['recupero_sec']}"']
                 .join(' · '),
@@ -285,6 +395,12 @@ class _SchedaEsercizioState extends State<SchedaEsercizio> {
                 ),
                 const Padding(padding: EdgeInsets.symmetric(horizontal: 8), child: Text('×')),
                 Expanded(child: _Campo(controller: righe[i].rip, hint: _suggerimentoRip(i), suffisso: etichettaRip, onChanged: (_) => _salva())),
+                IconButton(
+                  visualDensity: VisualDensity.compact,
+                  tooltip: 'Fatta come proposto',
+                  icon: Icon(Icons.check, size: 20, color: cs.primary),
+                  onPressed: () => _confermaRiga(i),
+                ),
                 IconButton(
                   visualDensity: VisualDensity.compact,
                   tooltip: 'Togli la serie',

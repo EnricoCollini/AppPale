@@ -4,7 +4,8 @@ App Flutter da usare in palestra con il piano generato dalla webapp. Funziona of
 
 1. Nella webapp sul PC genera il piano e premi **Scarica JSON**; passa il file al telefono (Drive, mail, cavo).
 2. Nell'app: **Importa il piano JSON**.
-3. **Oggi** mostra la prossima seduta: per ogni esercizio vedi serie × ripetizioni, i kg suggeriti, le **ultime 3 serie** che hai fatto (kg × ripetizioni, con la data) e l'**e1RM** stimato. Scrivi kg e ripetizioni serie per serie; se ne fai 2 su 3 lasci vuota la terza o la togli con ✕, se ne fai una in più premi **+ Serie**. Un kg lasciato vuoto prende quello della serie sopra.
+3. **Oggi** mostra la prossima seduta: per ogni esercizio vedi serie × ripetizioni, i kg suggeriti, le **ultime 3 serie** che hai fatto (kg × ripetizioni, con la data) e l'**e1RM** stimato. Le ripetizioni proposte sono il valore centrale del range (es. 7 per 6-8) o quelle della piramide. Scrivi kg e ripetizioni serie per serie, oppure premi ✓ se la serie è andata come proposto; se ne fai 2 su 3 lasci vuota la terza o la togli con ✕, se ne fai una in più premi **+ Serie**. Un kg lasciato vuoto prende quello della serie sopra.
+   Con ⇄ cambi esercizio scegliendo tra le alternative del piano: **Solo oggi** (macchina occupata, il piano resta com'è) o **Per tutto il piano** (non ti piace: viene sostituito in tutte le sedute con i kg ricalcolati, e la webapp non lo riproporrà nel ciclo dopo). Le serie già registrate restano all'esercizio che hai fatto davvero.
 4. **Seduta completata** o **Salta questa seduta** chiudono la seduta e passano alla prossima. Dal tab **Piano** apri qualsiasi seduta per correggerla o riaprirla.
 5. **Progressi**: kg ed e1RM settimana per settimana per esercizio, tonnellaggio, serie per gruppo muscolare (fatte / pianificate).
 6. Quando tutte le sedute sono completate o saltate l'app propone **Esporta JSON** (salva file o condividi): caricalo nella webapp con **Carica piano** e genera il ciclo successivo.

@@ -55,12 +55,20 @@ from .config import (
     ZONE,
 )
 from .db import attrezzo_principale, get_db, scheda_piano
-from .loads import arrotonda, carico_da_e1rm, crescita_settimanale, nota_carico, stima_e1rm_iniziale, testo_progressione
+from .loads import (
+    arrotonda,
+    carico_da_e1rm,
+    crescita_settimanale,
+    nota_carico,
+    scheda_alternativa,
+    stima_e1rm_iniziale,
+    testo_progressione,
+)
 from .profile import normalizza_profilo
 from .selection import SelectionContext, alternative, scegli
 from .templates import TEMPLATES, scegli_split
 
-VERSIONE_SCHEMA = "1.1"
+VERSIONE_SCHEMA = "1.2"
 RANGO_RUOLO = {"principale": 0, "prioritario": 1, "secondario": 2, "accessorio": 3, "isolamento": 4, "core": 5}
 TIPI_CORE = ["anti_extension", "anti_rotation", "anti_lateral_flexion"]
 
@@ -763,7 +771,7 @@ class Generatore:
                         "pref": sl.get("pref"),
                         "prioritario": bool(sl["prioritario"]),
                         "esercizio": scheda_piano(e),
-                        "alternative": alternative(e, sl, self.sel),
+                        "alternative": [scheda_alternativa(get_db().get(a["id"]), self.p, self.ctx_cont.get("e1rm")) for a in alternative(e, sl, self.sel)],
                         **pres,
                         "log": [],
                         "gradimento": None,

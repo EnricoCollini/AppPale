@@ -60,7 +60,15 @@ def analizza_log(piano: dict) -> dict:
                     if tipi.get(voce.get("settimana")) == "scarico":
                         continue
                     best, tot = _misura(serie_voce(voce))
-                    info["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot})
+                    dest = info
+                    fatto = voce.get("esercizio_id")
+                    if fatto and fatto != eid:  # quel giorno ha fatto un'alternativa
+                        e_fatto = get_db().get(fatto) or {}
+                        dest = esercizi.setdefault(
+                            fatto,
+                            {"id": fatto, "nome": e_fatto.get("nome", fatto), "ruolo": ex["ruolo"], "misure": [], "gradimento": None, "e1rm_piano": None},
+                        )
+                    dest["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot})
 
     for info in esercizi.values():
         m = sorted(info.pop("misure"), key=lambda x: x["settimana"] or 0)

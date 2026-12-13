@@ -12,7 +12,8 @@ import random
 from . import analysis
 from .config import SCHEMI_CORE
 from .db import get_db, scheda_piano
-from .loads import arrotonda, carico_da_e1rm, e1rm
+from .diario import memoria_esercizi
+from .loads import arrotonda, carico_da_e1rm, e1rm, scheda_alternativa
 from .planner import Generatore, durata_seduta
 from .profile import normalizza_profilo
 from .selection import alternative, scegli
@@ -57,19 +58,31 @@ def _slot_interno(ex: dict, e: dict) -> dict:
     }
 
 
+def _log_con_esercizio(ex: dict) -> list[dict]:
+    log = copy.deepcopy(ex.get("log") or [])
+    for voce in log:
+        voce.setdefault("esercizio_id", (ex.get("esercizio") or {}).get("id"))
+    return log
+
+
 def _ricostruisci(g: Generatore, piano: dict, b_idx: int, seduta: dict, ex: dict, e: dict) -> dict:
     blocco = piano["blocchi"][b_idx]
     sl = _slot_interno(ex, e)
     n_carico = sum(1 for w in blocco["settimane"] if w["tipo"] == "carico")
     pres = g.prescrizione(sl, {"focus": seduta.get("focus")}, blocco, n_carico, _settimane_carico_precedenti(piano, b_idx))
+    e1rm_noti = {k: v["e1rm_kg"] for k, v in memoria_esercizi(piano).items() if v.get("e1rm_kg")}
+    stesso = (ex.get("esercizio") or {}).get("id") == e["id"]
     nuovo = {
         **ex,
         "esercizio": scheda_piano(e),
-        "alternative": alternative(e, sl, g.sel),
+        "alternative": [scheda_alternativa(get_db().get(a["id"]), g.p, e1rm_noti) for a in alternative(e, sl, g.sel)],
         **pres,
-        "log": [],
-        "gradimento": None,
+        # il diario non si perde: se l'esercizio cambia, le voci già scritte
+        # restano attribuite all'esercizio fatto davvero (esercizio_id)
+        "log": copy.deepcopy(ex.get("log") or []) if stesso else _log_con_esercizio(ex),
+        "gradimento": ex.get("gradimento") if stesso else None,
     }
+    nuovo.pop("sostituzione", None)
     if ex.get("modificato_da_utente"):
         nuovo["modificato_da_utente"] = True
     # le modifiche dell'utente su singole settimane restano (con i kg riadattati)

@@ -186,6 +186,21 @@
             "ripetizioni": 40
            }
           ]
+         },
+         {
+          "settimana": 2,
+          "data": "2026-12-08",
+          "esercizio_id": "dead_bug",
+          "serie": [
+           {
+            "kg": null,
+            "ripetizioni": 12
+           },
+           {
+            "kg": null,
+            "ripetizioni": 10
+           }
+          ]
          }
         ],
         "gradimento": null
@@ -222,8 +237,8 @@
          }
         },
         "ripetizioni": {
-         "min": 6,
-         "max": 8,
+         "min": 8,
+         "max": 12,
          "unita": "ripetizioni"
         },
         "settimane": [
@@ -330,6 +345,23 @@
      }
     ],
     "e1rm_kg": null
+   },
+   "dead_bug": {
+    "ultime_serie": [
+     {
+      "kg": null,
+      "ripetizioni": 12,
+      "settimana": 2,
+      "data": "2026-12-08"
+     },
+     {
+      "kg": null,
+      "ripetizioni": 10,
+      "settimana": 2,
+      "data": "2026-12-08"
+     }
+    ],
+    "e1rm_kg": null
    }
   },
   "sedute": {
@@ -338,6 +370,11 @@
    "saltate": 1,
    "da_fare": 0,
    "concluso": true
+  },
+  "ripetizioni_indicative": {
+   "barbell_bench_press": 7,
+   "plank": 7,
+   "barbell_row": 10
   }
  }
 }

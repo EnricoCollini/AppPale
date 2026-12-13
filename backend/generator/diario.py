@@ -13,6 +13,20 @@ Formato (tutti i campi nuovi sono facoltativi, i piani vecchi restano validi):
 
   Si registrano le serie davvero fatte: 2 voci se ne hai fatte 2 su 3.
 
+  Se quel giorno hai fatto un'alternativa (macchina occupata, esercizio
+  sostituito), la voce porta ``"esercizio_id"``: le serie contano per
+  l'esercizio fatto davvero, non per quello dello slot.
+
+- su un esercizio sostituito dall'app per tutto il piano::
+
+    "sostituzione": {"da": "<id vecchio>", "da_nome": "...", "motivo": "non_mi_piace", "data": "..."}
+
+  e con motivo ``non_mi_piace`` l'id vecchio entra in ``profilo.esercizi_esclusi``
+  (come fa ``/api/piani/sostituisci``), così la continuazione non lo ripropone;
+
+- su ogni alternativa (``alternative[]``): gruppi, tecnica, ``e1rm_kg`` di
+  partenza e ``passo_kg``, per fare lo swap offline con i kg ricalcolati;
+
 - su ogni seduta, l'esito per settimana::
 
     "esiti": [{"settimana": 1, "stato": "completata", "data": "2026-12-13"},
@@ -46,6 +60,21 @@ from .loads import e1rm
 RIR_ASSUNTO = 1
 SERIE_MEMORIA = 3
 STATI_SEDUTA = ("completata", "saltata")
+
+
+def ripetizioni_indicative(ex: dict, settimana: int, indice: int = 0) -> int | None:
+    """Ripetizioni da proporre per la serie ``indice``: quelle dello schema
+    serie per serie se c'è (piramide), altrimenti il valore centrale del range
+    arrotondato per eccesso (6-8 -> 7, 8-12 -> 10, 10-15 -> 13)."""
+    pres = next((w for w in ex.get("settimane", []) if w.get("settimana") == settimana), {})
+    schema = pres.get("schema_ripetizioni") or ex.get("schema_ripetizioni")
+    if schema:
+        return schema[min(indice, len(schema) - 1)]
+    rr = pres.get("ripetizioni") or ex.get("ripetizioni") or {}
+    lo, hi = rr.get("min"), rr.get("max")
+    if lo is None:
+        return None
+    return (int(lo) + int(hi if hi is not None else lo) + 1) // 2
 
 
 def serie_voce(voce: dict) -> list[dict]:
@@ -113,7 +142,7 @@ def cronologia(piano: dict) -> list[dict]:
                         continue
                     voci.append(
                         {
-                            "id": ex["esercizio"]["id"],
+                            "id": voce.get("esercizio_id") or ex["esercizio"]["id"],
                             "nome": ex["esercizio"]["nome"],
                             "settimana": voce.get("settimana") or 0,
                             "data": voce.get("data") or "",

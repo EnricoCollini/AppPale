@@ -70,4 +70,40 @@ void main() {
     ]);
     expect((a['esiti'] as List).last['stato'], 'completata');
   });
+
+  testWidgets('swap per tutto il piano dalla scheda dell\'esercizio', (tester) async {
+    final dir = Directory.systemTemp.createTempSync('apppale');
+    final d = jsonDecode(File('../shared/diario_esempio.json').readAsStringSync()) as Map<String, dynamic>;
+    final piano = d['piano'] as Map<String, dynamic>;
+    for (final s in (piano['blocchi'][0]['sedute'] as List)) {
+      (s as Map).remove('esiti');
+      for (final ex in s['esercizi'] as List) {
+        (ex as Map)['log'] = [];
+      }
+    }
+    final panca = piano['blocchi'][0]['sedute'][0]['esercizi'][0] as Map;
+    panca['e1rm_kg'] = 75.0;
+    panca['alternative'] = [
+      {'id': 'dumbbell_bench_press', 'nome': 'Panca piana con manubri', 'attrezzatura': ['manubri', 'panca'], 'gruppi': {'pettorali': 1}, 'e1rm_kg': 50.0, 'passo_kg': 2.0},
+    ];
+    File('${dir.path}/piano.json').writeAsStringSync(jsonEncode(piano));
+    await tester.pumpWidget(AppPale(archivio: Archivio(dir)));
+    await attendiCaricamento(tester);
+    await tester.tap(find.byTooltip('Cambia esercizio').first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('~40 kg'), findsOneWidget);
+    await tester.tap(find.text('Per tutto il piano'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sostituisci'));
+    for (var i = 0; i < 6; i++) {
+      await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 50)));
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Panca piana con manubri'), findsOneWidget);
+    expect(find.text('Al posto di Panca piana con bilanciere'), findsOneWidget);
+    expect(find.textContaining('40 kg suggeriti'), findsOneWidget);
+    final salvato = jsonDecode(File('${dir.path}/piano.json').readAsStringSync());
+    expect(salvato['profilo']['esercizi_esclusi'], ['barbell_bench_press']);
+  });
 }

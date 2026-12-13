@@ -55,14 +55,19 @@ Formato del diario su ogni esercizio del piano: una voce per settimana, peso e r
 
 Accettati anche `{"settimana": 1, "kg": [40, 45, 50], "ripetizioni": [10, 8, 6]}` e `{"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7]}`.
 
-Campi aggiunti dalla versione 1.1 dello schema (tutti facoltativi, i piani vecchi restano validi):
+Campi aggiunti dalle versioni 1.1 e 1.2 dello schema (tutti facoltativi, i piani vecchi restano validi):
 
 | Dove | Campo | Chi lo scrive | Significato |
 | --- | --- | --- | --- |
 | `esercizi[].log[]` | `data` | app | giorno della registrazione (`AAAA-MM-GG`) |
 | `sedute[]` | `esiti: [{"settimana": 1, "stato": "completata" \| "saltata", "data"}]` | app | esito della seduta in quella settimana. Senza esito, una seduta con il diario compilato conta come completata |
 | `esercizi[].esercizio` | `gruppi: {"pettorali": 1, "tricipiti": 0.5}` | webapp | contributo ai gruppi muscolari, per contare le serie fatte per muscolo |
+| `esercizi[].log[]` | `esercizio_id` | app | esercizio fatto davvero quella settimana, se diverso da quello dello slot (swap "solo oggi", o diario scritto prima di una sostituzione) |
+| `esercizi[]` | `sostituzione: {"da", "da_nome", "motivo", "data"}` | app | esercizio sostituito per tutto il piano; con `non_mi_piace` l'id vecchio va anche in `profilo.esercizi_esclusi` |
+| `esercizi[].alternative[]` | `gruppi`, `cue_tecnici`, `e1rm_kg`, `passo_kg` | webapp | tutto quello che serve all'app per lo swap offline con i kg ricalcolati (stessa intensità sul nuovo e1RM) |
 | `storico.esercizi[id]` | `ultime_serie`, `e1rm_kg`, `data` | webapp (continuazione), app (import) | memoria dai cicli precedenti: ultime 3 serie registrate (la più recente per ultima) ed e1RM della loro ultima seduta |
+
+Ripetizioni proposte per una serie: quelle dello schema serie per serie se c'è, altrimenti il centro del range arrotondato per eccesso (6-8 → 7). Sostituire o modificare un esercizio dalla webapp non cancella più il diario: le voci già scritte restano, con `esercizio_id` se l'esercizio cambia.
 
 Le ultime 3 serie di un esercizio = `storico.esercizi[id].ultime_serie` seguite dalle serie del diario in ordine (settimana, data, seduta, esercizio), tenendo le ultime 3. L'aderenza della continuazione conta le sedute completate.
 

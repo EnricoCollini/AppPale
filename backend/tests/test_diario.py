@@ -7,7 +7,8 @@ from pathlib import Path
 
 from generator import genera_piano
 from generator.continuation import analizza_log, continua_piano
-from generator.diario import e1rm_serie, esito_seduta, memoria_esercizi, stato_sedute
+from generator.diario import e1rm_serie, esito_seduta, memoria_esercizi, ripetizioni_indicative, stato_sedute
+from generator.edits import modifica_prescrizione, sostituisci
 
 BASE = {"sesso": "M", "eta": 30, "altezza_cm": 178, "peso_kg": 75, "giorni": 3, "esperienza": "novizio"}
 ESEMPIO = Path(__file__).resolve().parents[2] / "shared" / "diario_esempio.json"
@@ -23,7 +24,7 @@ def test_esercizio_ha_gruppi_muscolari():
         for ex in s["esercizi"]:
             assert ex["esercizio"]["gruppi"], ex["esercizio"]["id"]
             assert all(0 < c <= 1 for c in ex["esercizio"]["gruppi"].values())
-    assert p["versione_schema"] == "1.1"
+    assert p["versione_schema"] == "1.2"
 
 
 def test_e1rm_con_rir_assunto():
@@ -102,3 +103,74 @@ def test_esempio_condiviso_con_app():
         assert m[eid]["e1rm_kg"] == atteso["e1rm_kg"], eid
     st = stato_sedute(d["piano"])
     assert {k: st[k] for k in d["atteso"]["sedute"]} == d["atteso"]["sedute"]
+    for b in d["piano"]["blocchi"]:
+        for s in b["sedute"]:
+            for ex in s["esercizi"]:
+                assert ripetizioni_indicative(ex, 1) == d["atteso"]["ripetizioni_indicative"][ex["esercizio"]["id"]]
+
+
+def test_alternative_complete_per_lo_swap_offline():
+    p = genera_piano(BASE, 4, seed=6)
+    con_kg = 0
+    for s in p["blocchi"][0]["sedute"]:
+        for ex in s["esercizi"]:
+            assert 1 <= len(ex["alternative"]) <= 4
+            for a in ex["alternative"]:
+                assert a["gruppi"] and "cue_tecnici" in a and a["passo_kg"] > 0
+                con_kg += bool(a["e1rm_kg"])
+    assert con_kg > 0
+
+
+def test_ripetizioni_indicative():
+    ex = {"ripetizioni": {"min": 6, "max": 8, "unita": "ripetizioni"}, "settimane": [{"settimana": 1}, {"settimana": 2, "schema_ripetizioni": [12, 10, 8]}]}
+    assert ripetizioni_indicative(ex, 1) == 7
+    assert [ripetizioni_indicative(ex, 2, i) for i in range(3)] == [12, 10, 8]
+    ex["ripetizioni"] = {"min": 10, "max": 15, "unita": "ripetizioni"}
+    assert ripetizioni_indicative(ex, 1) == 13
+
+
+def test_swap_dal_telefono_conta_per_l_esercizio_fatto():
+    p = genera_piano(BASE, 4, seed=7)
+    ex = _primo(p)
+    alt = ex["alternative"][0]["id"]
+    ex["log"] = [
+        {"settimana": 1, "serie": [{"kg": 60, "ripetizioni": 8}]},
+        {"settimana": 2, "esercizio_id": alt, "serie": [{"kg": 24, "ripetizioni": 10}]},  # macchina occupata
+        {"settimana": 3, "esercizio_id": alt, "serie": [{"kg": 26, "ripetizioni": 10}]},
+    ]
+    m = memoria_esercizi(p)
+    assert [s["kg"] for s in m[ex["esercizio"]["id"]]["ultime_serie"]] == [60]
+    assert [s["kg"] for s in m[alt]["ultime_serie"]] == [24, 26]
+    es = analizza_log(p)["esercizi"]
+    assert es[alt]["sedute_registrate"] == 2 and es[alt]["stato"] == "progresso"
+    assert es[ex["esercizio"]["id"]]["sedute_registrate"] == 1
+
+
+def test_esercizio_non_gradito_sostituito_dal_telefono_esce_dalla_continuazione():
+    p = genera_piano(BASE, 4, seed=8)
+    ex = _primo(p)
+    vecchio, nuovo = ex["esercizio"]["id"], ex["alternative"][0]
+    # quello che fa l'app: swap per tutto il piano + esclusi nel profilo
+    for b in p["blocchi"]:
+        for s in b["sedute"]:
+            for x in s["esercizi"]:
+                if x["esercizio"]["id"] == vecchio:
+                    x["sostituzione"] = {"da": vecchio, "motivo": "non_mi_piace"}
+                    x["esercizio"] = {k: v for k, v in nuovo.items() if k not in ("e1rm_kg", "passo_kg")}
+    p["profilo"]["esercizi_esclusi"] = [vecchio]
+    p2 = continua_piano(json.loads(json.dumps(p)), 4, seed=2)
+    assert vecchio in p2["profilo"]["esercizi_esclusi"]
+    assert all(x["esercizio"]["id"] != vecchio for b in p2["blocchi"] for s in b["sedute"] for x in s["esercizi"])
+
+
+def test_modifiche_dalla_webapp_non_perdono_il_diario():
+    p = genera_piano(BASE, 4, seed=9)
+    ex = _primo(p)
+    vecchio = ex["esercizio"]["id"]
+    ex["log"] = [{"settimana": 1, "data": "2026-12-01", "serie": [{"kg": 50, "ripetizioni": 8}]}]
+    p = modifica_prescrizione(p, ex["slot_id"], serie=5)
+    assert _primo(p)["log"] == ex["log"]
+    p = sostituisci(p, ex["slot_id"], ex["alternative"][0]["id"], "scelta", seed=1)
+    voce = _primo(p)["log"][0]
+    assert voce["esercizio_id"] == vecchio and voce["serie"] == [{"kg": 50, "ripetizioni": 8}]
+    assert memoria_esercizi(p)[vecchio]["ultime_serie"][0]["kg"] == 50
