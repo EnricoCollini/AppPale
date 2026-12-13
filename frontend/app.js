@@ -345,6 +345,7 @@ function campiDiario(ex, blocco) {
     ex.log = ex.log.filter((v) => v.settimana !== sett);
     if (serie.length) ex.log.push({ settimana: sett, serie });
     salvaPiano(state.piano);
+    renderGrafico();
   };
   const box = h("div", { class: "log-sets", title: `Diario settimana ${sett}: kg e ${unita} per ogni serie` });
   righe.forEach(({ kg, rip }, i) => {
@@ -381,13 +382,15 @@ function renderAnalisi() {
   box.append(h("p", { class: "muted small" }, `Settimana ${w.settimana} (${w.tipo}): ${w.serie_totali} serie totali, RIR medio ${w.rir_medio}. Sedute: ` +
     w.sedute.map((s) => `${s.seduta} ${s.serie} serie ~${s.durata_min}'`).join(" · ")));
 
+  renderGrafico();
+
   // andamento
   const and = $("#analisi-andamento");
   and.innerHTML = "";
   const gruppiPrincipali = an.settimane[0].gruppi.filter((g) => g.target !== undefined);
   and.append(h("div", { class: "table-wrap" }, h("table", {},
     h("thead", {}, h("tr", {}, h("th", {}, "Sett."), h("th", {}, "Tipo"), h("th", {}, "Serie tot."), h("th", {}, "RIR medio"), h("th", {}, "Tonnellaggio stimato"),
-      ...gruppiPrincipali.map((g) => h("th", { title: g.nome }, g.nome.split(" ")[0])))),
+      ...gruppiPrincipali.map((g) => h("th", { title: g.nome }, nomeBreve(g.nome))))),
     h("tbody", {}, an.settimane.map((s) => h("tr", {},
       h("td", {}, s.settimana), h("td", {}, s.tipo), h("td", {}, s.serie_totali), h("td", {}, s.rir_medio), h("td", {}, `${s.tonnellaggio_stimato_kg.toLocaleString("it-IT")} kg`),
       ...s.gruppi.filter((g) => g.target !== undefined).map((g) => h("td", { title: g.target ? `target ${g.target}` : "scarico" }, g.serie)),
@@ -405,6 +408,137 @@ function renderAnalisi() {
     ));
   }
   if (an.avvisi.length) rap.append(h("ul", { class: "avvisi" }, an.avvisi.map((a) => h("li", {}, a))));
+}
+
+// "Deltoidi laterali" -> "Delt. laterali" (laterali e posteriori sono gruppi diversi), gli altri gruppi con la prima parola
+function nomeBreve(nome) {
+  const p = nome.split(" ");
+  if (p.length > 1 && p[0] === "Deltoidi") return `Delt. ${p[1]}`;
+  return p[0];
+}
+
+// serie di una voce del diario, negli stessi formati accettati dal backend
+function serieDiario(voce) {
+  if (Array.isArray(voce.serie)) return voce.serie.filter((x) => x && x.ripetizioni !== null && x.ripetizioni !== "" && x.ripetizioni !== undefined);
+  if (voce.ripetizioni === undefined || voce.ripetizioni === null) return [];
+  const rip = Array.isArray(voce.ripetizioni) ? voce.ripetizioni : [voce.ripetizioni];
+  const kg = Array.isArray(voce.kg) ? voce.kg : rip.map(() => voce.kg);
+  return rip.map((r, i) => ({ kg: kg[Math.min(i, kg.length - 1)], ripetizioni: r }));
+}
+
+// tonnellaggio (kg × ripetizioni) e serie registrate nel diario, per settimana
+function datiDiario() {
+  const out = {};
+  for (const b of state.piano.blocchi) {
+    for (const s of b.sedute) {
+      for (const ex of s.esercizi) {
+        for (const voce of ex.log || []) {
+          const w = (out[voce.settimana] = out[voce.settimana] || { tonnellaggio: 0, serie: 0 });
+          for (const x of serieDiario(voce)) {
+            w.serie += 1;
+            const kg = parseFloat(x.kg);
+            const r = parseInt(x.ripetizioni, 10);
+            if (kg > 0 && r > 0) w.tonnellaggio += kg * r;
+          }
+        }
+      }
+    }
+  }
+  return out;
+}
+
+const METRICHE = [
+  ["tonnellaggio", "Tonnellaggio"],
+  ["serie", "Serie totali"],
+  ["rir", "RIR medio"],
+  ["gruppi", "Serie per gruppo"],
+];
+
+function renderGrafico() {
+  const box = $("#analisi-grafico");
+  if (!box || !state.piano) return;
+  const an = state.piano.analisi;
+  const sett = an.settimane.map((w) => ({ n: w.settimana, scarico: w.tipo === "scarico" }));
+  const diario = datiDiario();
+  const nDiario = Object.keys(diario).length;
+  state.grafico = state.grafico || { metrica: "tonnellaggio", gruppi: [], colori: {} };
+  const g = state.grafico;
+  const principali = an.settimane[0].gruppi.filter((x) => x.target !== undefined);
+  if (!g.gruppi.length) {
+    // di default: i gruppi prioritari, altrimenti i primi due
+    const prio = principali.filter((x) => x.tier === "prioritario").map((x) => x.gruppo);
+    for (const id of (prio.length ? prio : principali.slice(0, 2).map((x) => x.gruppo)).slice(0, 4)) aggiungiGruppo(id);
+  }
+
+  const controlli = h("div", { class: "g-controlli" },
+    h("div", { class: "seg" }, METRICHE.map(([id, nome]) =>
+      h("button", { type: "button", class: "seg-btn" + (g.metrica === id ? " attivo" : ""), onclick: () => { g.metrica = id; renderGrafico(); } }, nome))),
+  );
+  const chips = g.metrica === "gruppi"
+    ? h("div", { class: "chips g-chips" }, principali.map((x) => {
+      const on = g.gruppi.includes(x.gruppo);
+      return h("button", {
+        type: "button", class: "chip" + (on ? " on" : ""), style: on ? `border-color:${g.colori[x.gruppo]}` : null,
+        title: on ? "Togli dal grafico" : g.gruppi.length >= 4 ? "Massimo 4 gruppi insieme: togline uno" : "Aggiungi al grafico",
+        onclick: () => {
+          if (on) { g.gruppi = g.gruppi.filter((id) => id !== x.gruppo); delete g.colori[x.gruppo]; }
+          else if (g.gruppi.length < 4) aggiungiGruppo(x.gruppo);
+          else return toast("Puoi confrontare fino a 4 gruppi insieme: togline uno");
+          renderGrafico();
+        },
+      }, on ? h("span", { class: "g-sw", style: `background:${g.colori[x.gruppo]}` }) : null, x.nome);
+    }))
+    : null;
+
+  let cfg;
+  const kg = (v) => `${Math.round(v).toLocaleString("it-IT")} kg`;
+  if (g.metrica === "tonnellaggio") {
+    cfg = {
+      titolo: "Tonnellaggio per settimana", formato: kg,
+      serie: [
+        { nome: "Pianificato (stima)", colore: SERIE_COLORI[0], tratteggio: true, valori: an.settimane.map((w) => w.tonnellaggio_stimato_kg) },
+        { nome: "Registrato nel diario", colore: SERIE_COLORI[1], valori: an.settimane.map((w) => (diario[w.settimana] ? Math.round(diario[w.settimana].tonnellaggio) : null)) },
+      ],
+      nota: (nDiario ? "Registrato = somma di kg × ripetizioni di tutte le serie scritte nel diario. " : "Il diario è ancora vuoto: compila kg e ripetizioni e la linea arancione si riempie settimana per settimana. ") +
+        "Pianificato = serie × ripetizioni minime × kg suggeriti, solo esercizi con carico.",
+    };
+  } else if (g.metrica === "serie") {
+    cfg = {
+      titolo: "Serie per settimana", formato: (v) => `${Math.round(v)}`,
+      serie: [
+        { nome: "Pianificate", colore: SERIE_COLORI[0], tratteggio: true, valori: an.settimane.map((w) => w.serie_totali) },
+        { nome: "Registrate nel diario", colore: SERIE_COLORI[1], valori: an.settimane.map((w) => (diario[w.settimana] ? diario[w.settimana].serie : null)) },
+      ],
+    };
+  } else if (g.metrica === "rir") {
+    cfg = {
+      titolo: "RIR medio pianificato", formato: (v) => `${Math.round(v * 10) / 10}`,
+      serie: [{ nome: "RIR medio pianificato", colore: SERIE_COLORI[0], valori: an.settimane.map((w) => w.rir_medio) }],
+      nota: "Ripetizioni lasciate in riserva: più è basso, più la settimana è dura.",
+    };
+  } else {
+    cfg = {
+      titolo: "Serie per gruppo muscolare", formato: (v) => `${Math.round(v * 10) / 10}`,
+      serie: g.gruppi.map((id) => ({
+        nome: principali.find((x) => x.gruppo === id).nome, colore: g.colori[id],
+        valori: an.settimane.map((w) => (w.gruppi.find((x) => x.gruppo === id) || {}).serie ?? null),
+      })),
+      nota: "Serie frazionarie pianificate (1 se il muscolo è primario, 0,5 se secondario). Scegli fino a 4 gruppi.",
+    };
+  }
+  box.innerHTML = "";
+  const plot = h("div");
+  box.append(controlli);
+  if (chips) box.append(chips);
+  box.append(plot);
+  graficoLinee(plot, { ...cfg, settimane: sett });
+}
+
+function aggiungiGruppo(id) {
+  const g = state.grafico;
+  const libero = SERIE_COLORI.find((c) => !Object.values(g.colori).includes(c));
+  g.gruppi.push(id);
+  g.colori[id] = libero;
 }
 
 // ---------------------------------------------------------------- azioni
@@ -532,6 +666,7 @@ async function simula() {
   state.diario = true;
   $("#chk-diario").checked = true;
   renderSedute();
+  renderGrafico();
   toast("Diario simulato: alcuni esercizi progrediscono, altri sono in stallo, uno è segnato come non gradito");
 }
 

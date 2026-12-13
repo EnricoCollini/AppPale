@@ -127,3 +127,23 @@ dialog { border: none; border-radius: var(--radius); padding: 0; width: min(560p
 }
 .mod-schema { margin-top: 12px; }
 .ruolo.utente { background: #e8efff; color: var(--accent); }
+
+/* grafico andamento */
+.grafico { margin: 4px 0 8px; }
+.g-controlli { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 10px; }
+.seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.seg-btn { background: #fff; border: 0; border-right: 1px solid var(--border); padding: 6px 12px; cursor: pointer; font-size: 0.9rem; color: var(--text); }
+.seg-btn:last-child { border-right: 0; }
+.seg-btn.attivo { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.g-chips { margin-bottom: 10px; }
+.g-chips .chip.on { background: #fff; color: var(--text); border-width: 2px; }
+.g-legenda { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+.g-legenda > span { display: inline-flex; align-items: center; gap: 6px; }
+.g-sw { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.g-plot { position: relative; }
+.g-plot svg { display: block; max-width: 100%; height: auto; }
+.g-tick { font-size: 11px; fill: var(--muted); }
+.g-tip { position: absolute; pointer-events: none; background: #fff; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 14px rgba(0,0,0,.08); padding: 8px 10px; font-size: 0.85rem; min-width: 190px; z-index: 2; }
+.g-tip-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--text); }
+.g-tip-row b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
+.g-sw.tratt { background-image: linear-gradient(90deg, transparent 50%, #fff 50%) !important; background-size: 7px 4px; }
