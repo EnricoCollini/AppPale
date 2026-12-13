@@ -394,7 +394,7 @@ function renderAnalisi() {
   const box = $("#analisi-volume");
   box.innerHTML = "";
   const maxScala = Math.max(...w.gruppi.map((g) => Math.max(g.serie, g.mrv || 0, g.target || 0)), 10);
-  box.append(h("div", { class: "vol-row info" }, h("strong", {}, "Gruppo"), h("span", {}, "Serie frazionarie (linea nera = target, rossa = MRV)"), h("span", {}, "serie / target"), h("span", { class: "freq" }, "freq.")));
+  box.append(h("div", { class: "vol-row info" }, h("strong", {}, "Gruppo"), h("span", {}, "Serie frazionarie (linea bianca = target, rossa = MRV)"), h("span", {}, "serie / target"), h("span", { class: "freq" }, "freq.")));
   for (const g of w.gruppi) {
     const stato = g.stato || "info";
     const bar = h("div", { class: "bar" }, h("div", { class: "fill " + stato, style: `width:${(g.serie / maxScala) * 100}%` }));

@@ -1,0 +1,3 @@
+Font inclusi (sottoinsieme latino, scaricati da Google Fonts):
+- Press Start 2P (CodeMan38) e Pixelify Sans (Stefie Justprince)
+Entrambi distribuiti con la SIL Open Font License 1.1: https://openfontlicense.org

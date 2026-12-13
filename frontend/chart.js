@@ -1,7 +1,9 @@
 // Grafico a linee in SVG, senza librerie: settimane sull'asse x, un solo asse y.
 // Crosshair + tooltip al passaggio del mouse, bande grigie per le settimane di scarico.
-// Palette categoriale validata (ordine fisso): blu, arancio, acqua, giallo.
-const SERIE_COLORI = ["#257de0", "#f47230", "#00b894", "#f2a600"];
+// Palette categoriale su sfondo scuro, ordine fisso: ciano, giallo, rosso, verde
+// (gli stessi toni degli sprite). Gli altri colori arrivano dalle variabili CSS.
+const SERIE_COLORI = ["#4fd8e8", "#ffce40", "#ff6b5a", "#4fd17a"];
+const cssVar = (nome, riserva) => getComputedStyle(document.documentElement).getPropertyValue(nome).trim() || riserva;
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 function s(tag, attrs = {}, ...children) {
@@ -46,13 +48,13 @@ function graficoLinee(box, cfg) {
     if (w.scarico) {
       const x0 = Math.max(m.l, x(i) - passo / 2);
       const x1 = Math.min(W - m.r, x(i) + passo / 2);
-      svg.append(s("rect", { x: x0, y: m.t, width: x1 - x0, height: ph, fill: "#f1f2f4" }));
+      svg.append(s("rect", { x: x0, y: m.t, width: x1 - x0, height: ph, fill: cssVar("--g-fondo-scarico", "#f1f2f4") }));
       svg.append(s("text", { x: (x0 + x1) / 2, y: m.t + 12, "text-anchor": "middle", class: "g-tick" }, "scarico"));
     }
   });
   // griglia e asse y
   for (let v = 0; v <= top + 1e-9; v += step) {
-    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? "#c9ced6" : "#eceef1" }));
+    svg.append(s("line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: v === 0 ? cssVar("--g-zero", "#c9ced6") : cssVar("--g-griglia", "#eceef1") }));
     svg.append(s("text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end", class: "g-tick" }, fmt(v)));
   }
   // asse x
@@ -73,12 +75,12 @@ function graficoLinee(box, cfg) {
     svg.append(s("path", { d, fill: "none", stroke: serie.colore, "stroke-width": 2, "stroke-linejoin": "round", "stroke-dasharray": serie.tratteggio ? "5 4" : null }));
     serie.valori.forEach((v, i) => {
       if (v === null || v === undefined) return;
-      svg.append(s("circle", { cx: x(i), cy: y(v), r: 4, fill: serie.colore, stroke: "#fff", "stroke-width": 2 }));
+      svg.append(s("circle", { cx: x(i), cy: y(v), r: 4, fill: serie.colore, stroke: cssVar("--g-punto-bordo", "#fff"), "stroke-width": 2 }));
     });
   }
 
   // crosshair + tooltip
-  const croce = s("line", { y1: m.t, y2: m.t + ph, stroke: "#9aa3b2", "stroke-width": 1, visibility: "hidden" });
+  const croce = s("line", { y1: m.t, y2: m.t + ph, stroke: cssVar("--g-croce", "#9aa3b2"), "stroke-width": 1, visibility: "hidden" });
   svg.append(croce);
   const tip = h("div", { class: "g-tip", hidden: true });
   const area = s("rect", { x: m.l - passo / 2, y: 0, width: pw + passo, height: H, fill: "transparent" });
