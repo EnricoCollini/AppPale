@@ -295,8 +295,7 @@ function rigaEsercizio(ex, blocco, visibili) {
       ? h("div", { class: "alt" }, "Macchina occupata? ", ex.alternative.map((a) =>
           h("button", { class: "ghost", title: a.attrezzatura.join(", "), onclick: () => sostituisci(ex.slot_id, a.id, "scelta") }, a.nome)))
       : null,
-    h("details", { class: "cue" }, h("summary", {}, "Tecnica e progressione"),
-      h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione))),
+    dettagliTecnica(e, ex),
     state.diario ? campiDiario(ex, blocco) : null,
   );
   const settimane = ex.settimane.filter((w) => numeri.has(w.settimana)).map((w) =>
@@ -315,6 +314,23 @@ function rigaEsercizio(ex, blocco, visibili) {
     ),
   );
   return h("tr", {}, nomeCell, h("td", { class: "muted" }, `${ex.recupero_sec}s`), ...settimane, azioni);
+}
+
+// "Come si fa": animazione pixel art (se c'è) accanto alle indicazioni tecniche.
+// L'animazione si crea solo quando si apre il riquadro, così la pagina resta leggera.
+function dettagliTecnica(e, ex) {
+  const ul = h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione));
+  const box = h("div", { class: "come-si-fa" }, ul);
+  const ha = !!(Animazioni.indice && Animazioni.indice.esercizi[e.id]);
+  const det = h("details", { class: "cue" }, h("summary", {}, ha ? "Come si fa, tecnica e progressione" : "Tecnica e progressione"), box);
+  det.addEventListener("toggle", () => {
+    const presente = box.querySelector(".sprite");
+    if (det.open && !presente) {
+      const sp = Animazioni.elemento(e.id, 2);
+      if (sp) box.prepend(sp);
+    } else if (!det.open && presente) presente.remove();
+  });
+  return det;
 }
 
 function campiDiario(ex, blocco) {
@@ -702,7 +718,7 @@ async function cercaEsercizi() {
         if (cfg.modo === "aggiungi") await aggiungi(cfg.sedutaId, e.id);
         else await sostituisci(cfg.slotId, e.id, "scelta");
       },
-    }, h("span", {}, e.nome), h("span", { class: "muted small" }, `${e.schema === "isolamento" ? e.distretto : e.schema} · ${e.attrezzatura[0]} · liv. ${e.livello}`)));
+    }, Animazioni.elemento(e.id, 1, { ferma: true }), h("span", {}, e.nome, " "), h("span", { class: "muted small" }, `${e.schema === "isolamento" ? e.distretto : e.schema} · ${e.attrezzatura[0]} · liv. ${e.livello}`)));
   }
   if (!ul.children.length) ul.append(h("li", { class: "muted" }, "Nessun esercizio trovato"));
 }
@@ -769,6 +785,7 @@ async function init() {
   $("#dlg-cerca").addEventListener("input", () => { clearTimeout(cercaTimer); cercaTimer = setTimeout(cercaEsercizi, 200); });
 
   try {
+    await Animazioni.carica();
     state.opzioni = await api("/opzioni");
     riempiOpzioni(state.opzioni);
   } catch (e) {

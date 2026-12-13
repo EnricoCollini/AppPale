@@ -1,0 +1,92 @@
+{
+ "vista": "lato",
+ "ancora": {
+  "tipo": "caviglia",
+  "xy": [
+   42,
+   58
+  ]
+ },
+ "fps": 10,
+ "varianti": [
+  {
+   "id": "hip_thrust",
+   "esercizi": [
+    "barbell_hip_thrust",
+    "hip_thrust_machine"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      4,
+      20
+     ],
+     "y": 50
+    },
+    {
+     "tipo": "bilanciere",
+     "su": "anca",
+     "off": [
+      1,
+      -5
+     ]
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -118,
+      "braccio": 60,
+      "avambraccio": 110,
+      "coscia": 142,
+      "tibia": 12
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -92,
+      "braccio": 50,
+      "avambraccio": 120,
+      "coscia": 92,
+      "tibia": 2
+     },
+     "passi": 7,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "ponte_glutei",
+   "esercizi": [
+    "glute_bridge"
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -95,
+      "braccio": 85,
+      "avambraccio": 92,
+      "coscia": 130,
+      "tibia": 15
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -107,
+      "braccio": 85,
+      "avambraccio": 92,
+      "coscia": 106,
+      "tibia": 15
+     },
+     "passi": 7,
+     "pausa": 3
+    }
+   ]
+  }
+ ]
+}

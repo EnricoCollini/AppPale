@@ -44,13 +44,14 @@ label.switch { flex-direction: row; align-items: center; gap: 6px; display: inli
 input, select { font: inherit; padding: 7px 9px; border: 1px solid var(--border); border-radius: 8px; background: #fff; color: var(--text); }
 input:focus, select:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
 
-button, .file-btn {
+button, .file-btn, .btn-link {
   font: inherit; cursor: pointer; border-radius: 8px; padding: 7px 14px; border: 1px solid var(--border);
   background: #fff; color: var(--text); display: inline-flex; align-items: center; gap: 6px;
 }
 button:disabled { opacity: 0.5; cursor: default; }
 button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
-button.ghost:hover, .file-btn:hover { background: var(--accent-soft); }
+button.ghost:hover, .file-btn:hover, .btn-link:hover { background: var(--accent-soft); }
+.btn-link { text-decoration: none; }
 button.mini { padding: 3px 8px; font-size: 0.8rem; }
 .actions { display: flex; gap: 8px; justify-content: flex-end; margin-top: 10px; }
 .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -147,3 +148,21 @@ dialog { border: none; border-radius: var(--radius); padding: 0; width: min(560p
 .g-tip-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--text); }
 .g-tip-row b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
 .g-sw.tratt { background-image: linear-gradient(90deg, transparent 50%, #fff 50%) !important; background-size: 7px 4px; }
+
+/* ---- animazioni pixel art degli esercizi ---- */
+.sprite {
+  flex: none;
+  background-color: #18142a;
+  background-repeat: no-repeat;
+  border-radius: 6px;
+  image-rendering: pixelated;
+  animation-name: sprite-play;
+  animation-iteration-count: infinite;
+}
+.sprite.ferma { animation: none; }
+@keyframes sprite-play { from { background-position: 0 0; } to { background-position: var(--fine) 0; } }
+details.cue .come-si-fa { display: flex; gap: 10px; align-items: flex-start; margin-top: 4px; }
+details.cue .come-si-fa ul { margin: 0; }
+.ex-thumb { cursor: pointer; vertical-align: middle; margin-right: 6px; display: inline-block; }
+#dlg-risultati li .sprite { margin-right: 8px; }
+#dlg-risultati li { display: flex; align-items: center; }

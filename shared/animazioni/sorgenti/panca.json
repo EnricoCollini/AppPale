@@ -1,0 +1,506 @@
+{
+ "vista": "lato",
+ "ancora": {
+  "tipo": "anca",
+  "xy": [
+   36,
+   43
+  ]
+ },
+ "fps": 10,
+ "attrezzi": [
+  {
+   "tipo": "panca",
+   "x": [
+    12,
+    40
+   ],
+   "y": 47
+  },
+  {
+   "tipo": "bilanciere",
+   "su": "mano"
+  }
+ ],
+ "keyframes": [
+  {
+   "pose": {
+    "busto": -90,
+    "braccio": 180,
+    "avambraccio": 180,
+    "coscia": 70,
+    "tibia": 5
+   },
+   "passi": 9,
+   "pausa": 3
+  },
+  {
+   "pose": {
+    "busto": -90,
+    "braccio": 35,
+    "avambraccio": 168,
+    "coscia": 70,
+    "tibia": 5
+   },
+   "passi": 7,
+   "pausa": 1
+  }
+ ],
+ "varianti": [
+  {
+   "id": "panca_piana_bilanciere",
+   "esercizi": [
+    "barbell_bench_press",
+    "smith_bench_press",
+    "close_grip_bench_press"
+   ]
+  },
+  {
+   "id": "panca_piana_manubri",
+   "esercizi": [
+    "dumbbell_bench_press"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      12,
+      40
+     ],
+     "y": 47
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ]
+  },
+  {
+   "id": "croci_manubri",
+   "esercizi": [
+    "dumbbell_fly"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      12,
+      40
+     ],
+     "y": 47
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 175,
+      "avambraccio": 170,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 15,
+      "avambraccio": 40,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "pullover_manubrio",
+   "esercizi": [
+    "dumbbell_pullover"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      12,
+      40
+     ],
+     "y": 47
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano",
+     "raggio": 3.5
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 175,
+      "avambraccio": 175,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": -100,
+      "avambraccio": -95,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "skull_crusher",
+   "esercizi": [
+    "skull_crusher"
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 170,
+      "avambraccio": 170,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 165,
+      "avambraccio": -75,
+      "coscia": 70,
+      "tibia": 5
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "panca_inclinata_bilanciere",
+   "esercizi": [
+    "incline_barbell_bench_press"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     34,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      26,
+      50
+     ],
+     "a": [
+      38,
+      50
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      -1,
+      4
+     ],
+     "a": [
+      -14,
+      -5
+     ],
+     "colore": "imbottitura",
+     "spessore": 3
+    },
+    {
+     "tipo": "bilanciere",
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": 150,
+      "avambraccio": 150,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": 45,
+      "avambraccio": 160,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "panca_inclinata_manubri",
+   "esercizi": [
+    "incline_dumbbell_press"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     34,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      26,
+      50
+     ],
+     "a": [
+      38,
+      50
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      -1,
+      4
+     ],
+     "a": [
+      -14,
+      -5
+     ],
+     "colore": "imbottitura",
+     "spessore": 3
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": 150,
+      "avambraccio": 150,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": 45,
+      "avambraccio": 160,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "curl_panca_inclinata",
+   "esercizi": [
+    "incline_dumbbell_curl"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     34,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      26,
+      50
+     ],
+     "a": [
+      38,
+      50
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      -1,
+      4
+     ],
+     "a": [
+      -14,
+      -5
+     ],
+     "colore": "imbottitura",
+     "spessore": 3
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": -5,
+      "avambraccio": 0,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -125,
+      "braccio": -5,
+      "avambraccio": 140,
+      "coscia": 80,
+      "tibia": 0
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "panca_declinata",
+   "esercizi": [
+    "decline_bench_press"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     38,
+     40
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      2,
+      4
+     ],
+     "a": [
+      -22,
+      9
+     ],
+     "colore": "imbottitura",
+     "spessore": 3
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      26,
+      46
+     ],
+     "a": [
+      26,
+      59
+     ],
+     "colore": "metallo2",
+     "spessore": 1
+    },
+    {
+     "tipo": "disco",
+     "su": "caviglia",
+     "off": [
+      0,
+      -3
+     ],
+     "raggio": 2.5
+    },
+    {
+     "tipo": "bilanciere",
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -102,
+      "braccio": 180,
+      "avambraccio": 180,
+      "coscia": 95,
+      "tibia": 20
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": -102,
+      "braccio": 25,
+      "avambraccio": 170,
+      "coscia": 95,
+      "tibia": 20
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  }
+ ]
+}

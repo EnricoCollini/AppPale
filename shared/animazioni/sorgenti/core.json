@@ -1,0 +1,95 @@
+{
+ "vista": "lato",
+ "fps": 10,
+ "varianti": [
+  {"id": "plank", "esercizi": ["front_plank"],
+   "ancora": {"tipo": "caviglia", "xy": [12, 57]},
+   "keyframes": [
+    {"pose": {"busto": 107, "braccio": 2, "avambraccio": 88, "coscia": -73, "tibia": -73, "piede": 12}, "passi": 10, "pausa": 4},
+    {"pose": {"busto": 105, "braccio": 0, "avambraccio": 88, "coscia": -75, "tibia": -75, "piede": 10}, "passi": 10, "pausa": 4}]},
+  {"id": "hollow_body", "esercizi": ["hollow_body_hold"],
+   "ancora": {"tipo": "anca", "xy": [32, 55]},
+   "keyframes": [
+    {"pose": {"busto": -112, "braccio": -115, "avambraccio": -115, "coscia": 108, "tibia": 104, "piede": 190}, "passi": 10, "pausa": 4},
+    {"pose": {"busto": -109, "braccio": -112, "avambraccio": -112, "coscia": 105, "tibia": 101, "piede": 190}, "passi": 10, "pausa": 4}]},
+  {"id": "crunch", "esercizi": ["crunch"],
+   "ancora": {"tipo": "anca", "xy": [32, 55]},
+   "braccia_solidali": true,
+   "keyframes": [
+    {"pose": {"busto": -93, "braccio": 25, "avambraccio": 160, "coscia": 140, "tibia": 30}, "passi": 7, "pausa": 1},
+    {"pose": {"busto": -128, "braccio": 25, "avambraccio": 160, "coscia": 140, "tibia": 30}, "passi": 7, "pausa": 2}]},
+  {"id": "crunch_cavo", "esercizi": ["cable_crunch"],
+   "ancora": {"tipo": "ginocchio", "xy": [24, 56]},
+   "braccia_solidali": true,
+   "attrezzi": [{"tipo": "rett", "xy": [54, 2, 58, 59], "colore": "telaio"}, {"tipo": "cavo", "da": [53, 6], "su": "mano"}],
+   "keyframes": [
+    {"pose": {"busto": 165, "braccio": 165, "avambraccio": -25, "coscia": 0, "tibia": -90, "piede": 0}, "passi": 8, "pausa": 1},
+    {"pose": {"busto": 95, "braccio": 165, "avambraccio": -25, "coscia": -12, "tibia": -90, "piede": 0}, "passi": 7, "pausa": 2}]},
+  {"id": "crunch_macchina", "esercizi": ["ab_crunch_machine"],
+   "ancora": {"tipo": "anca", "xy": [26, 49]},
+   "braccia_solidali": true,
+   "attrezzi": [{"tipo": "segmento", "da": [18, 53], "a": [32, 53], "colore": "imbottitura", "spessore": 3, "gambe": true},
+                {"tipo": "disco", "su": "mano", "raggio": 2, "colore": "metallo2", "davanti": true}],
+   "keyframes": [
+    {"pose": {"busto": 182, "braccio": 165, "avambraccio": -30, "coscia": 88, "tibia": 0}, "passi": 8, "pausa": 1},
+    {"pose": {"busto": 128, "braccio": 165, "avambraccio": -30, "coscia": 88, "tibia": 0}, "passi": 7, "pausa": 2}]},
+  {"id": "ginocchia_al_petto_sbarra", "esercizi": ["hanging_knee_raise"],
+   "ancora": {"tipo": "mano", "xy": [32, 8]},
+   "attrezzi": [{"tipo": "segmento", "da": [18, 8], "a": [46, 8], "colore": "metallo", "spessore": 2}],
+   "keyframes": [
+    {"pose": {"busto": 180, "braccio": 180, "avambraccio": 180, "coscia": 2, "tibia": 0, "piede": 60}, "passi": 9, "pausa": 1},
+    {"pose": {"busto": 172, "braccio": 175, "avambraccio": 175, "coscia": 110, "tibia": 5, "piede": 70}, "passi": 8, "pausa": 2}]},
+  {"id": "leg_raise_sbarra", "esercizi": ["hanging_leg_raise"],
+   "ancora": {"tipo": "mano", "xy": [32, 8]},
+   "attrezzi": [{"tipo": "segmento", "da": [18, 8], "a": [46, 8], "colore": "metallo", "spessore": 2}],
+   "keyframes": [
+    {"pose": {"busto": 180, "braccio": 180, "avambraccio": 180, "coscia": 2, "tibia": 2, "piede": 60}, "passi": 9, "pausa": 1},
+    {"pose": {"busto": 170, "braccio": 175, "avambraccio": 175, "coscia": 95, "tibia": 95, "piede": 175}, "passi": 9, "pausa": 2}]},
+  {"id": "dead_bug", "esercizi": ["dead_bug"],
+   "ancora": {"tipo": "anca", "xy": [34, 55]},
+   "keyframes": [
+    {"pose": {"busto": -90, "braccio": 180, "avambraccio": 180, "coscia": 180, "tibia": 90, "piede": 180}, "passi": 7, "pausa": 1},
+    {"pose": {"busto": -90, "braccio": -100, "avambraccio": -100, "braccio2": 180, "avambraccio2": 180, "coscia": 180, "tibia": 90, "coscia2": 100, "tibia2": 100, "piede2": 180}, "passi": 7, "pausa": 1},
+    {"pose": {"busto": -90, "braccio": 180, "avambraccio": 180, "coscia": 180, "tibia": 90, "piede": 180}, "passi": 7, "pausa": 1},
+    {"pose": {"busto": -90, "braccio": 180, "avambraccio": 180, "braccio2": -100, "avambraccio2": -100, "coscia": 100, "tibia": 100, "piede": 180, "coscia2": 180, "tibia2": 90, "piede2": 180}, "passi": 7, "pausa": 1}]},
+  {"id": "bird_dog", "esercizi": ["bird_dog"],
+   "ancora": {"tipo": "ginocchio", "xy": [22, 56]},
+   "keyframes": [
+    {"pose": {"busto": 90, "braccio": 0, "avambraccio": 0, "coscia": 0, "tibia": -90, "piede": 0}, "passi": 7, "pausa": 1},
+    {"pose": {"busto": 90, "braccio": 92, "avambraccio": 92, "braccio2": 0, "avambraccio2": 0, "coscia": 0, "tibia": -90, "piede": 0, "coscia2": -88, "tibia2": -88, "piede2": 0}, "passi": 7, "pausa": 3}]},
+  {"id": "ab_wheel", "esercizi": ["ab_wheel_rollout_kneeling"],
+   "ancora": {"tipo": "ginocchio", "xy": [20, 56]},
+   "attrezzi": [{"tipo": "disco", "su": "mano", "raggio": 3, "colore": "disco", "davanti": true}],
+   "keyframes": [
+    {"pose": {"busto": 135, "braccio": 10, "avambraccio": 10, "coscia": 15, "tibia": -90, "piede": 0}, "passi": 9, "pausa": 1},
+    {"pose": {"busto": 100, "braccio": 100, "avambraccio": 100, "coscia": -55, "tibia": -90, "piede": 0}, "passi": 9, "pausa": 1}]},
+  {"id": "pallof_press", "esercizi": ["cable_pallof_press"],
+   "ancora": {"tipo": "caviglia", "xy": [34, 58]},
+   "attrezzi": [{"tipo": "rett", "xy": [4, 2, 8, 59], "colore": "telaio"}, {"tipo": "cavo", "da": [9, 34], "su": "mano"}],
+   "keyframes": [
+    {"pose": {"braccio": -20, "avambraccio": 100, "coscia": 8, "tibia": -5}, "passi": 7, "pausa": 1},
+    {"pose": {"braccio": 90, "avambraccio": 90, "coscia": 8, "tibia": -5}, "passi": 7, "pausa": 3}]},
+  {"id": "pallof_press_in_ginocchio", "esercizi": ["half_kneeling_pallof_press"],
+   "ancora": {"tipo": "ginocchio", "xy": [32, 56]},
+   "attrezzi": [{"tipo": "rett", "xy": [4, 2, 8, 59], "colore": "telaio"}, {"tipo": "cavo", "da": [9, 40], "su": "mano"}],
+   "keyframes": [
+    {"pose": {"braccio": -20, "avambraccio": 100, "coscia": 0, "tibia": -90, "piede": 0, "coscia2": 85, "tibia2": 0, "piede2": 90}, "passi": 7, "pausa": 1},
+    {"pose": {"braccio": 90, "avambraccio": 90, "coscia": 0, "tibia": -90, "piede": 0, "coscia2": 85, "tibia2": 0, "piede2": 90}, "passi": 7, "pausa": 3}]},
+  {"id": "farmer_walk", "esercizi": ["farmer_carry_dumbbell"],
+   "ancora": {"tipo": "anca", "xy": [32, 39]},
+   "attrezzi": [{"tipo": "manubrio", "su": "mano", "raggio": 3.5}, {"tipo": "manubrio", "su": "mano2", "raggio": 3.5}],
+   "keyframes": [
+    {"pose": {"braccio": 3, "avambraccio": 3, "coscia": 22, "tibia": 5, "coscia2": -18, "tibia2": -30, "piede2": 70}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "coscia": 0, "tibia": 0, "coscia2": 5, "tibia2": -40, "piede2": 60, "dy": -1}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "coscia": -18, "tibia": -30, "piede": 70, "coscia2": 22, "tibia2": 5}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "coscia": 5, "tibia": -40, "piede": 60, "coscia2": 0, "tibia2": 0, "dy": -1}, "passi": 5}]},
+  {"id": "suitcase_carry", "esercizi": ["suitcase_carry_dumbbell", "dumbbell_suitcase_hold"],
+   "ancora": {"tipo": "anca", "xy": [32, 39]},
+   "attrezzi": [{"tipo": "manubrio", "su": "mano", "raggio": 3.5}],
+   "keyframes": [
+    {"pose": {"braccio": 3, "avambraccio": 3, "braccio2": 15, "avambraccio2": 10, "coscia": 22, "tibia": 5, "coscia2": -18, "tibia2": -30, "piede2": 70}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "braccio2": 0, "avambraccio2": 5, "coscia": 0, "tibia": 0, "coscia2": 5, "tibia2": -40, "piede2": 60, "dy": -1}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "braccio2": -15, "avambraccio2": -5, "coscia": -18, "tibia": -30, "piede": 70, "coscia2": 22, "tibia2": 5}, "passi": 5},
+    {"pose": {"braccio": 3, "avambraccio": 3, "braccio2": 0, "avambraccio2": 5, "coscia": 5, "tibia": -40, "piede": 60, "coscia2": 0, "tibia2": 0, "dy": -1}, "passi": 5}]}
+ ]
+}

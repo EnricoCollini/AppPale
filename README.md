@@ -19,7 +19,8 @@ python backend/scripts/demo.py --giorni 4 --esperienza intermedio --zone glutei 
 4. **Alternative per ogni esercizio** ("macchina occupata?"), con almeno un attrezzo diverso.
 5. **Analisi del volume** per gruppo muscolare e per settimana (target, MRV, frequenza), rapporti trazioni/spinte, orizzontale/verticale, ginocchio/anca, durata stimata, RIR medio e tonnellaggio stimato.
 6. **Modifiche**: "non mi piace" (escluso e sostituito ovunque), rigenera, scegli tu, aggiungi o togli esercizi, cambia numero di serie e ripetizioni (anche a piramide); kg e analisi si ricalcolano.
-7. **Continuazione**: rimandi il piano concluso con il diario (kg, ripetizioni, RIR) e il motore genera il ciclo successivo tenendo le ancore, ruotando ciò che è in stallo o non gradito, aggiornando volume, carichi (e1RM dal diario), livello e zone prioritarie.
+7. **Come si fa**: ogni esercizio ha un'animazione pixel art di un personaggio che lo esegue. Si apre da "Come si fa, tecnica e progressione" nella scheda; la pagina **Esercizi animati** (`/animazioni.html`) le mostra tutte.
+8. **Continuazione**: rimandi il piano concluso con il diario (kg, ripetizioni, RIR) e il motore genera il ciclo successivo tenendo le ancore, ruotando ciò che è in stallo o non gradito, aggiornando volume, carichi (e1RM dal diario), livello e zone prioritarie.
 
 ## API
 
@@ -41,6 +42,30 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 ## App Android
 
 In `mobile/` c'è l'app Flutter da usare in palestra: importa il JSON del piano, registra kg e ripetizioni serie per serie, segna le sedute completate o saltate e a fine ciclo esporta il JSON da ricaricare qui per la continuazione. Istruzioni e build dell'APK in [mobile/README.md](mobile/README.md).
+
+## Animazioni degli esercizi (condivise con l'app)
+
+Le animazioni sono generate da codice, non disegnate a mano: per ogni famiglia di movimento ci sono le pose a keyframe in `shared/animazioni/sorgenti/*.json` e lo script le trasforma in sprite sheet PNG con lo stesso personaggio e la stessa palette.
+
+```
+pip install pillow
+python backend/scripts/build_animazioni.py           # rigenera sprite e indice
+python backend/scripts/build_animazioni.py --pose    # tavola dei keyframe per controllare le pose
+python backend/scripts/build_animazioni.py --gif     # GIF di anteprima in shared/animazioni/anteprime (non versionate)
+```
+
+Il contratto tra webapp e app è solo `shared/animazioni/indice.json` più i PNG in `shared/animazioni/sprite/`; il piano JSON non cambia. Si risolve tutto dall'id dell'esercizio, che il piano ha già:
+
+```json
+{
+ "versione": 1,
+ "frame": [64, 64],
+ "animazioni": {"panca_piana_bilanciere": {"file": "sprite/panca_piana_bilanciere.png", "n_frame": 20, "fps": 10, "vista": "lato"}},
+ "esercizi": {"barbell_bench_press": "panca_piana_bilanciere", "smith_bench_press": "panca_piana_bilanciere"}
+}
+```
+
+Uno sprite sheet è una fila di `n_frame` riquadri 64x64 (sfondo trasparente) da mostrare uno dopo l'altro a `fps` fotogrammi al secondo, ingranditi a multipli interi senza sfumare (`image-rendering: pixelated` sul web, `FilterQuality.none` in Flutter). Le varianti dello stesso movimento condividono l'animazione (125 esercizi, 96 animazioni, circa 500 KB in tutto). L'API espone l'id anche in `/api/esercizi` (campo `animazione`) e serve i file sotto `/animazioni/`. Per aggiungere un esercizio al catalogo serve metterlo nella lista `esercizi` di un'animazione esistente o crearne una nuova: un test controlla che nessun esercizio resti senza.
 
 ## Formato del diario (condiviso con l'app)
 
@@ -90,11 +115,12 @@ backend/
     diario.py             formato del diario condiviso con l'app (ultime serie, e1RM, esiti)
     edits.py              modifiche al piano
     simulate.py           diario simulato per le prove
-  scripts/                build del database curato, demo da terminale
+  scripts/                build del database curato e delle animazioni, demo da terminale
   tests/
 frontend/                 HTML/CSS/JS senza dipendenze
 mobile/                   app Android (Flutter) per la palestra
 shared/                   esempio di piano con diario verificato da backend e app
+  animazioni/             pose sorgenti, sprite sheet e indice delle animazioni degli esercizi
 ```
 
 I numeri marcati `[P]` in `config.py` sono scelte progettuali da tarare sui dati reali, come indicato nelle specifiche.

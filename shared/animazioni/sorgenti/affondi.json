@@ -1,0 +1,321 @@
+{
+ "vista": "lato",
+ "ancora": {
+  "tipo": "caviglia",
+  "xy": [
+   40,
+   58
+  ]
+ },
+ "fps": 10,
+ "varianti": [
+  {
+   "id": "split_squat_manubri",
+   "esercizi": [
+    "dumbbell_split_squat"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -35,
+      "tibia2": -49,
+      "piede2": 40
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "coscia": 85,
+      "tibia": -10,
+      "coscia2": -8,
+      "tibia2": -85,
+      "piede2": 30
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "split_squat_corpo_libero",
+   "esercizi": [
+    "split_squat_bodyweight"
+   ],
+   "braccia_solidali": true,
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -35,
+      "tibia2": -49,
+      "piede2": 40
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 85,
+      "tibia": -10,
+      "coscia2": -8,
+      "tibia2": -85,
+      "piede2": 30
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "affondo_indietro_manubri",
+   "esercizi": [
+    "dumbbell_reverse_lunge",
+    "dumbbell_walking_lunge"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "coscia": 0,
+      "tibia": 0,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 6,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -10,
+      "tibia2": -80,
+      "piede2": 20
+     },
+     "passi": 5
+    },
+    {
+     "pose": {
+      "coscia": 85,
+      "tibia": -10,
+      "coscia2": -8,
+      "tibia2": -85,
+      "piede2": 30
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -10,
+      "tibia2": -80,
+      "piede2": 20
+     },
+     "passi": 5
+    }
+   ]
+  },
+  {
+   "id": "affondo_indietro_corpo_libero",
+   "esercizi": [
+    "reverse_lunge_bodyweight"
+   ],
+   "braccia_solidali": true,
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 0,
+      "tibia": 0,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 6,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -10,
+      "tibia2": -80,
+      "piede2": 20
+     },
+     "passi": 5
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 85,
+      "tibia": -10,
+      "coscia2": -8,
+      "tibia2": -85,
+      "piede2": 30
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 150,
+      "coscia": 30,
+      "tibia": -5,
+      "coscia2": -10,
+      "tibia2": -80,
+      "piede2": 20
+     },
+     "passi": 5
+    }
+   ]
+  },
+  {
+   "id": "squat_bulgaro",
+   "esercizi": [
+    "bulgarian_split_squat_dumbbell",
+    "smith_bulgarian_split_squat"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     44,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      8,
+      27
+     ],
+     "y": 51
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "coscia": 22,
+      "tibia": -2,
+      "coscia2": -40,
+      "tibia2": -95,
+      "piede2": -90
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 172,
+      "coscia": 85,
+      "tibia": -15,
+      "coscia2": -40,
+      "tibia2": -142,
+      "piede2": -90
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "step_up_manubri",
+   "esercizi": [
+    "dumbbell_step_up"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     42,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      36,
+      49,
+      54,
+      59
+     ],
+     "colore": "legno"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 165,
+      "coscia": 85,
+      "tibia": -15,
+      "coscia2": 0,
+      "tibia2": 0,
+      "piede2": 90
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 180,
+      "coscia": 0,
+      "tibia": 0,
+      "coscia2": 60,
+      "tibia2": -10
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ]
+  }
+ ]
+}

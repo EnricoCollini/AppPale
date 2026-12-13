@@ -1,0 +1,790 @@
+{
+ "vista": "fronte",
+ "ancora": {
+  "tipo": "caviglia",
+  "xy": [
+   37,
+   58
+  ]
+ },
+ "fps": 10,
+ "varianti": [
+  {
+   "id": "alzate_laterali_manubri",
+   "esercizi": [
+    "dumbbell_lateral_raise"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 12,
+      "avambraccio": 12,
+      "coscia": 4
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 85,
+      "avambraccio": 82,
+      "coscia": 4
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "alzate_laterali_cavo",
+   "esercizi": [
+    "cable_lateral_raise"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     32,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      4,
+      2,
+      8,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      9,
+      56
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": -15,
+      "avambraccio": -20,
+      "braccio2": -20,
+      "avambraccio2": -25,
+      "coscia": 4
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 85,
+      "avambraccio": 82,
+      "braccio2": -20,
+      "avambraccio2": -25,
+      "coscia": 4
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "alzate_laterali_macchina",
+   "esercizi": [
+    "lateral_raise_machine"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      27,
+      26,
+      47,
+      50
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      37,
+      50
+     ],
+     "a": [
+      37,
+      59
+     ],
+     "colore": "metallo2",
+     "spessore": 2
+    },
+    {
+     "tipo": "disco",
+     "su": "gomito",
+     "raggio": 2.5
+    },
+    {
+     "tipo": "disco",
+     "su": "gomito2",
+     "raggio": 2.5
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 15,
+      "avambraccio": 100,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 85,
+      "avambraccio": 150,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "scrollate_manubri",
+   "esercizi": [
+    "dumbbell_shrug"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 8,
+      "avambraccio": 6,
+      "coscia": 4,
+      "spalle": 0
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 8,
+      "avambraccio": 6,
+      "coscia": 4,
+      "spalle": 3
+     },
+     "passi": 6,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "scrollate_bilanciere",
+   "esercizi": [
+    "barbell_shrug"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "asta",
+     "davanti": true
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 4,
+      "avambraccio": -2,
+      "coscia": 4,
+      "spalle": 0
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 4,
+      "avambraccio": -2,
+      "coscia": 4,
+      "spalle": 3
+     },
+     "passi": 6,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "pectoral_machine",
+   "esercizi": [
+    "pec_deck"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      27,
+      24,
+      47,
+      50
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      37,
+      50
+     ],
+     "a": [
+      37,
+      59
+     ],
+     "colore": "metallo2",
+     "spessore": 2
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 95,
+      "avambraccio": 170,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 50,
+      "avambraccio": -165,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "reverse_pec_deck",
+   "esercizi": [
+    "reverse_pec_deck",
+    "cable_rear_delt_fly"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     46
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      27,
+      24,
+      47,
+      50
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      37,
+      50
+     ],
+     "a": [
+      37,
+      59
+     ],
+     "colore": "metallo2",
+     "spessore": 2
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 40,
+      "avambraccio": -60,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 92,
+      "avambraccio": 92,
+      "coscia": 15,
+      "tibia": 3
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "croci_ai_cavi",
+   "esercizi": [
+    "cable_crossover"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      0,
+      2,
+      3,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      61,
+      2,
+      64,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      60,
+      8
+     ],
+     "su": "mano"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      4,
+      8
+     ],
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 125,
+      "avambraccio": 120,
+      "coscia": 6
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 30,
+      "avambraccio": -30,
+      "coscia": 6
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "croci_cavi_dal_basso",
+   "esercizi": [
+    "low_to_high_cable_fly"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      0,
+      2,
+      3,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      61,
+      2,
+      64,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      60,
+      56
+     ],
+     "su": "mano"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      4,
+      56
+     ],
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 45,
+      "avambraccio": 45,
+      "coscia": 6
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 150,
+      "avambraccio": -160,
+      "coscia": 6
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "abduzioni_macchina",
+   "esercizi": [
+    "hip_abduction_machine"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     44
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      27,
+      22,
+      47,
+      48
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "disco",
+     "su": "ginocchio",
+     "off": [
+      2,
+      0
+     ],
+     "raggio": 2.5,
+     "davanti": true
+    },
+    {
+     "tipo": "disco",
+     "su": "ginocchio2",
+     "off": [
+      -2,
+      0
+     ],
+     "raggio": 2.5,
+     "davanti": true
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 10,
+      "coscia": 3,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 10,
+      "coscia": 30,
+      "tibia": 5
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "adduzioni_macchina",
+   "esercizi": [
+    "hip_adduction_machine"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     44
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      27,
+      22,
+      47,
+      48
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "disco",
+     "su": "ginocchio",
+     "off": [
+      -2,
+      0
+     ],
+     "raggio": 2.5,
+     "davanti": true
+    },
+    {
+     "tipo": "disco",
+     "su": "ginocchio2",
+     "off": [
+      2,
+      0
+     ],
+     "raggio": 2.5,
+     "davanti": true
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 10,
+      "coscia": 32,
+      "tibia": 5
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 20,
+      "avambraccio": 10,
+      "coscia": 3,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "abduzioni_cavo",
+   "esercizi": [
+    "cable_hip_abduction"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     30,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      56,
+      2,
+      60,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      55,
+      57
+     ],
+     "su": "caviglia2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 55,
+      "avambraccio": 85,
+      "braccio2": -10,
+      "avambraccio2": -5,
+      "coscia": 0,
+      "tibia": 0,
+      "coscia2": 0,
+      "tibia2": 0,
+      "piede2": -90
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 55,
+      "avambraccio": 85,
+      "braccio2": -10,
+      "avambraccio2": -5,
+      "coscia": 0,
+      "tibia": 0,
+      "coscia2": -40,
+      "tibia2": -40,
+      "piede2": -120
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "woodchop_cavo",
+   "esercizi": [
+    "cable_woodchop"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      58,
+      2,
+      62,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      57,
+      6
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 140,
+      "avambraccio": 140,
+      "braccio2": 110,
+      "avambraccio2": 135,
+      "coscia": 8
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 170,
+      "braccio": -35,
+      "avambraccio": -40,
+      "braccio2": -10,
+      "avambraccio2": -40,
+      "coscia": 8
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "russian_twist",
+   "esercizi": [
+    "russian_twist_bodyweight"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     37,
+     53
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 50,
+      "avambraccio": -40,
+      "braccio2": -10,
+      "avambraccio2": -60,
+      "coscia": 70,
+      "tibia": 160,
+      "piede": 180
+     },
+     "passi": 7,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 10,
+      "avambraccio": 60,
+      "braccio2": -50,
+      "avambraccio2": 40,
+      "coscia": 70,
+      "tibia": 160,
+      "piede": 180
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  }
+ ]
+}
