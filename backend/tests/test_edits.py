@@ -68,3 +68,49 @@ def test_errori(piano):
         sostituisci(piano, "b9-s9-e9")
     with pytest.raises(EditError):
         aggiungi(piano, piano["blocchi"][0]["sedute"][0]["seduta_id"], "esercizio_inesistente")
+
+
+def test_modifica_numero_di_serie(piano):
+    from generator.edits import modifica_prescrizione
+
+    ex = piano["blocchi"][0]["sedute"][0]["esercizi"][0]
+    nuovo = modifica_prescrizione(piano, ex["slot_id"], serie=5)
+    for x in tutti(nuovo):
+        if x["chiave_slot"] == ex["chiave_slot"] and x["esercizio"]["id"] == ex["esercizio"]["id"]:
+            assert x["modificato_da_utente"]
+            for w in x["settimane"]:
+                assert w["serie"] == (5 if w["tipo"] == "carico" else 3)
+    totale = lambda p: p["analisi"]["settimane"][0]["serie_totali"]
+    assert totale(nuovo) == totale(piano) - ex["settimane"][0]["serie"] + 5
+
+
+def test_modifica_ripetizioni_e_piramide(piano):
+    from generator.edits import modifica_prescrizione, sostituisci
+
+    ex = next(x for x in tutti(piano) if x["settimane"][0]["carico_kg"])
+    r = modifica_prescrizione(piano, ex["slot_id"], ripetizioni_min=12, ripetizioni_max=15, tutti_i_blocchi=False)
+    m = next(x for x in tutti(r) if x["slot_id"] == ex["slot_id"])
+    assert m["ripetizioni"]["min"] == 12 and m["ripetizioni"]["max"] == 15
+    assert m["settimane"][0]["carico_kg"] <= ex["settimane"][0]["carico_kg"]  # più ripetizioni, meno kg
+
+    p = modifica_prescrizione(piano, ex["slot_id"], schema_ripetizioni=[12, 10, 8, 6])
+    m = next(x for x in tutti(p) if x["slot_id"] == ex["slot_id"])
+    assert m["schema_ripetizioni"] == [12, 10, 8, 6]
+    assert m["settimane"][0]["serie"] == 4
+    assert (m["ripetizioni"]["min"], m["ripetizioni"]["max"]) == (6, 12)
+    # la scelta dell'utente resta anche se poi cambia esercizio nello slot
+    s = sostituisci(p, ex["slot_id"], seed=2)
+    m2 = next(x for x in tutti(s) if x["slot_id"] == ex["slot_id"])
+    assert m2["settimane"][0]["serie"] == 4 and m2["ripetizioni"]["min"] == 6
+
+
+def test_modifica_valori_non_validi(piano):
+    from generator.edits import modifica_prescrizione
+
+    sid = piano["blocchi"][0]["sedute"][0]["esercizi"][0]["slot_id"]
+    with pytest.raises(EditError):
+        modifica_prescrizione(piano, sid, serie=0)
+    with pytest.raises(EditError):
+        modifica_prescrizione(piano, sid, ripetizioni_min=12, ripetizioni_max=8)
+    with pytest.raises(EditError):
+        modifica_prescrizione(piano, sid)

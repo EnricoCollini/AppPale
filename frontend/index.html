@@ -148,6 +148,27 @@
     </form>
   </dialog>
 
+  <!-- dialog per modificare serie e ripetizioni -->
+  <dialog id="dlg-modifica">
+    <form method="dialog" class="dlg" id="form-modifica">
+      <h3 id="mod-titolo">Serie e ripetizioni</h3>
+      <p class="muted small">Le serie valgono per le settimane di carico; nella settimana di scarico si dimezzano. I kg si ricalcolano.</p>
+      <div class="grid">
+        <label>Serie <input type="number" name="serie" min="1" max="10" required></label>
+        <label>Ripetizioni minime <input type="number" name="rip_min" min="1" max="100"></label>
+        <label>Ripetizioni massime <input type="number" name="rip_max" min="1" max="100"></label>
+      </div>
+      <label class="mod-schema"><span>Oppure uno schema serie per serie, es. piramide 12,10,8,6 (fissa anche il numero di serie)</span>
+        <input type="text" name="schema" placeholder="lascia vuoto per usare serie e range">
+      </label>
+      <label class="switch"><input type="checkbox" name="tutti" checked> applica anche agli altri blocchi del piano</label>
+      <div class="actions">
+        <button value="annulla" class="ghost" formnovalidate>Annulla</button>
+        <button value="ok" class="primary">Salva</button>
+      </div>
+    </form>
+  </dialog>
+
   <div id="toast" hidden></div>
   <script src="app.js"></script>
 </body>

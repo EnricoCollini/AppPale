@@ -664,7 +664,7 @@ class Generatore:
 
     def prescrizione(self, sl, seduta, blocco, n_carico, settimane_carico_precedenti):
         e = sl["esercizio"]
-        rr = range_ripetizioni(sl, self.p, seduta.get("focus"), blocco["fase"])
+        rr = sl.get("rr_override") or range_ripetizioni(sl, self.p, seduta.get("focus"), blocco["fase"])
         modello = self.d["modello_progressione"]
         if sl["ruolo"] in ("isolamento", "accessorio", "core") and modello != "lineare":
             modello_sl = "doppia"

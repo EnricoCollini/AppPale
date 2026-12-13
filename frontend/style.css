@@ -125,3 +125,5 @@ dialog { border: none; border-radius: var(--radius); padding: 0; width: min(560p
   .vol-row { grid-template-columns: 110px 1fr 80px; }
   .vol-row .freq { display: none; }
 }
+.mod-schema { margin-top: 12px; }
+.ruolo.utente { background: #e8efff; color: var(--accent); }

@@ -249,6 +249,8 @@ function renderSelettoriSettimana() {
 
 function formatoSerie(ex, w) {
   const r = ex.ripetizioni;
+  const sc = ex.schema_ripetizioni;
+  if (sc && w.tipo === "carico" && w.serie === sc.length) return sc.join("/");
   const unita = r.unita === "ripetizioni" ? "" : r.unita === "secondi" ? " s" : " m";
   return `${w.serie}×${r.min}-${r.max}${unita}`;
 }
@@ -283,6 +285,7 @@ function rigaEsercizio(ex, blocco) {
       h("span", { class: "ruolo " + (ex.ruolo === "principale" ? "principale" : "") }, ex.ruolo),
       ex.prioritario ? h("span", { class: "ruolo prio" }, "priorità") : null,
       ex.aggiunto_da_utente ? h("span", { class: "ruolo" }, "tua scelta") : null,
+      ex.modificato_da_utente ? h("span", { class: "ruolo utente" }, "modificato") : null,
     ),
     h("div", { class: "ex-meta" }, [e.attrezzatura.join(", "), ex.nota_carico, ex.e1rm_kg ? `e1RM ${ex.fonte_carico === "storico" ? "dal diario" : "stimato"} ${ex.e1rm_kg} kg` : null].filter(Boolean).join(" · ")),
     ex.alternative?.length
@@ -296,10 +299,11 @@ function rigaEsercizio(ex, blocco) {
   const settimane = ex.settimane.map((w) =>
     h("td", { class: "week" + (w.tipo === "scarico" ? " scarico" : "") },
       formatoSerie(ex, w), " ", h("span", { class: "muted" }, `RIR ${w.rir}`),
-      w.carico_kg ? h("span", { class: "kg" }, `${w.carico_kg} kg`) : null),
+      w.carico_kg ? h("span", { class: "kg" }, ex.schema_ripetizioni && w.tipo === "carico" ? `${w.carico_kg} kg sulla serie da ${ex.ripetizioni.min}` : `${w.carico_kg} kg`) : null),
   );
   const azioni = h("td", {},
     h("div", { class: "ex-actions" },
+      h("button", { class: "mini", title: "Modifica serie e ripetizioni", onclick: () => apriModifica(ex) }, "✎"),
       h("button", { class: "mini", title: "Proponi un altro esercizio", onclick: () => sostituisci(ex.slot_id, null, "rigenera") }, "↻"),
       h("button", { class: "mini", title: "Non mi piace: escludilo e sostituiscilo ovunque", onclick: () => sostituisci(ex.slot_id, null, "non_mi_piace") }, "👎"),
       h("button", { class: "mini", title: "Scegli tu l'esercizio", onclick: () => apriDialog({ modo: "scegli", slotId: ex.slot_id, schema: ex.schema, distretto: ex.distretto }) }, "☰"),
@@ -323,7 +327,7 @@ function campiDiario(ex, blocco) {
   for (let i = 0; i < nSerie; i++) {
     const r = registrate[i] || {};
     const kg = h("input", { type: "number", step: "0.5", min: 0, placeholder: pres.carico_kg ? `${pres.carico_kg}` : "kg", value: r.kg ?? "" });
-    const rip = h("input", { type: "number", min: 0, placeholder: unita, value: r.ripetizioni ?? "" });
+    const rip = h("input", { type: "number", min: 0, placeholder: ex.schema_ripetizioni?.[i] ?? unita, value: r.ripetizioni ?? "" });
     righe.push({ kg, rip });
   }
   const salva = () => {
@@ -424,6 +428,39 @@ async function aggiungi(sedutaId, esercizioId) {
   toast("Esercizio aggiunto");
 }
 
+// dialog di modifica serie/ripetizioni
+let modificaSlot = null;
+function apriModifica(ex) {
+  modificaSlot = ex.slot_id;
+  const f = $("#form-modifica");
+  const primaCarico = ex.settimane.find((w) => w.tipo === "carico") || ex.settimane[0];
+  $("#mod-titolo").textContent = `Serie e ripetizioni · ${ex.esercizio.nome}`;
+  f.elements.serie.value = primaCarico.serie;
+  f.elements.rip_min.value = ex.ripetizioni.min;
+  f.elements.rip_max.value = ex.ripetizioni.max;
+  f.elements.schema.value = (ex.schema_ripetizioni || []).join(",");
+  f.elements.tutti.checked = true;
+  $("#dlg-modifica").showModal();
+}
+
+async function salvaModifica() {
+  if ($("#dlg-modifica").returnValue !== "ok" || !modificaSlot) return;
+  const f = $("#form-modifica");
+  const body = { piano: state.piano, slot_id: modificaSlot, tutti_i_blocchi: f.elements.tutti.checked };
+  const schema = f.elements.schema.value.split(/[,\s/]+/).map((x) => parseInt(x, 10)).filter((x) => !isNaN(x));
+  if (schema.length) body.schema_ripetizioni = schema;
+  else {
+    body.serie = parseInt(f.elements.serie.value, 10);
+    body.ripetizioni_min = parseInt(f.elements.rip_min.value, 10);
+    body.ripetizioni_max = parseInt(f.elements.rip_max.value, 10);
+  }
+  const piano = await conCaricamento(() => api("/piani/modifica", body));
+  salvaPiano(piano);
+  renderSedute();
+  renderAnalisi();
+  toast("Serie e ripetizioni aggiornate: guarda l'analisi del volume");
+}
+
 // dialog di scelta
 let cercaTimer = null;
 function apriDialog(cfg) {
@@ -514,6 +551,7 @@ async function init() {
   $("#chk-diario").addEventListener("change", (e) => { state.diario = e.target.checked; renderSedute(); });
   $("#sel-settimana-log").addEventListener("change", (e) => { state.settimanaLog = parseInt(e.target.value, 10); renderSedute(); });
   $("#sel-settimana-analisi").addEventListener("change", (e) => { state.settimanaAnalisi = parseInt(e.target.value, 10); renderAnalisi(); });
+  $("#dlg-modifica").addEventListener("close", salvaModifica);
   $("#dlg-cerca").addEventListener("input", () => { clearTimeout(cercaTimer); cercaTimer = setTimeout(cercaEsercizi, 200); });
 
   try {

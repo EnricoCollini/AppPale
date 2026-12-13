@@ -18,7 +18,7 @@ python backend/scripts/demo.py --giorni 4 --esperienza intermedio --zone glutei 
 3. **Scelta esercizi pesata**: il database è stato ridotto da 351 a **125 esercizi comuni** (`backend/scripts/build_curated_db.py`), ognuno con una `popolarita` 1-10 che fa da probabilità di scelta, corretta da livello, ruolo, enfasi, sport, varietà e sicurezza.
 4. **Alternative per ogni esercizio** ("macchina occupata?"), con almeno un attrezzo diverso.
 5. **Analisi del volume** per gruppo muscolare e per settimana (target, MRV, frequenza), rapporti trazioni/spinte, orizzontale/verticale, ginocchio/anca, durata stimata, RIR medio e tonnellaggio stimato.
-6. **Modifiche**: "non mi piace" (escluso e sostituito ovunque), rigenera, scegli tu, aggiungi o togli esercizi; l'analisi si ricalcola.
+6. **Modifiche**: "non mi piace" (escluso e sostituito ovunque), rigenera, scegli tu, aggiungi o togli esercizi, cambia numero di serie e ripetizioni (anche a piramide); kg e analisi si ricalcolano.
 7. **Continuazione**: rimandi il piano concluso con il diario (kg, ripetizioni, RIR) e il motore genera il ciclo successivo tenendo le ancore, ruotando ciò che è in stallo o non gradito, aggiornando volume, carichi (e1RM dal diario), livello e zone prioritarie.
 
 ## API
@@ -33,6 +33,7 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 | POST | `/api/piani/continua` | `{piano, settimane, seed?, modifiche_profilo?}` | Modalità 2: ciclo successivo |
 | POST | `/api/piani/sostituisci` | `{piano, slot_id, esercizio_id?, motivo}` | `motivo`: `rigenera` \| `non_mi_piace` \| `scelta` |
 | POST | `/api/piani/aggiungi` | `{piano, seduta_id, esercizio_id, serie?}` | Aggiunge un esercizio a una seduta |
+| POST | `/api/piani/modifica` | `{piano, slot_id, serie?, ripetizioni_min?, ripetizioni_max?, schema_ripetizioni?}` | Cambia serie e ripetizioni (es. piramide `[12, 10, 8, 6]`) |
 | POST | `/api/piani/rimuovi` | `{piano, slot_id}` | Toglie un esercizio |
 | POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
 | POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |

@@ -20,7 +20,7 @@ from generator import genera_piano
 from generator import analysis, config
 from generator.continuation import continua_piano
 from generator.db import get_db, scheda_breve
-from generator.edits import EditError, aggiungi, rimuovi, sostituisci
+from generator.edits import EditError, aggiungi, modifica_prescrizione, rimuovi, sostituisci
 from generator.profile import DEFAULT, ProfileError
 from generator.simulate import simula_log
 
@@ -181,6 +181,26 @@ def api_aggiungi():
             raise ApiError(f"{campo} mancante")
     return jsonify(
         aggiungi(_piano(data), data["seduta_id"], data["esercizio_id"], data.get("serie", 3), bool(data.get("tutti_i_blocchi", True)), _seed(data))
+    )
+
+
+@app.post("/api/piani/modifica")
+def api_modifica():
+    """Cambia serie e/o ripetizioni di un esercizio (anche schema serie per serie, es. piramide)."""
+    data = _body()
+    if not data.get("slot_id"):
+        raise ApiError("slot_id mancante")
+    return jsonify(
+        modifica_prescrizione(
+            _piano(data),
+            data["slot_id"],
+            data.get("serie"),
+            data.get("ripetizioni_min"),
+            data.get("ripetizioni_max"),
+            data.get("schema_ripetizioni"),
+            bool(data.get("tutti_i_blocchi", True)),
+            _seed(data),
+        )
     )
 
 

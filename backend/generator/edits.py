@@ -52,6 +52,7 @@ def _slot_interno(ex: dict, e: dict) -> dict:
         "chiave": ex.get("chiave_slot"),
         "esercizio": e,
         "serie_sett": [w["serie"] for w in ex["settimane"]],
+        "rr_override": ex.get("ripetizioni") if ex.get("modificato_da_utente") else None,
     }
 
 
@@ -68,6 +69,8 @@ def _ricostruisci(g: Generatore, piano: dict, b_idx: int, seduta: dict, ex: dict
         "log": [],
         "gradimento": None,
     }
+    if ex.get("modificato_da_utente"):
+        nuovo["modificato_da_utente"] = True
     return nuovo
 
 
@@ -211,4 +214,80 @@ def rimuovi(piano: dict, slot_id: str, tutti_i_blocchi: bool = True) -> dict:
                     or (tutti_i_blocchi and x.get("chiave_slot") == ex0.get("chiave_slot") and x["esercizio"]["id"] == ex0["esercizio"]["id"])
                 )
             ]
+    return _aggiorna(piano)
+
+
+def modifica_prescrizione(
+    piano: dict,
+    slot_id: str,
+    serie: int | None = None,
+    ripetizioni_min: int | None = None,
+    ripetizioni_max: int | None = None,
+    schema_ripetizioni: list[int] | None = None,
+    tutti_i_blocchi: bool = True,
+    seed: int | None = None,
+) -> dict:
+    """L'utente cambia numero di serie e/o ripetizioni di un esercizio.
+
+    - serie: vale per tutte le settimane di carico; nello scarico si dimezza [GEN 6.2].
+    - ripetizioni_min / ripetizioni_max: nuovo range.
+    - schema_ripetizioni: ripetizioni serie per serie (es. piramide [10, 8, 6]);
+      fissa anche il numero di serie e il range (min-max dello schema).
+    I kg si ricalcolano sul nuovo range; il diario già compilato resta.
+    """
+    piano = copy.deepcopy(piano)
+    g = _generatore(piano, seed)
+    db = get_db()
+    _, _, _, _, ex0 = _trova_slot(piano, slot_id)
+    if schema_ripetizioni is not None:
+        try:
+            schema_ripetizioni = [int(x) for x in schema_ripetizioni]
+        except (TypeError, ValueError):
+            raise EditError("schema_ripetizioni: lista di interi, es. [10, 8, 6]")
+        if not 1 <= len(schema_ripetizioni) <= 8 or any(not 1 <= x <= 50 for x in schema_ripetizioni):
+            raise EditError("schema_ripetizioni: da 1 a 8 serie, ripetizioni tra 1 e 50")
+        serie = len(schema_ripetizioni)
+        ripetizioni_min, ripetizioni_max = min(schema_ripetizioni), max(schema_ripetizioni)
+    if serie is not None:
+        try:
+            serie = int(serie)
+        except (TypeError, ValueError):
+            raise EditError("serie: deve essere un intero")
+        if not 1 <= serie <= 10:
+            raise EditError("serie: tra 1 e 10")
+    for nome, v in (("ripetizioni_min", ripetizioni_min), ("ripetizioni_max", ripetizioni_max)):
+        if v is not None and not (isinstance(v, int) or str(v).isdigit()) :
+            raise EditError(f"{nome}: deve essere un intero")
+    if serie is None and ripetizioni_min is None and ripetizioni_max is None:
+        raise EditError("indica almeno serie, ripetizioni o schema_ripetizioni")
+
+    for b_idx, b in enumerate(piano["blocchi"]):
+        for s in b["sedute"]:
+            for i, ex in enumerate(s["esercizi"]):
+                stesso = ex["slot_id"] == slot_id or (
+                    tutti_i_blocchi and ex.get("chiave_slot") == ex0.get("chiave_slot") and ex["esercizio"]["id"] == ex0["esercizio"]["id"]
+                )
+                if not stesso:
+                    continue
+                rr = dict(ex["ripetizioni"])
+                if ripetizioni_min is not None:
+                    rr["min"] = int(ripetizioni_min)
+                if ripetizioni_max is not None:
+                    rr["max"] = int(ripetizioni_max)
+                if not 1 <= rr["min"] <= rr["max"] <= 100:
+                    raise EditError("ripetizioni: serve 1 ≤ minimo ≤ massimo")
+                mod = {**ex, "ripetizioni": rr, "modificato_da_utente": True}
+                if serie is not None:
+                    mod["settimane"] = [
+                        {**w, "serie": serie if w["tipo"] == "carico" else max(1, math.ceil(serie / 2))} for w in ex["settimane"]
+                    ]
+                e = db.get(ex["esercizio"]["id"])
+                nuovo = _ricostruisci(g, piano, b_idx, s, mod, e)
+                nuovo["log"] = ex.get("log") or []
+                nuovo["gradimento"] = ex.get("gradimento")
+                if schema_ripetizioni is not None:
+                    nuovo["schema_ripetizioni"] = schema_ripetizioni
+                else:
+                    nuovo.pop("schema_ripetizioni", None)
+                s["esercizi"][i] = nuovo
     return _aggiorna(piano)

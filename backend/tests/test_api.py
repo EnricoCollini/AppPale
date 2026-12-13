@@ -62,3 +62,13 @@ def test_frontend_servito(client):
     r = client.get("/")
     assert r.status_code == 200
     assert b"AppPale" in r.data
+
+
+def test_modifica_serie_api(client):
+    piano = client.post("/api/piani/genera", json={"profilo": PROFILO, "settimane": 4, "seed": 7}).json
+    slot = piano["blocchi"][0]["sedute"][0]["esercizi"][0]["slot_id"]
+    r = client.post("/api/piani/modifica", json={"piano": piano, "slot_id": slot, "schema_ripetizioni": [10, 8, 6]})
+    assert r.status_code == 200
+    ex = r.json["blocchi"][0]["sedute"][0]["esercizi"][0]
+    assert ex["settimane"][0]["serie"] == 3 and ex["schema_ripetizioni"] == [10, 8, 6]
+    assert client.post("/api/piani/modifica", json={"piano": piano, "slot_id": slot, "serie": 99}).status_code == 400
