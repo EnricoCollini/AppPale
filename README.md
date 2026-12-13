@@ -7,7 +7,7 @@ Generatore di schede di allenamento in palestra **senza LLM**: regole e tabelle 
 ```bash
 pip install -r requirements.txt
 python backend/app.py          # API + interfaccia su http://localhost:5000
-python -m pytest backend/tests # 113 test
+python -m pytest backend/tests
 python backend/scripts/demo.py --giorni 4 --esperienza intermedio --zone glutei --sport corsa --settimane 8
 ```
 
@@ -38,6 +38,14 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 | POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
 | POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |
 
+## App Android
+
+In `mobile/` c'è l'app Flutter da usare in palestra: importa il JSON del piano, registra kg e ripetizioni serie per serie, segna le sedute completate o saltate e a fine ciclo esporta il JSON da ricaricare qui per la continuazione. Istruzioni e build dell'APK in [mobile/README.md](mobile/README.md).
+
+## Formato del diario (condiviso con l'app)
+
+Il piano JSON è l'unico dato condiviso: la webapp lo genera, l'app lo compila, la webapp lo riprende. Le regole sono in `backend/generator/diario.py` e, identiche, in `mobile/lib/diario.dart`; `shared/diario_esempio.json` è verificato dai test di entrambi (`backend/tests/test_diario.py`, `mobile/test/diario_test.dart`), quindi se cambi il formato aggiorna i due lati.
+
 Formato del diario su ogni esercizio del piano: una voce per settimana, peso e ripetizioni per ogni serie (così si registrano anche piramidi e serie a scalare). Il RIR non si chiede: per stimare l'e1RM il motore assume 1 ripetizione di margine, uguale in tutte le settimane, così il confronto progresso/stallo resta coerente.
 
 ```json
@@ -46,6 +54,17 @@ Formato del diario su ogni esercizio del piano: una voce per settimana, peso e r
 ```
 
 Accettati anche `{"settimana": 1, "kg": [40, 45, 50], "ripetizioni": [10, 8, 6]}` e `{"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7]}`.
+
+Campi aggiunti dalla versione 1.1 dello schema (tutti facoltativi, i piani vecchi restano validi):
+
+| Dove | Campo | Chi lo scrive | Significato |
+| --- | --- | --- | --- |
+| `esercizi[].log[]` | `data` | app | giorno della registrazione (`AAAA-MM-GG`) |
+| `sedute[]` | `esiti: [{"settimana": 1, "stato": "completata" \| "saltata", "data"}]` | app | esito della seduta in quella settimana. Senza esito, una seduta con il diario compilato conta come completata |
+| `esercizi[].esercizio` | `gruppi: {"pettorali": 1, "tricipiti": 0.5}` | webapp | contributo ai gruppi muscolari, per contare le serie fatte per muscolo |
+| `storico.esercizi[id]` | `ultime_serie`, `e1rm_kg`, `data` | webapp (continuazione), app (import) | memoria dai cicli precedenti: ultime 3 serie registrate (la più recente per ultima) ed e1RM della loro ultima seduta |
+
+Le ultime 3 serie di un esercizio = `storico.esercizi[id].ultime_serie` seguite dalle serie del diario in ordine (settimana, data, seduta, esercizio), tenendo le ultime 3. L'aderenza della continuazione conta le sedute completate.
 
 ## Struttura
 
@@ -63,11 +82,14 @@ backend/
     loads.py              e1RM, carichi, arrotondamenti
     analysis.py           analisi del volume e dei rapporti
     continuation.py       modalità continuazione
+    diario.py             formato del diario condiviso con l'app (ultime serie, e1RM, esiti)
     edits.py              modifiche al piano
     simulate.py           diario simulato per le prove
   scripts/                build del database curato, demo da terminale
   tests/
 frontend/                 HTML/CSS/JS senza dipendenze
+mobile/                   app Android (Flutter) per la palestra
+shared/                   esempio di piano con diario verificato da backend e app
 ```
 
 I numeri marcati `[P]` in `config.py` sono scelte progettuali da tarare sui dati reali, come indicato nelle specifiche.
