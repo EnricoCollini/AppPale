@@ -22,6 +22,7 @@ from datetime import datetime, timezone
 from . import analysis
 from .config import (
     DISTRETTI_RIP_ALTE,
+    SCHEMI_CORE,
     ESERCIZI_MAX_SEDUTA,
     GIORNI_SETTIMANA,
     GRUPPI_INFERIORI,
@@ -56,13 +57,21 @@ from .config import (
     VOLUME_PRIORITARIO,
     ZONE,
 )
-from .db import attrezzo_principale, get_db, scheda_breve
-from .loads import arrotonda, carico_da_e1rm, crescita_settimanale, nota_carico, stima_e1rm_iniziale, testo_progressione
+from .db import attrezzo_principale, get_db, scheda_piano
+from .loads import (
+    arrotonda,
+    carico_da_e1rm,
+    crescita_settimanale,
+    nota_carico,
+    scheda_alternativa,
+    stima_e1rm_iniziale,
+    testo_progressione,
+)
 from .profile import normalizza_profilo
 from .selection import SelectionContext, alternative, scegli
 from .templates import TEMPLATES, scegli_split
 
-VERSIONE_SCHEMA = "1.0"
+VERSIONE_SCHEMA = "1.3"
 RANGO_RUOLO = {"principale": 0, "prioritario": 1, "secondario": 2, "accessorio": 3, "isolamento": 4, "core": 5}
 TIPI_CORE = ["anti_extension", "anti_rotation", "anti_lateral_flexion"]
 
@@ -795,12 +804,8 @@ class Generatore:
                         "distretto": sl.get("distretto"),
                         "pref": sl.get("pref"),
                         "prioritario": bool(sl["prioritario"]),
-                        "esercizio": {
-                            **scheda_breve(e),
-                            "cue_tecnici": e.get("cue_tecnici", []),
-                            "controindicazioni": e.get("controindicazioni", []),
-                        },
-                        "alternative": alternative(e, sl, self.sel),
+                        "esercizio": scheda_piano(e),
+                        "alternative": [scheda_alternativa(get_db().get(a["id"]), self.p, self.ctx_cont.get("e1rm")) for a in alternative(e, sl, self.sel)],
                         **pres,
                         "log": [],
                         "gradimento": None,
@@ -883,6 +888,12 @@ class Generatore:
                 "note_sport": [r["nota"] for r in self.regole_sport.values()],
                 "infortuni": [{"id": i, "nome": INFORTUNI[i]["nome"], "nota": INFORTUNI[i]["nota"]} for i in p.get("infortuni", [])],
                 "esercizi_evitati_per_infortuni": sorted(self.esclusi_infortuni),
+                # per l'app, offline: e1RM di partenza stimati per tutto il catalogo,
+                # range di ripetizioni con cui la webapp prescrive un esercizio
+                # aggiunto a una seduta, crescita settimanale dell'e1RM per i kg
+                "stime_e1rm": stime_e1rm(p, self.ctx_cont.get("e1rm")),
+                "ripetizioni_aggiunta": ripetizioni_aggiunta(p),
+                "crescita_e1rm_settimanale": crescita_settimanale(self.L),
             },
             "blocchi": blocchi,
             "storico": self.ctx_cont.get("storico") or {"cicli_completati": 0, "esercizi": {}, "zone": {}},
@@ -890,6 +901,34 @@ class Generatore:
         }
         piano["analisi"] = analysis.analizza(piano)
         return piano
+
+
+def stime_e1rm(profilo: dict, e1rm_noti: dict | None = None) -> dict[str, float]:
+    out = {}
+    for e in get_db().esercizi:
+        rr = e.get("range_ripetizioni_consigliato") or {}
+        if rr.get("unita", "ripetizioni") != "ripetizioni":
+            continue
+        v = (e1rm_noti or {}).get(e["id"]) or stima_e1rm_iniziale(e, profilo)
+        if v:
+            out[e["id"]] = round(v, 1)
+    return out
+
+
+def ruolo_aggiunta(e: dict) -> str:
+    """Ruolo di un esercizio aggiunto dall'utente a una seduta."""
+    if e["schema"] in SCHEMI_CORE or e.get("distretto") == "addome":
+        return "core"
+    if e["schema"] == "isolamento":
+        return "isolamento"
+    return "accessorio"
+
+
+def ripetizioni_aggiunta(profilo: dict) -> dict[str, dict]:
+    return {
+        e["id"]: range_ripetizioni({"esercizio": e, "ruolo": ruolo_aggiunta(e)}, profilo, None, "accumulo")
+        for e in get_db().esercizi
+    }
 
 
 def genera_piano(profilo_raw: dict, settimane: int = 4, seed: int | None = None, contesto: dict | None = None) -> dict:

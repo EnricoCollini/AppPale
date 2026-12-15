@@ -313,8 +313,7 @@ function rigaEsercizio(ex, blocco, visibili) {
       ? h("div", { class: "alt" }, "Macchina occupata? ", ex.alternative.map((a) =>
           h("button", { class: "ghost", title: a.attrezzatura.join(", "), onclick: () => sostituisci(ex.slot_id, a.id, "scelta") }, a.nome)))
       : null,
-    h("details", { class: "cue" }, h("summary", {}, "Tecnica e progressione"),
-      h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione))),
+    dettagliTecnica(e, ex),
     state.diario ? campiDiario(ex, blocco) : null,
   );
   const settimane = ex.settimane.filter((w) => numeri.has(w.settimana)).map((w) =>
@@ -335,6 +334,23 @@ function rigaEsercizio(ex, blocco, visibili) {
   return h("tr", {}, nomeCell, h("td", { class: "muted" }, `${ex.recupero_sec}s`), ...settimane, azioni);
 }
 
+// "Come si fa": animazione pixel art (se c'è) accanto alle indicazioni tecniche.
+// L'animazione si crea solo quando si apre il riquadro, così la pagina resta leggera.
+function dettagliTecnica(e, ex) {
+  const ul = h("ul", {}, ...(e.cue_tecnici || []).map((c) => h("li", {}, c)), h("li", {}, ex.progressione));
+  const box = h("div", { class: "come-si-fa" }, ul);
+  const ha = !!(Animazioni.indice && Animazioni.indice.esercizi[e.id]);
+  const det = h("details", { class: "cue" }, h("summary", {}, ha ? "Come si fa, tecnica e progressione" : "Tecnica e progressione"), box);
+  det.addEventListener("toggle", () => {
+    const presente = box.querySelector(".sprite");
+    if (det.open && !presente) {
+      const sp = Animazioni.elemento(e.id, 2);
+      if (sp) box.prepend(sp);
+    } else if (!det.open && presente) presente.remove();
+  });
+  return det;
+}
+
 function campiDiario(ex, blocco) {
   // Una riga per serie: peso e ripetizioni possono cambiare a ogni serie (es. piramide 40/45/50 kg x 10/8/6).
   // Il RIR non si chiede: il motore lo stima.
@@ -349,7 +365,7 @@ function campiDiario(ex, blocco) {
   for (let i = 0; i < nSerie; i++) {
     const r = registrate[i] || {};
     const kg = h("input", { type: "number", step: "0.5", min: 0, placeholder: pres.carico_kg ? `${pres.carico_kg}` : "kg", value: r.kg ?? "" });
-    const rip = h("input", { type: "number", min: 0, placeholder: (pres.schema_ripetizioni || ex.schema_ripetizioni)?.[i] ?? unita, value: r.ripetizioni ?? "" });
+    const rip = h("input", { type: "number", min: 0, placeholder: ripetizioniIndicative(ex, sett, i) ?? unita, value: r.ripetizioni ?? "" });
     righe.push({ kg, rip });
   }
   const salva = () => {
@@ -361,11 +377,25 @@ function campiDiario(ex, blocco) {
       serie.push({ kg: kg.value === "" ? ultimoKg : parseFloat(kg.value), ripetizioni: parseInt(rip.value, 10) });
     }
     ex.log = ex.log.filter((v) => v.settimana !== sett);
-    if (serie.length) ex.log.push({ settimana: sett, serie });
+    // data ed esercizio fatto davvero (se registrati dall'app sul telefono) restano
+    const extra = {};
+    if (voce.data) extra.data = voce.data;
+    if (voce.esercizio_id) extra.esercizio_id = voce.esercizio_id;
+    if (serie.length) ex.log.push({ settimana: sett, ...extra, serie });
     salvaPiano(state.piano);
     renderGrafico();
   };
   const box = h("div", { class: "log-sets", title: `Diario settimana ${sett}: kg e ${unita} per ogni serie` });
+  if (voce.esercizio_id && voce.esercizio_id !== ex.esercizio.id) {
+    const nome = [...(ex.alternative || []), ex.sostituzione ? { id: ex.sostituzione.da, nome: ex.sostituzione.da_nome } : null]
+      .find((a) => a && a.id === voce.esercizio_id)?.nome || voce.esercizio_id;
+    box.append(h("div", { class: "muted small" }, `Questa settimana hai fatto: ${nome}`));
+  }
+  const mem = memoriaEsercizi(state.piano)[voce.esercizio_id || ex.esercizio.id];
+  if (mem && mem.ultime_serie.length) {
+    const testo = mem.ultime_serie.map((x) => (x.kg ? `${x.kg}×${x.ripetizioni}` : `${x.ripetizioni}`)).join(", ");
+    box.append(h("div", { class: "muted small" }, `Ultime serie: ${testo}${mem.e1rm_kg ? ` · e1RM ${mem.e1rm_kg} kg` : ""}`));
+  }
   righe.forEach(({ kg, rip }, i) => {
     kg.addEventListener("change", salva);
     rip.addEventListener("change", salva);
@@ -382,7 +412,7 @@ function renderAnalisi() {
   const box = $("#analisi-volume");
   box.innerHTML = "";
   const maxScala = Math.max(...w.gruppi.map((g) => Math.max(g.serie, g.mrv || 0, g.target || 0)), 10);
-  box.append(h("div", { class: "vol-row info" }, h("strong", {}, "Gruppo"), h("span", {}, "Serie frazionarie (linea nera = target, rossa = MRV)"), h("span", {}, "serie / target"), h("span", { class: "freq" }, "freq.")));
+  box.append(h("div", { class: "vol-row info" }, h("strong", {}, "Gruppo"), h("span", {}, "Serie frazionarie (linea bianca = target, rossa = MRV)"), h("span", {}, "serie / target"), h("span", { class: "freq" }, "freq.")));
   for (const g of w.gruppi) {
     const stato = g.stato || "info";
     const bar = h("div", { class: "bar" }, h("div", { class: "fill " + stato, style: `width:${(g.serie / maxScala) * 100}%` }));
@@ -442,6 +472,49 @@ function serieDiario(voce) {
   const rip = Array.isArray(voce.ripetizioni) ? voce.ripetizioni : [voce.ripetizioni];
   const kg = Array.isArray(voce.kg) ? voce.kg : rip.map(() => voce.kg);
   return rip.map((r, i) => ({ kg: kg[Math.min(i, kg.length - 1)], ripetizioni: r }));
+}
+
+// Ripetizioni da proporre: schema serie per serie se c'è, altrimenti il centro del
+// range arrotondato per eccesso (6-8 -> 7). Come ripetizioni_indicative nel backend.
+function ripetizioniIndicative(ex, sett, i = 0) {
+  const pres = ex.settimane.find((w) => w.settimana === sett) || {};
+  const schema = pres.schema_ripetizioni || ex.schema_ripetizioni;
+  if (schema && schema.length) return schema[Math.min(i, schema.length - 1)];
+  const rr = pres.ripetizioni || ex.ripetizioni || {};
+  if (rr.min === undefined || rr.min === null) return null;
+  return Math.floor((rr.min + (rr.max ?? rr.min) + 1) / 2);
+}
+
+// Memoria per esercizio: ultime 3 serie (storico dei cicli precedenti + diario) ed
+// e1RM dell'ultima seduta. Stessa regola di backend/generator/diario.py e dell'app.
+const RIR_ASSUNTO = 1;
+function e1rmSerie(x) {
+  const kg = parseFloat(x.kg), r = parseInt(x.ripetizioni, 10);
+  if (!(kg > 0) || !(r > 0)) return null;
+  const rir = x.rir === undefined || x.rir === null ? RIR_ASSUNTO : parseInt(x.rir, 10);
+  return r + rir > 15 ? null : kg * (1 + (r + rir) / 30);
+}
+
+function memoriaEsercizi(piano, n = 3) {
+  const out = {};
+  for (const [id, hh] of Object.entries((piano.storico || {}).esercizi || {})) {
+    if (hh.ultime_serie && hh.ultime_serie.length) out[id] = { ultime_serie: hh.ultime_serie.slice(-n), e1rm_kg: hh.e1rm_kg ?? null };
+  }
+  const voci = [];
+  for (const b of piano.blocchi) for (const s of b.sedute) for (const ex of s.esercizi) {
+    for (const voce of ex.log || []) {
+      const serie = serieDiario(voce);
+      if (serie.length) voci.push({ id: voce.esercizio_id || ex.esercizio.id, k: [voce.settimana || 0, voce.data || "", s.indice || 0, ex.ordine || 0], serie, voce });
+    }
+  }
+  const cmp = (a, b) => { for (let i = 0; i < 4; i++) { if (a.k[i] < b.k[i]) return -1; if (a.k[i] > b.k[i]) return 1; } return 0; };
+  for (const v of voci.sort(cmp)) {
+    const m = (out[v.id] = out[v.id] || { ultime_serie: [], e1rm_kg: null });
+    m.ultime_serie = m.ultime_serie.concat(v.serie.map((x) => ({ kg: x.kg, ripetizioni: x.ripetizioni, settimana: v.k[0] }))).slice(-n);
+    const best = Math.max(...v.serie.map(e1rmSerie).filter((x) => x));
+    if (best > 0) m.e1rm_kg = Math.floor(best * 10 + 0.5) / 10;
+  }
+  return out;
 }
 
 // tonnellaggio (kg × ripetizioni) e serie registrate nel diario, per settimana
@@ -509,7 +582,7 @@ function renderGrafico() {
     : null;
 
   let cfg;
-  const kg = (v) => `${Math.round(v).toLocaleString("it-IT")} kg`;
+  const kg = (v) => `${Math.round(v).toLocaleString("it-IT", { useGrouping: "always" })} kg`;
   if (g.metrica === "tonnellaggio") {
     cfg = {
       titolo: "Tonnellaggio per settimana", formato: kg,
@@ -663,7 +736,7 @@ async function cercaEsercizi() {
         if (cfg.modo === "aggiungi") await aggiungi(cfg.sedutaId, e.id);
         else await sostituisci(cfg.slotId, e.id, "scelta");
       },
-    }, h("span", {}, e.nome), h("span", { class: "muted small" }, `${e.schema === "isolamento" ? e.distretto : e.schema} · ${e.attrezzatura[0]} · liv. ${e.livello}`)));
+    }, Animazioni.elemento(e.id, 1, { ferma: true }), h("span", {}, e.nome, " "), h("span", { class: "muted small" }, `${e.schema === "isolamento" ? e.distretto : e.schema} · ${e.attrezzatura[0]} · liv. ${e.livello}`)));
   }
   if (!ul.children.length) ul.append(h("li", { class: "muted" }, "Nessun esercizio trovato"));
 }
@@ -730,6 +803,7 @@ async function init() {
   $("#dlg-cerca").addEventListener("input", () => { clearTimeout(cercaTimer); cercaTimer = setTimeout(cercaEsercizi, 200); });
 
   try {
+    await Animazioni.carica();
     state.opzioni = await api("/opzioni");
     riempiOpzioni(state.opzioni);
   } catch (e) {

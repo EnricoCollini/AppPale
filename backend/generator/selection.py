@@ -138,7 +138,7 @@ def scegli(slot: dict, ctx: SelectionContext, seduta: list[dict], usati_settiman
     return ctx.rng.choices(cand, weights=pesi, k=1)[0]
 
 
-def alternative(scelto: dict, slot: dict, ctx: SelectionContext, n: int = 3) -> list[dict]:
+def alternative(scelto: dict, slot: dict, ctx: SelectionContext, n: int = 4) -> list[dict]:
     """Alternative per lo slot (es. macchina occupata) [MET 6.8, ENF 5.3].
 
     Ordina per somiglianza muscolare e popolarità, preferendo un attrezzo

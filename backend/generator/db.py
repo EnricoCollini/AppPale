@@ -10,6 +10,8 @@ from pathlib import Path
 from .config import MUSCOLI_SINERGICI, MUSCOLO_A_GRUPPO, SCHEMI_CORE
 
 DB_PATH = Path(__file__).resolve().parents[1] / "data" / "esercizi.json"
+# animazioni pixel art: esercizio -> animazione (generato da scripts/build_animazioni.py)
+ANIMAZIONI_PATH = Path(__file__).resolve().parents[2] / "shared" / "animazioni" / "indice.json"
 
 
 class ExerciseDB:
@@ -45,7 +47,20 @@ class ExerciseDB:
 @lru_cache(maxsize=1)
 def get_db() -> ExerciseDB:
     data = json.loads(DB_PATH.read_text(encoding="utf-8"))
-    return ExerciseDB(data["esercizi"])
+    db = ExerciseDB(data["esercizi"])
+    animazioni = indice_animazioni()["esercizi"]
+    for e in db.esercizi:
+        e["animazione"] = animazioni.get(e["id"])
+    return db
+
+
+@lru_cache(maxsize=1)
+def indice_animazioni() -> dict:
+    """Indice condiviso con l'app: per ogni esercizio l'id della sua animazione,
+    per ogni animazione file dello sprite sheet, numero di frame e fps."""
+    if not ANIMAZIONI_PATH.exists():
+        return {"animazioni": {}, "esercizi": {}}
+    return json.loads(ANIMAZIONI_PATH.read_text(encoding="utf-8"))
 
 
 def contributi_gruppi(e: dict) -> dict[str, float]:
@@ -118,4 +133,15 @@ def scheda_breve(e: dict) -> dict:
         "attrezzatura": e.get("attrezzatura", []),
         "schema": e["schema"],
         "distretto": e.get("distretto"),
+    }
+
+
+def scheda_piano(e: dict) -> dict:
+    """Esercizio come appare nel piano: scheda breve, indicazioni tecniche e
+    contributo ai gruppi muscolari (per contare le serie per muscolo dal diario)."""
+    return {
+        **scheda_breve(e),
+        "cue_tecnici": e.get("cue_tecnici", []),
+        "controindicazioni": e.get("controindicazioni", []),
+        "gruppi": {g: c for g, c in e.get("contributi", {}).items() if c > 0},
     }

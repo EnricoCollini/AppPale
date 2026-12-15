@@ -1,0 +1,96 @@
+{
+ "id": "leg_press",
+ "esercizi": [
+  "leg_press", "single_leg_press"],
+ "vista": "lato",
+ "ancora": {
+  "tipo": "anca",
+  "xy": [
+   27,
+   46
+  ]
+ },
+ "fps": 10,
+ "attrezzi": [
+  {
+   "tipo": "segmento",
+   "da": [
+    21,
+    50
+   ],
+   "a": [
+    35,
+    50
+   ],
+   "colore": "telaio",
+   "spessore": 3,
+   "gambe": true
+  },
+  {
+   "tipo": "segmento",
+   "da": [
+    22,
+    48
+   ],
+   "a": [
+    13,
+    34
+   ],
+   "colore": "imbottitura",
+   "spessore": 4
+  },
+  {
+   "tipo": "segmento",
+   "da": [
+    43,
+    58
+   ],
+   "a": [
+    61,
+    24
+   ],
+   "colore": "metallo2",
+   "spessore": 2
+  },
+  {
+   "tipo": "segmento",
+   "su": "caviglia",
+   "da": [
+    -1,
+    -5
+   ],
+   "a": [
+    5,
+    2
+   ],
+   "colore": "telaio",
+   "spessore": 3
+  }
+ ],
+ "keyframes": [
+  {
+   "pose": {
+    "busto": 240,
+    "braccio": 30,
+    "avambraccio": 80,
+    "coscia": 170,
+    "tibia": 70,
+    "piede": 200
+   },
+   "passi": 9,
+   "pausa": 2
+  },
+  {
+   "pose": {
+    "busto": 240,
+    "braccio": 30,
+    "avambraccio": 80,
+    "coscia": 132,
+    "tibia": 132,
+    "piede": 215
+   },
+   "passi": 7,
+   "pausa": 2
+  }
+ ]
+}

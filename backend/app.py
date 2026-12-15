@@ -25,6 +25,7 @@ from generator.profile import DEFAULT, ProfileError
 from generator.simulate import simula_log
 
 FRONTEND = Path(__file__).resolve().parents[1] / "frontend"
+ANIMAZIONI = Path(__file__).resolve().parents[1] / "shared" / "animazioni"
 
 app = Flask(__name__, static_folder=None)
 app.json.ensure_ascii = False
@@ -127,7 +128,7 @@ def esercizi():
     schema = request.args.get("schema") or None
     distretto = request.args.get("distretto") or None
     out = [
-        {**scheda_breve(e), "livello": e["livello"], "popolarita": e["popolarita"], "muscoli_primari": e["muscoli_primari"]}
+        {**scheda_breve(e), "livello": e["livello"], "popolarita": e["popolarita"], "muscoli_primari": e["muscoli_primari"], "animazione": e.get("animazione")}
         for e in get_db().cerca(q, schema, distretto)
     ]
     out.sort(key=lambda e: -e["popolarita"])
@@ -232,12 +233,24 @@ def api_simula_log():
 # ---------------------------------------------------------------------------
 @app.get("/")
 def index():
-    return send_from_directory(FRONTEND, "index.html")
+    return send_from_directory(FRONTEND, "index.html", max_age=0)
+
+
+@app.get("/animazioni/indice.json")
+def animazioni_indice():
+    return send_from_directory(ANIMAZIONI, "indice.json", max_age=0)
+
+
+@app.get("/animazioni/sprite/<path:nome>")
+def animazioni_sprite(nome: str):
+    return send_from_directory(ANIMAZIONI / "sprite", nome, max_age=0)
 
 
 @app.get("/<path:path>")
 def statici(path: str):
-    return send_from_directory(FRONTEND, path)
+    # max_age=0: il browser ricontrolla i file a ogni apertura, così dopo un
+    # git pull non resta con il vecchio app.js in cache
+    return send_from_directory(FRONTEND, path, max_age=0)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@ from .config import (
     RAPPORTO_E1RM_PC,
     SCHEMI_SUPERIORI,
 )
-from .db import attrezzo_principale
+from .db import attrezzo_principale, scheda_piano
 
 
 def e1rm(kg: float, ripetizioni: int, rir: int = 0) -> float:
@@ -111,3 +111,17 @@ def testo_progressione(modello: str, ruolo: str, e: dict, livello: int) -> str:
         "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, "
         "aumenta il carico del salto minimo e riparti dal minimo del range."
     )
+
+
+def scheda_alternativa(e: dict, profilo: dict, e1rm_noti: dict | None = None) -> dict:
+    """Alternativa come appare nel piano: tutto quello che serve all'app per fare
+    lo swap offline (gruppi, tecnica, e1RM di partenza e passo dei kg).
+
+    ``e1rm_kg`` viene dal diario se l'esercizio è già stato fatto, altrimenti è
+    la stima iniziale (None per gli esercizi a corpo libero o senza stima).
+    """
+    e1 = (e1rm_noti or {}).get(e["id"])
+    if not e1:
+        rr = e.get("range_ripetizioni_consigliato") or {}
+        e1 = stima_e1rm_iniziale(e, profilo) if rr.get("unita", "ripetizioni") == "ripetizioni" else None
+    return {**scheda_piano(e), "e1rm_kg": round(e1, 1) if e1 else None, "passo_kg": passo_attrezzo(e)}

@@ -18,56 +18,17 @@ import random
 
 from .config import GRUPPI_PRINCIPALI, LIVELLI, VOLUME
 from .db import get_db
+from .diario import esito_seduta, memoria_esercizi, miglior_e1rm, serie_voce
 from .loads import e1rm
 from .planner import genera_piano
 
 SETTIMANE_MAX_ZONA = 16
 
 
-# Il RIR non si chiede all'utente: per stimare l'e1RM dal diario si assume un
-# margine costante di 1 ripetizione (serie allenante vicina al cedimento).
-# Essendo costante tra le settimane, il confronto progresso/stallo resta
-# coerente; le stime dei carichi risultano leggermente prudenti [GEN 8.3] [P].
-RIR_ASSUNTO = 1
-
-
-def _serie_log(voce: dict) -> list[dict]:
-    """Normalizza una voce del diario in una lista di serie {kg, ripetizioni}.
-
-    Formati accettati:
-    - {"settimana": 1, "serie": [{"kg": 40, "ripetizioni": 6}, {"kg": 45, "ripetizioni": 8}]}
-    - {"settimana": 1, "kg": [40, 45, 50], "ripetizioni": [6, 8, 10]}   (piramide)
-    - {"settimana": 1, "kg": 60, "ripetizioni": [8, 8, 7]}              (stesso peso)
-    Un eventuale "rir" presente nel JSON viene usato, ma non è richiesto.
-    """
-    if isinstance(voce.get("serie"), list):
-        return [s for s in voce["serie"] if s and s.get("ripetizioni") not in (None, "")]
-    rip = voce.get("ripetizioni")
-    if rip is None:
-        return []
-    rip_list = rip if isinstance(rip, list) else [rip]
-    kg = voce.get("kg")
-    kg_list = kg if isinstance(kg, list) else [kg] * len(rip_list)
-    if len(kg_list) < len(rip_list):  # meno pesi che serie: l'ultimo peso vale per le restanti
-        kg_list = kg_list + [kg_list[-1] if kg_list else None] * (len(rip_list) - len(kg_list))
-    return [{"kg": k, "ripetizioni": r, "rir": voce.get("rir")} for k, r in zip(kg_list, rip_list)]
-
-
 def _misura(serie: list[dict]) -> tuple[float | None, int]:
     """(miglior e1RM tra le serie della seduta, ripetizioni totali)."""
-    best = None
-    tot = 0
-    for s in serie:
-        r = int(s.get("ripetizioni") or 0)
-        tot += r
-        kg = s.get("kg")
-        if kg and r > 0:
-            rir = s.get("rir")
-            rir = RIR_ASSUNTO if rir is None else int(rir)
-            if r + rir <= 15:
-                v = e1rm(float(kg), r, rir)
-                best = v if best is None else max(best, v)
-    return best, tot
+    tot = sum(int(x.get("ripetizioni") or 0) for x in serie)
+    return miglior_e1rm(serie), tot
 
 
 def analizza_log(piano: dict) -> dict:
@@ -75,9 +36,9 @@ def analizza_log(piano: dict) -> dict:
     pianificate = eseguite = 0
     for blocco in piano["blocchi"]:
         for s in blocco["sedute"]:
-            for w_i, w in enumerate(blocco["settimane"]):
+            for w in blocco["settimane"]:
                 pianificate += 1
-                if any(any(v.get("settimana") == w["settimana"] for v in ex.get("log") or []) for ex in s["esercizi"]):
+                if esito_seduta(s, w["settimana"]) == "completata":
                     eseguite += 1
             for ex in s["esercizi"]:
                 eid = ex["esercizio"]["id"]
@@ -98,8 +59,16 @@ def analizza_log(piano: dict) -> dict:
                 for voce in ex.get("log") or []:
                     if tipi.get(voce.get("settimana")) == "scarico":
                         continue
-                    best, tot = _misura(_serie_log(voce))
-                    info["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot})
+                    best, tot = _misura(serie_voce(voce))
+                    dest = info
+                    fatto = voce.get("esercizio_id")
+                    if fatto and fatto != eid:  # quel giorno ha fatto un'alternativa
+                        e_fatto = get_db().get(fatto) or {}
+                        dest = esercizi.setdefault(
+                            fatto,
+                            {"id": fatto, "nome": e_fatto.get("nome", fatto), "ruolo": ex["ruolo"], "misure": [], "gradimento": None, "e1rm_piano": None},
+                        )
+                    dest["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot})
 
     for info in esercizi.values():
         m = sorted(info.pop("misure"), key=lambda x: x["settimana"] or 0)
@@ -177,6 +146,9 @@ def continua_piano(piano_prec: dict, settimane: int = 4, seed: int | None = None
             h["stalli_consecutivi"] += 1
         elif v["stato"] == "progresso":
             h["stalli_consecutivi"] = 0
+    # memoria per esercizio (ultime serie ed e1RM) da mostrare nel ciclo nuovo
+    for eid, m in memoria_esercizi(piano_prec).items():
+        storico["esercizi"].setdefault(eid, {"cicli": 0, "stalli_consecutivi": 0}).update(m)
 
     # ---- livello [GEN 7.5] -----------------------------------------------------
     principali = [v for v in es.values() if v["ruolo"] == "principale" and v["stato"] in ("progresso", "stallo", "regressione")]

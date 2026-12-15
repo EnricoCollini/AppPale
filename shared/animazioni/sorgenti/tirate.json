@@ -1,0 +1,697 @@
+{
+ "vista": "lato",
+ "fps": 10,
+ "varianti": [
+  {
+   "id": "rematore_bilanciere",
+   "esercizi": [
+    "barbell_bent_over_row",
+    "t_bar_row"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     30,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "bilanciere",
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 112,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": 28,
+      "tibia": -14
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 112,
+      "braccio": -70,
+      "avambraccio": 0,
+      "coscia": 28,
+      "tibia": -14
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "rematore_manubri",
+   "esercizi": [
+    "dumbbell_bent_over_row"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     30,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 112,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": 28,
+      "tibia": -14
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 112,
+      "braccio": -70,
+      "avambraccio": 0,
+      "coscia": 28,
+      "tibia": -14
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "rematore_manubrio_un_braccio",
+   "esercizi": [
+    "one_arm_dumbbell_row"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     22,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      38,
+      51,
+      58,
+      59
+     ],
+     "colore": "imbottitura"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 108,
+      "braccio": 0,
+      "avambraccio": 0,
+      "braccio2": 20,
+      "avambraccio2": 20,
+      "coscia": 20,
+      "tibia": -10,
+      "coscia2": 40,
+      "tibia2": -5
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 108,
+      "braccio": -75,
+      "avambraccio": 5,
+      "braccio2": 20,
+      "avambraccio2": 20,
+      "coscia": 20,
+      "tibia": -10,
+      "coscia2": 40,
+      "tibia2": -5
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "rematore_petto_appoggiato",
+   "esercizi": [
+    "chest_supported_dumbbell_row"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     14,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      4,
+      4
+     ],
+     "a": [
+      14,
+      -4
+     ],
+     "colore": "imbottitura",
+     "spessore": 4
+    },
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      6,
+      4
+     ],
+     "a": [
+      6,
+      14
+     ],
+     "colore": "metallo2",
+     "spessore": 1
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano"
+    },
+    {
+     "tipo": "manubrio",
+     "su": "mano2"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 125,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": -40,
+      "tibia": -20
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 125,
+      "braccio": -70,
+      "avambraccio": 0,
+      "coscia": -40,
+      "tibia": -20
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "pulley_basso",
+   "esercizi": [
+    "seated_cable_row",
+    "single_arm_cable_row",
+    "machine_row"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     18,
+     51
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      10,
+      55
+     ],
+     "a": [
+      26,
+      55
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      37,
+      44,
+      40,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      56,
+      30,
+      60,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      55,
+      46
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 165,
+      "braccio": 82,
+      "avambraccio": 85,
+      "coscia": 78,
+      "tibia": 105,
+      "piede": 175
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 188,
+      "braccio": -40,
+      "avambraccio": 90,
+      "coscia": 78,
+      "tibia": 105,
+      "piede": 175
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "rematore_inverso",
+   "esercizi": [
+    "inverted_row"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     10,
+     57
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "sbarra",
+     "xy": [
+      40,
+      36
+     ],
+     "supporto": false
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      43,
+      36
+     ],
+     "a": [
+      43,
+      59
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 102,
+      "braccio": 180,
+      "avambraccio": 180,
+      "coscia": -78,
+      "tibia": -78,
+      "piede": 170
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 113,
+      "braccio": -150,
+      "avambraccio": 130,
+      "coscia": -67,
+      "tibia": -67,
+      "piede": 180
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "trazioni",
+   "esercizi": [
+    "pull_up",
+    "chin_up",
+    "neutral_grip_pull_up",
+    "assisted_pull_up_machine"
+   ],
+   "ancora": {
+    "tipo": "mano",
+    "xy": [
+     32,
+     10
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      18,
+      10
+     ],
+     "a": [
+      46,
+      10
+     ],
+     "colore": "metallo",
+     "spessore": 2
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 182,
+      "braccio": 178,
+      "avambraccio": 178,
+      "coscia": 10,
+      "tibia": -45,
+      "piede": 50
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 172,
+      "braccio": -150,
+      "avambraccio": 160,
+      "coscia": 15,
+      "tibia": -45,
+      "piede": 50
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "trazioni_zavorrate",
+   "esercizi": [
+    "weighted_pull_up"
+   ],
+   "ancora": {
+    "tipo": "mano",
+    "xy": [
+     32,
+     10
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      18,
+      10
+     ],
+     "a": [
+      46,
+      10
+     ],
+     "colore": "metallo",
+     "spessore": 2
+    },
+    {
+     "tipo": "disco",
+     "su": "anca",
+     "off": [
+      1,
+      9
+     ],
+     "raggio": 4.5,
+     "colore": "disco"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 182,
+      "braccio": 178,
+      "avambraccio": 178,
+      "coscia": 10,
+      "tibia": -45,
+      "piede": 50
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 172,
+      "braccio": -150,
+      "avambraccio": 160,
+      "coscia": 15,
+      "tibia": -45,
+      "piede": 50
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "lat_machine",
+   "esercizi": [
+    "lat_pulldown",
+    "close_grip_lat_pulldown",
+    "machine_pulldown"
+   ],
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     28,
+     49
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      20,
+      53
+     ],
+     "a": [
+      34,
+      53
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "disco",
+     "su": "ginocchio",
+     "off": [
+      -1,
+      -4
+     ],
+     "raggio": 2.5,
+     "davanti": true
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      48,
+      2,
+      52,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      34,
+      1
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 182,
+      "braccio": 172,
+      "avambraccio": 172,
+      "coscia": 88,
+      "tibia": 0
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 195,
+      "braccio": -15,
+      "avambraccio": 165,
+      "coscia": 88,
+      "tibia": 0
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "pulldown_braccia_tese",
+   "esercizi": [
+    "straight_arm_pulldown"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     26,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      52,
+      2,
+      56,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      51,
+      8
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 160,
+      "braccio": 140,
+      "avambraccio": 135,
+      "coscia": 15,
+      "tibia": -8
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 160,
+      "braccio": 0,
+      "avambraccio": 5,
+      "coscia": 15,
+      "tibia": -8
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "face_pull",
+   "esercizi": [
+    "face_pull", "cable_external_rotation"],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     22,
+     58
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      54,
+      2,
+      58,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      53,
+      18
+     ],
+     "su": "mano"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 175,
+      "braccio": 100,
+      "avambraccio": 100,
+      "coscia": 5,
+      "tibia": 0
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": -100,
+      "avambraccio": 150,
+      "coscia": 5,
+      "tibia": 0
+     },
+     "passi": 7,
+     "pausa": 2
+    }
+   ]
+  }
+ ]
+}
