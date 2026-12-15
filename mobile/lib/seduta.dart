@@ -8,6 +8,7 @@ import 'catalogo.dart';
 import 'diario.dart';
 import 'main.dart';
 import 'ricerca.dart';
+import 'riepilogo.dart';
 import 'sprite.dart';
 import 'tema.dart';
 
@@ -54,17 +55,26 @@ class SedutaView extends StatelessWidget {
   final VoidCallback onEsito;
   final Widget? intestazione;
 
-  void _esito(BuildContext context, String? valore) {
+  Future<void> _esito(BuildContext context, String? valore) async {
     impostaEsito(allenamento.seduta, allenamento.settimana, valore);
     stato.modificato(subito: true);
+    if (valore == 'completata') {
+      // la card di fine seduta, da scorrere e condividere
+      await _riepilogo(context);
+      onEsito();
+      return;
+    }
     final testo = switch (valore) {
-      'completata' => '${allenamento.nome} completata 💪',
       'saltata' => '${allenamento.nome} segnata come saltata',
       _ => '${allenamento.nome} di nuovo da fare',
     };
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(testo)));
     if (valore != null) onEsito();
   }
+
+  Future<void> _riepilogo(BuildContext context) => Navigator.of(context).push(MaterialPageRoute<void>(
+        builder: (_) => PaginaRiepilogo(piano: stato.piano!, allenamento: allenamento),
+      ));
 
   Future<void> _aggiungi(BuildContext context) async {
     final catalogo = stato.catalogo!;
@@ -166,12 +176,21 @@ class SedutaView extends StatelessWidget {
             icon: const Icon(Icons.skip_next),
             label: const Text('Salta questa seduta'),
           ),
-        ] else
+        ] else ...[
+          if (esitoEsplicito(a.seduta, a.settimana) == 'completata') ...[
+            FilledButton.icon(
+              onPressed: () => _riepilogo(context),
+              icon: const Icon(Icons.emoji_events_outlined),
+              label: const Text('Riepilogo e condivisione'),
+            ),
+            const SizedBox(height: 8),
+          ],
           OutlinedButton.icon(
             onPressed: () => _esito(context, null),
             icon: const Icon(Icons.undo),
             label: const Text('Riapri la seduta'),
           ),
+        ],
       ],
     );
   }

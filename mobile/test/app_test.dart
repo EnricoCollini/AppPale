@@ -70,6 +70,11 @@ void main() {
       await tester.pump(const Duration(milliseconds: 100));
     }
     await tester.pumpAndSettle();
+    // card di fine seduta
+    expect(find.text('SEDUTA FATTA!'), findsOneWidget);
+    expect(find.text('★ SESSIONE COMPLETATA ★'), findsOneWidget);
+    await tester.tap(find.text('FINE'));
+    await tester.pumpAndSettle();
     expect(find.text('B'), findsOneWidget);
     final salvato = jsonDecode(File('${dir.path}/piano.json').readAsStringSync());
     final a = salvato['blocchi'][0]['sedute'][0];

@@ -71,6 +71,7 @@ class _TabProgressiState extends State<TabProgressi> {
             SerieGrafico('Kg più alto', Arcade.rosso, kg),
           ],
           formato: (v) => '${formattaKg(v.round())} kg',
+          formatoPunto: (v) => formattaKg(v),
         ),
       if (mem != null && mem.ultimeSerie.isNotEmpty)
         Padding(
@@ -89,7 +90,12 @@ class _TabProgressiState extends State<TabProgressi> {
       if (ton.isEmpty)
         Text('Si riempie man mano che registri le serie.', style: t.bodyMedium?.copyWith(color: cs.onSurfaceVariant))
       else
-        Grafico(settimane: sett, serie: [SerieGrafico('Registrato', cs.primary, ton)], barre: true, formato: (v) => '${(v / 1000).toStringAsFixed(1)} t'),
+        Grafico(settimane: sett, serie: [SerieGrafico('Registrato', cs.primary, ton)], barre: true,
+            formato: (v) => '${(v / 1000).toStringAsFixed(1).replaceAll('.', ',')} t',
+            formatoPunto: (v) => (v / 1000).toStringAsFixed(1).replaceAll('.', ',')),
+      if (ton.isNotEmpty)
+        Text('Tonnellate per settimana: ${[for (final w in sett) if (ton[w] != null) 'S$w ${(ton[w]! / 1000).toStringAsFixed(2).replaceAll('.', ',')} t'].join(' · ')}',
+            style: t.bodySmall),
       const Divider(height: 32),
       Text('Serie per gruppo muscolare', style: t.titleMedium),
       const SizedBox(height: 8),
@@ -146,10 +152,12 @@ class SerieGrafico {
 
 /// Grafico minimo a linee o barre, settimane sull'asse x.
 class Grafico extends StatelessWidget {
-  const Grafico({super.key, required this.settimane, required this.serie, required this.formato, this.barre = false});
+  const Grafico({super.key, required this.settimane, required this.serie, required this.formato, this.formatoPunto, this.barre = false});
   final List<int> settimane;
   final List<SerieGrafico> serie;
   final String Function(double) formato;
+  /// Testo del valore sopra ogni punto o barra (più corto di quello degli assi).
+  final String Function(double)? formatoPunto;
   final bool barre;
 
   @override
@@ -158,9 +166,9 @@ class Grafico extends StatelessWidget {
     final stile = Theme.of(context).textTheme.labelSmall!.copyWith(color: cs.onSurfaceVariant);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       SizedBox(
-        height: 170,
+        height: 200,
         width: double.infinity,
-        child: CustomPaint(painter: _Pittore(settimane, serie, formato, barre, cs.outlineVariant, stile)),
+        child: CustomPaint(painter: _Pittore(settimane, serie, formato, formatoPunto ?? formato, barre, cs.outlineVariant, stile)),
       ),
       if (serie.length > 1)
         Wrap(spacing: 12, children: [
@@ -176,10 +184,10 @@ class Grafico extends StatelessWidget {
 }
 
 class _Pittore extends CustomPainter {
-  _Pittore(this.settimane, this.serie, this.formato, this.barre, this.griglia, this.stile);
+  _Pittore(this.settimane, this.serie, this.formato, this.formatoPunto, this.barre, this.griglia, this.stile);
   final List<int> settimane;
   final List<SerieGrafico> serie;
-  final String Function(double) formato;
+  final String Function(double) formato, formatoPunto;
   final bool barre;
   final Color griglia;
   final TextStyle stile;
@@ -187,6 +195,18 @@ class _Pittore extends CustomPainter {
   void _testo(Canvas c, String s, Offset o, {bool centro = false}) {
     final tp = TextPainter(text: TextSpan(text: s, style: stile), textDirection: TextDirection.ltr)..layout();
     tp.paint(c, centro ? o - Offset(tp.width / 2, 0) : o);
+  }
+
+  /// Valore scritto sopra un punto o una barra, centrato, su fondo scuro.
+  void _etichetta(Canvas c, String testo, Offset centro, Color colore) {
+    final tp = TextPainter(
+      text: TextSpan(text: testo, style: const TextStyle(fontFamily: Arcade.pixel, fontSize: 7, color: Arcade.testo)),
+      textDirection: TextDirection.ltr,
+    )..layout();
+    final r = Rect.fromCenter(center: centro + Offset(0, tp.height / 2), width: tp.width + 6, height: tp.height + 4);
+    c.drawRect(r, Paint()..color = Arcade.ombra.withValues(alpha: 0.85));
+    c.drawRect(Rect.fromLTWH(r.left, r.bottom - 2, r.width, 2), Paint()..color = colore);
+    tp.paint(c, Offset(r.left + 3, r.top + 2));
   }
 
   @override
@@ -203,7 +223,7 @@ class _Pittore extends CustomPainter {
     final pad = (maxV - minV) * 0.1;
     maxV += pad;
     if (!barre) minV = math.max(0, minV - pad);
-    const sx = 44.0, basso = 18.0, alto = 6.0;
+    const sx = 44.0, basso = 18.0, alto = 24.0;
     final w = size.width - sx, h = size.height - basso - alto;
     double x(int i) => sx + w * (i + 0.5) / settimane.length;
     double y(double v) => alto + h * (1 - (v - minV) / (maxV - minV));
@@ -232,10 +252,9 @@ class _Pittore extends CustomPainter {
         for (var i = 0; i < settimane.length; i++) {
           final v = s.valori[settimane[i]];
           if (v == null) continue;
-          canvas.drawRRect(
-            RRect.fromRectAndRadius(Rect.fromLTRB(x(i) - larg / 2, y(v), x(i) + larg / 2, y(0)), const Radius.circular(3)),
-            pPunto,
-          );
+          canvas.drawRect(Rect.fromLTRB(x(i) - larg / 2, y(v), x(i) + larg / 2, y(0)), pPunto);
+          // valore preciso sopra la barra
+          _etichetta(canvas, formatoPunto(v), Offset(x(i), y(v) - 15), s.colore);
         }
         continue;
       }
@@ -251,7 +270,8 @@ class _Pittore extends CustomPainter {
         } else {
           path.lineTo(o.dx, o.dy);
         }
-        canvas.drawCircle(o, 3.5, pPunto);
+        canvas.drawRect(Rect.fromCenter(center: o, width: 8, height: 8), pPunto);
+        _etichetta(canvas, formatoPunto(v), Offset(o.dx, o.dy - 18), s.colore);
       }
       canvas.drawPath(path, p);
     }
