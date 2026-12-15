@@ -39,10 +39,19 @@ void main() {
   });
 
   test('equivalenze divertenti', () {
-    expect(equivalenza(8800).$2, 'T-Rex');
-    expect(quante(equivalenza(8800).$1), '1,1');
+    expect(equivalenza(8400).$2, 'T-Rex');
+    expect(quante(equivalenza(8400).$1), '1,1');
     expect(equivalenza(30000).$2, 'megattera');
-    expect(equivalenza(65000).$2, 'megattere');
+    expect(equivalenza(65000).$2, 'carri armati');
+    expect(equivalenze.length, greaterThanOrEqualTo(65));
+    for (var i = 1; i < equivalenze.length; i++) {
+      expect(equivalenze[i].$1, greaterThan(equivalenze[i - 1].$1));
+    }
+    // sedute da un'ora (3-8 t) e quelle lunghe (12-17 t): paragoni fitti
+    final fascia = equivalenze.where((e) => e.$1 >= 3000 && e.$1 <= 8000).length;
+    expect(fascia, greaterThanOrEqualTo(20));
+    expect(equivalenza(4100).$2, isNot(equivalenza(4600).$2));
+    expect(equivalenza(12100).$2, isNot(equivalenza(13100).$2));
     expect(equivalenza(2).$3, '🐈');
   });
 }
