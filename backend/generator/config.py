@@ -9,6 +9,8 @@ I numeri marcati [P] sono scelte progettuali da tarare sui dati reali.
 
 from __future__ import annotations
 
+import math
+
 # ---------------------------------------------------------------------------
 # Livelli [GEN 0.2]
 # ---------------------------------------------------------------------------
@@ -267,78 +269,285 @@ MODELLI_PROGRESSIONE = {
 # ---------------------------------------------------------------------------
 # Sport complementari [P] (derivati da [MET 5.6] e [ENF 5.1 atletico])
 # ---------------------------------------------------------------------------
+# Ogni sport ha due anime, scelte con il focus del profilo:
+# - potenziamento: allena i muscoli e le qualità che spingono la prestazione;
+# - prevenzione: lavora sulle zone che nello sport si infortunano più spesso.
+# "bilanciato" (default) le fonde: media dei boost, unione dei bonus e degli slot.
 # boost: serie in più rispetto al target standard; esercizi_bonus: peso x2 in scelta;
-# slot_extra: slot aggiunti alla settimana.
+# slot_extra: slot aggiunti alla settimana; penalizza: peso di scelta moltiplicato.
+FOCUS_SPORT = {
+    "potenziamento": "Potenziamento (prestazione)",
+    "prevenzione": "Prevenzione infortuni",
+    "bilanciato": "Bilanciato (entrambi)",
+}
+
 SPORT = {
     "nuoto": {
         "nome": "Nuoto",
-        "boost": {"dorsali": 2, "deltoidi_posteriori": 2, "addome": 2},
-        "esercizi_bonus": ["face_pull", "reverse_pec_deck", "lat_pulldown", "pull_up", "front_plank", "dead_bug"],
-        "slot_extra": [],
-        "nota": "Nuoto: più lavoro su dorsali, deltoidi posteriori e core; i deltoidi posteriori e il face pull bilanciano la rotazione interna della bracciata.",
+        "potenziamento": {
+            "boost": {"dorsali": 2, "tricipiti": 1, "deltoidi_posteriori": 1, "addome": 1},
+            "esercizi_bonus": ["lat_pulldown", "pull_up", "straight_arm_pulldown", "dumbbell_pullover", "cable_pushdown", "close_grip_lat_pulldown", "front_plank"],
+            "slot_extra": [],
+            "nota": "Nuoto, potenziamento: dorsali e tricipiti per la fase di spinta della bracciata, core per tenere la posizione in acqua.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "dorsali": 1, "addome": 2},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "prone_y_raise", "band_pull_apart", "reverse_pec_deck", "push_up", "dead_bug", "side_plank"],
+            "slot_extra": [("isolamento", "spalle_posteriori")],
+            "penalizza": {"barbell_overhead_press": 0.5, "parallel_bar_dip": 0.5},
+            "nota": "Nuoto, prevenzione (spalla del nuotatore): rotatori esterni, trapezio inferiore e dentato per bilanciare la rotazione interna della bracciata; meno spinte pesanti sopra la testa.",
+        },
     },
     "corsa": {
         "nome": "Corsa",
-        "boost": {"glutei": 2, "femorali": 2, "polpacci": 2, "addome": 2},
-        "esercizi_bonus": [
-            "bulgarian_split_squat_dumbbell",
-            "dumbbell_reverse_lunge",
-            "dumbbell_step_up",
-            "dumbbell_romanian_deadlift",
-            "standing_calf_raise_machine",
-            "side_plank",
-            "cable_pallof_press",
-        ],
-        "slot_extra": [],
-        "bonus_unilaterale": True,
-        "nota": "Corsa: più glutei, femorali, polpacci e core, con preferenza per gli esercizi monopodalici. Evita le sedute gambe pesanti il giorno prima dei lavori di qualità.",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 1, "femorali": 1, "polpacci": 2},
+            "esercizi_bonus": ["trap_bar_deadlift", "bulgarian_split_squat_dumbbell", "dumbbell_step_up", "barbell_hip_thrust", "standing_calf_raise_machine", "dumbbell_single_leg_calf_raise", "single_leg_press"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Corsa, potenziamento: forza di glutei e gambe e polpacci pesanti per l'economia di corsa, con molto lavoro monopodalico.",
+        },
+        "prevenzione": {
+            "boost": {"glutei": 2, "polpacci": 2, "femorali": 1, "addome": 2},
+            "esercizi_bonus": ["hip_abduction_machine", "cable_hip_abduction", "side_lying_hip_abduction", "dumbbell_single_leg_calf_raise", "seated_calf_raise_machine", "single_leg_rdl_dumbbell", "dumbbell_reverse_lunge", "side_plank", "cable_pallof_press", "short_lever_copenhagen_plank"],
+            "slot_extra": [("isolamento", "glutei")],
+            "bonus_unilaterale": True,
+            "nota": "Corsa, prevenzione (ginocchio del corridore, tendine d'Achille, bandelletta, periostite): medio gluteo, polpacci e soleo, stabilità su una gamba e core anti-rotazione.",
+        },
     },
     "ciclismo": {
         "nome": "Ciclismo",
-        "boost": {"glutei": 2, "femorali": 2, "dorsali": 1, "addome": 2},
-        "esercizi_bonus": ["barbell_hip_thrust", "barbell_romanian_deadlift", "back_extension_45", "seated_cable_row", "bird_dog"],
-        "slot_extra": [],
-        "nota": "Ciclismo: la pedalata è dominante sui quadricipiti, quindi più catena posteriore, schiena e core.",
+        "potenziamento": {
+            "boost": {"quadricipiti": 2, "glutei": 2, "femorali": 1},
+            "esercizi_bonus": ["leg_press", "back_squat_high_bar", "bulgarian_split_squat_dumbbell", "single_leg_press", "barbell_hip_thrust", "trap_bar_deadlift"],
+            "slot_extra": [],
+            "nota": "Ciclismo, potenziamento: forza massima di quadricipiti e glutei, anche su una gamba, per la potenza sui pedali.",
+        },
+        "prevenzione": {
+            "boost": {"femorali": 1, "glutei": 1, "dorsali": 1, "deltoidi_posteriori": 1, "addome": 2},
+            "esercizi_bonus": ["back_extension_45", "cable_pull_through", "bird_dog", "dead_bug", "side_plank", "face_pull", "seated_cable_row", "hip_abduction_machine"],
+            "slot_extra": [],
+            "nota": "Ciclismo, prevenzione: in sella si sta a lungo flessi, quindi catena posteriore, schiena, core e apertura delle spalle; i carichi in palestra aiutano anche le ossa, poco stimolate dalla bici.",
+        },
     },
     "calcio": {
         "nome": "Calcio / calcetto",
-        "boost": {"femorali": 2, "glutei": 2, "addome": 2},
-        "esercizi_bonus": ["nordic_curl", "seated_leg_curl", "short_lever_copenhagen_plank", "hip_adduction_machine", "bulgarian_split_squat_dumbbell"],
-        "slot_extra": [("isolamento", "adduttori")],
-        "bonus_unilaterale": True,
-        "nota": "Calcio: femorali (leg curl, nordic) e adduttori per la prevenzione degli infortuni, più glutei e core.",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 1, "femorali": 1, "polpacci": 1},
+            "esercizi_bonus": ["trap_bar_deadlift", "barbell_hip_thrust", "bulgarian_split_squat_dumbbell", "back_squat_high_bar", "dumbbell_step_up", "kettlebell_swing"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Calcio, potenziamento: forza di anca e gambe per sprint, salti e cambi di direzione.",
+        },
+        "prevenzione": {
+            "boost": {"femorali": 2, "glutei": 1, "addome": 1},
+            "esercizi_bonus": ["nordic_curl", "seated_leg_curl", "short_lever_copenhagen_plank", "hip_adduction_machine", "single_leg_rdl_dumbbell", "dumbbell_single_leg_calf_raise"],
+            "slot_extra": [("isolamento", "adduttori")],
+            "bonus_unilaterale": True,
+            "nota": "Calcio, prevenzione: nordic curl contro gli stiramenti ai femorali, Copenhagen e adduttori contro la pubalgia, lavoro su una gamba per caviglie e ginocchia.",
+        },
     },
     "tennis_padel": {
         "nome": "Tennis / padel",
-        "boost": {"deltoidi_posteriori": 2, "addome": 2, "dorsali": 1},
-        "esercizi_bonus": ["face_pull", "cable_pallof_press", "cable_woodchop", "one_arm_dumbbell_row"],
-        "slot_extra": [("rotation", None)],
-        "nota": "Tennis/padel: core rotazionale e anti-rotazione, deltoidi posteriori e cuffia per la spalla che colpisce.",
+        "potenziamento": {
+            "boost": {"addome": 2, "glutei": 1, "quadricipiti": 1, "dorsali": 1},
+            "esercizi_bonus": ["cable_woodchop", "cable_pallof_press", "bulgarian_split_squat_dumbbell", "dumbbell_reverse_lunge", "one_arm_dumbbell_row"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Tennis/padel, potenziamento: potenza rotazionale del core e gambe forti per spostamenti e affondi.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "addome": 1},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "prone_y_raise", "reverse_wrist_curl_dumbbell", "dumbbell_wrist_curl", "cable_pallof_press", "single_leg_rdl_dumbbell"],
+            "slot_extra": [("isolamento", "spalle_posteriori"), ("isolamento", "avambracci")],
+            "nota": "Tennis/padel, prevenzione (spalla e gomito del tennista): rotatori esterni, eccentrici degli estensori del polso e core anti-rotazione.",
+        },
     },
     "arti_marziali": {
         "nome": "Arti marziali / sport da combattimento",
-        "boost": {"addome": 2, "dorsali": 1, "glutei": 1},
-        "esercizi_bonus": ["cable_woodchop", "cable_pallof_press", "farmer_carry_dumbbell", "trap_bar_deadlift"],
-        "slot_extra": [("rotation", None)],
-        "nota": "Arti marziali: core rotazionale, presa e catena posteriore.",
+        "potenziamento": {
+            "boost": {"addome": 2, "glutei": 1, "dorsali": 1},
+            "esercizi_bonus": ["trap_bar_deadlift", "kettlebell_swing", "cable_woodchop", "farmer_carry_dumbbell", "pull_up", "barbell_hip_thrust"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Arti marziali, potenziamento: potenza di anca, core rotazionale e presa.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "deltoidi_posteriori": 1, "trapezio": 1},
+            "esercizi_bonus": ["face_pull", "cable_external_rotation", "dumbbell_shrug", "side_plank", "bird_dog", "short_lever_copenhagen_plank", "farmer_carry_dumbbell"],
+            "slot_extra": [],
+            "nota": "Arti marziali, prevenzione: collo e trapezi per prese e cadute, cuffia dei rotatori, adduttori e anca per i calci.",
+        },
     },
     "basket_pallavolo": {
         "nome": "Basket / pallavolo",
-        "boost": {"quadricipiti": 1, "glutei": 2, "polpacci": 2, "addome": 1},
-        "esercizi_bonus": ["bulgarian_split_squat_dumbbell", "dumbbell_step_up", "standing_calf_raise_machine", "trap_bar_deadlift"],
-        "slot_extra": [],
-        "bonus_unilaterale": True,
-        "nota": "Basket/pallavolo: gambe e polpacci per salti e atterraggi, con lavoro monopodalico.",
+        "potenziamento": {
+            "boost": {"quadricipiti": 2, "glutei": 2, "polpacci": 2},
+            "esercizi_bonus": ["trap_bar_deadlift", "back_squat_high_bar", "bulgarian_split_squat_dumbbell", "dumbbell_step_up", "standing_calf_raise_machine", "barbell_hip_thrust"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Basket/pallavolo, potenziamento: forza di gambe e polpacci per salti e atterraggi, con lavoro monopodalico.",
+        },
+        "prevenzione": {
+            "boost": {"quadricipiti": 1, "glutei": 1, "polpacci": 1, "addome": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["spanish_squat", "dumbbell_single_leg_calf_raise", "side_lying_hip_abduction", "hip_abduction_machine", "single_leg_rdl_dumbbell", "nordic_curl", "cable_external_rotation"],
+            "slot_extra": [("isolamento", "glutei")],
+            "nota": "Basket/pallavolo, prevenzione (ginocchio del saltatore, caviglie, spalla da schiacciata): isometrici e lavoro lento per il tendine rotuleo, polpacci su una gamba, medio gluteo e rotatori esterni.",
+        },
     },
     "arrampicata": {
         "nome": "Arrampicata",
-        "boost": {"pettorali": 2, "tricipiti": 2, "deltoidi_posteriori": 1, "addome": 2, "dorsali": -2, "bicipiti": -2},
-        "esercizi_bonus": ["dumbbell_bench_press", "seated_dumbbell_shoulder_press", "cable_pushdown", "face_pull", "front_plank"],
-        "slot_extra": [],
-        "nota": "Arrampicata: trazione e presa le alleni già in parete, quindi più spinta (antagonisti) e core, meno trazione in palestra.",
+        "potenziamento": {
+            "boost": {"dorsali": 1, "addome": 2},
+            "esercizi_bonus": ["weighted_pull_up", "pull_up", "hanging_leg_raise", "hanging_knee_raise", "one_arm_dumbbell_row", "front_plank"],
+            "slot_extra": [],
+            "nota": "Arrampicata, potenziamento: trazione massima (anche zavorrata) e core per tenere i piedi in parete.",
+        },
+        "prevenzione": {
+            "boost": {"pettorali": 2, "tricipiti": 2, "deltoidi_posteriori": 1, "addome": 1, "dorsali": -2, "bicipiti": -2},
+            "esercizi_bonus": ["dumbbell_bench_press", "seated_dumbbell_shoulder_press", "cable_pushdown", "face_pull", "cable_external_rotation", "reverse_wrist_curl_dumbbell", "front_plank"],
+            "slot_extra": [],
+            "nota": "Arrampicata, prevenzione: trazione e presa le alleni già in parete, quindi antagonisti di spinta, cuffia dei rotatori ed estensori del polso (gomito del climber).",
+        },
     },
 }
+
+
+def profilo_sport(sport: str, focus: str = "bilanciato") -> dict:
+    """Regole di uno sport per il focus scelto; "bilanciato" fonde le due anime."""
+    s = SPORT[sport]
+    if focus in ("potenziamento", "prevenzione"):
+        return s[focus]
+    pot, prev = s["potenziamento"], s["prevenzione"]
+    boost = {}
+    for g in set(pot["boost"]) | set(prev["boost"]):
+        media = (pot["boost"].get(g, 0) + prev["boost"].get(g, 0)) / 2
+        boost[g] = int(math.floor(media + 0.5)) if media >= 0 else -int(math.floor(-media + 0.5))
+    slot = list(dict.fromkeys(pot["slot_extra"] + prev["slot_extra"]))
+    penalizza = {**pot.get("penalizza", {}), **prev.get("penalizza", {})}
+    return {
+        "boost": {g: b for g, b in boost.items() if b},
+        "esercizi_bonus": list(dict.fromkeys(pot["esercizi_bonus"] + prev["esercizi_bonus"])),
+        "slot_extra": slot,
+        "bonus_unilaterale": bool(pot.get("bonus_unilaterale") or prev.get("bonus_unilaterale")),
+        "penalizza": penalizza,
+        "nota": f"{s['nome']}, bilanciato tra potenziamento e prevenzione. " + pot["nota"].split(": ", 1)[1] + " " + prev["nota"].split(": ", 1)[1],
+    }
+
+
 SPORT_BOOST_MAX = 3  # serie extra massime per gruppo sommando più sport [P]
+
+# ---------------------------------------------------------------------------
+# Infortuni e fastidi frequenti in palestra [P]
+# ---------------------------------------------------------------------------
+# Scelte prudenti per chi si allena con un fastidio già noto (non per la fase
+# acuta, che va gestita con un professionista):
+# - evita: esercizi tolti dal piano;
+# - evita_se: esclusi anche per caratteristica (es. carico assiale alto);
+# - penalizza: restano possibili ma escono meno (peso di scelta moltiplicato);
+# - bonus: alternative più tollerate, scelte più spesso.
+# Fonti di riferimento: linee guida su lombalgia (NICE NG59, McGill), spalla
+# (Cools 2015, Lewis 2016), dolore femoro-rotuleo (Crossley 2016, Willy 2019),
+# epicondilite (Coombes 2015), FAI/tendinopatia glutea (Grimaldi 2015).
+INFORTUNI = {
+    "lombare": {
+        "nome": "Schiena bassa (lombalgia, ernia o protrusione)",
+        "evita": [
+            "conventional_deadlift", "sumo_deadlift", "barbell_romanian_deadlift", "barbell_bent_over_row",
+            "t_bar_row", "dumbbell_bent_over_row", "back_squat_high_bar", "back_squat_low_bar", "front_squat",
+            "barbell_overhead_press", "standing_dumbbell_shoulder_press", "kettlebell_swing",
+            "russian_twist_bodyweight", "crunch", "ab_crunch_machine", "hanging_leg_raise",
+        ],
+        "evita_se": {"carico_assiale_colonna": ["alto"]},
+        "penalizza": {"leg_press": 0.6, "dumbbell_romanian_deadlift": 0.5, "farmer_carry_dumbbell": 0.6},
+        "bonus": [
+            "chest_supported_dumbbell_row", "machine_row", "seated_cable_row", "belt_squat", "goblet_squat_dumbbell",
+            "hip_thrust_machine", "barbell_hip_thrust", "cable_pull_through", "back_extension_45", "bird_dog",
+            "dead_bug", "side_plank", "front_plank", "cable_pallof_press", "shoulder_press_machine", "suitcase_carry_dumbbell",
+        ],
+        "nota": "Schiena bassa: niente carichi pesanti sulla colonna né flessioni ripetute del busto; righe con appoggio al petto, macchine e core anti-movimento (bird dog, dead bug, plank laterale). In leg press non far staccare il bacino dallo schienale.",
+    },
+    "spalla": {
+        "nome": "Spalla (conflitto, tendinopatia della cuffia)",
+        "evita": [
+            "barbell_overhead_press", "standing_dumbbell_shoulder_press", "seated_dumbbell_shoulder_press", "arnold_press",
+            "smith_shoulder_press", "shoulder_press_machine", "parallel_bar_dip", "assisted_dip_machine",
+            "dumbbell_front_raise", "dumbbell_pullover", "weighted_pull_up", "decline_bench_press",
+        ],
+        "penalizza": {"barbell_bench_press": 0.4, "incline_barbell_bench_press": 0.4, "dumbbell_fly": 0.5, "pull_up": 0.6, "dumbbell_lateral_raise": 0.7},
+        "bonus": [
+            "cable_external_rotation", "face_pull", "prone_y_raise", "band_pull_apart", "half_kneeling_landmine_press",
+            "cable_lateral_raise", "chest_supported_dumbbell_row", "chest_press_machine", "dumbbell_bench_press",
+            "push_up", "machine_pulldown", "close_grip_lat_pulldown",
+        ],
+        "nota": "Spalla: niente spinte sopra la testa (sostituite dalla landmine press), dip e aperture in allungamento; panca con manubri o macchina, presa media, e più lavoro su rotatori esterni e trapezio inferiore.",
+    },
+    "ginocchio": {
+        "nome": "Ginocchio (dolore femoro-rotuleo, tendinopatia rotulea, menisco)",
+        "evita": [
+            "dumbbell_walking_lunge", "bulgarian_split_squat_dumbbell", "smith_bulgarian_split_squat", "front_squat",
+            "back_squat_low_bar", "heels_elevated_goblet_squat", "hack_squat", "pendulum_squat", "split_squat_bodyweight",
+            "dumbbell_split_squat",
+        ],
+        "penalizza": {"leg_extension": 0.4, "single_leg_extension": 0.4, "back_squat_high_bar": 0.6, "smith_machine_squat": 0.7},
+        "bonus": [
+            "barbell_box_squat", "leg_press", "belt_squat", "goblet_squat_dumbbell", "dumbbell_reverse_lunge", "dumbbell_step_up",
+            "spanish_squat", "barbell_hip_thrust", "hip_abduction_machine", "side_lying_hip_abduction",
+            "dumbbell_romanian_deadlift", "seated_leg_curl",
+        ],
+        "nota": "Ginocchio: squat su box e leg press con una profondità senza dolore, affondi indietro invece che in avanti, più glutei e medio gluteo; leg extension solo leggera e nel tratto finale. Un dolore fino a 3/10 che sparisce entro il giorno dopo è accettabile.",
+    },
+    "gomito": {
+        "nome": "Gomito (epicondilite o epitrocleite)",
+        "evita": [
+            "skull_crusher", "close_grip_bench_press", "barbell_curl", "chin_up", "weighted_pull_up",
+            "overhead_dumbbell_extension", "parallel_bar_dip",
+        ],
+        "penalizza": {"preacher_curl_machine": 0.5, "pull_up": 0.6, "barbell_bench_press": 0.8},
+        "bonus": [
+            "hammer_curl", "cable_curl", "cable_pushdown", "tricep_extension_machine", "neutral_grip_pull_up",
+            "close_grip_lat_pulldown", "machine_row", "reverse_wrist_curl_dumbbell", "dumbbell_wrist_curl",
+        ],
+        "nota": "Gomito: prese neutre (hammer, presa stretta neutra) e cavi al posto di bilanciere dritto e skull crusher; i wrist curl lenti, soprattutto inversi, aiutano il tendine.",
+        "slot_extra": [("isolamento", "avambracci")],
+    },
+    "polso": {
+        "nome": "Polso (dolore o tendinite)",
+        "evita": [
+            "push_up", "knee_push_up", "front_squat", "barbell_curl", "skull_crusher", "close_grip_bench_press",
+            "ab_wheel_rollout_kneeling", "parallel_bar_dip",
+        ],
+        "penalizza": {"barbell_bench_press": 0.6, "barbell_overhead_press": 0.6},
+        "bonus": ["hammer_curl", "cable_curl", "chest_press_machine", "dumbbell_bench_press", "machine_row", "cable_pushdown", "lat_pulldown"],
+        "nota": "Polso: niente appoggi a polso piegato (piegamenti, ab wheel) né bilanciere dritto; manubri a presa neutra, macchine e cavi.",
+    },
+    "anca": {
+        "nome": "Anca (conflitto femoro-acetabolare, tendinopatia glutea)",
+        "evita": [
+            "sumo_deadlift", "back_squat_low_bar", "front_squat", "short_lever_copenhagen_plank", "hanging_leg_raise",
+            "hip_adduction_machine",
+        ],
+        "penalizza": {"leg_press": 0.6, "goblet_squat_dumbbell": 0.8, "side_lying_hip_abduction": 0.3},
+        "bonus": [
+            "barbell_box_squat", "glute_bridge", "barbell_hip_thrust", "hip_thrust_machine", "hip_abduction_machine",
+            "cable_hip_abduction", "dumbbell_romanian_deadlift", "dumbbell_step_up", "belt_squat",
+        ],
+        "nota": "Anca: squat su box sopra il parallelo, ponte e hip thrust, abduttori in piedi o alla macchina; niente posizioni con anca molto chiusa o gambe incrociate.",
+    },
+    "cervicale": {
+        "nome": "Collo (cervicalgia)",
+        "evita": ["barbell_shrug", "dumbbell_shrug", "back_squat_high_bar", "back_squat_low_bar", "barbell_overhead_press", "crunch"],
+        "penalizza": {"farmer_carry_dumbbell": 0.5, "smith_machine_squat": 0.6},
+        "bonus": ["face_pull", "prone_y_raise", "band_pull_apart", "belt_squat", "goblet_squat_dumbbell", "leg_press", "chest_supported_dumbbell_row", "dead_bug"],
+        "nota": "Collo: niente bilanciere appoggiato sul trapezio né scrollate pesanti; squat alla macchina o goblet e lavoro sul trapezio medio e inferiore.",
+    },
+    "caviglia": {
+        "nome": "Caviglia (distorsioni ricorrenti, tendine d'Achille)",
+        "evita": ["dumbbell_walking_lunge", "kettlebell_swing"],
+        "penalizza": {"dumbbell_step_up": 0.5, "bulgarian_split_squat_dumbbell": 0.6, "farmer_carry_dumbbell": 0.7},
+        "bonus": ["dumbbell_single_leg_calf_raise", "seated_calf_raise_machine", "standing_calf_raise_machine", "leg_press", "single_leg_rdl_dumbbell", "seated_leg_curl"],
+        "nota": "Caviglia: polpacci pesanti e lenti (ottimi anche per il tendine d'Achille) e stacco su una gamba per la stabilità; pochi affondi in camminata.",
+    },
+}
+
 
 # ---------------------------------------------------------------------------
 # Stima dei carichi iniziali [GEN 7.5, 8.1] [P]

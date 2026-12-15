@@ -112,6 +112,8 @@ def opzioni():
             "modelli_progressione": [{"id": "auto", "nome": "Automatico in base al livello"}]
             + [{"id": k, "nome": v} for k, v in config.MODELLI_PROGRESSIONE.items()],
             "sport": [{"id": k, "nome": v["nome"]} for k, v in config.SPORT.items()],
+            "focus_sport": [{"id": k, "nome": v} for k, v in config.FOCUS_SPORT.items()],
+            "infortuni": [{"id": k, "nome": v["nome"], "nota": v["nota"]} for k, v in config.INFORTUNI.items()],
             "zone": [{"id": k, "nome": config.ETICHETTE_ZONE[k], "muscoli": list(v)} for k, v in config.ZONE.items()],
             "settimane": [4, 8, 12],
             "gruppi": config.ETICHETTE_GRUPPI,

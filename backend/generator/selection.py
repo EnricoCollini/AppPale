@@ -28,6 +28,8 @@ class SelectionContext:
     esercizi_bonus: set[str] = field(default_factory=set)
     bonus_unilaterale: bool = False
     da_ruotare: set[str] = field(default_factory=set)  # esercizi del ciclo precedente da cambiare
+    penalita: dict[str, float] = field(default_factory=dict)  # infortuni e focus sport: peso x k
+    bonus_forte: set[str] = field(default_factory=set)  # focus "prevenzione": esercizi di prevenzione x3
 
 
 def ammesso(e: dict, ctx: SelectionContext) -> bool:
@@ -91,8 +93,11 @@ def peso(e: dict, slot: dict, ctx: SelectionContext, seduta: list[dict], usati_s
         w *= 1.8
 
     # sport complementari
-    if e["id"] in ctx.esercizi_bonus:
+    if e["id"] in ctx.bonus_forte:
+        w *= 3.5
+    elif e["id"] in ctx.esercizi_bonus:
         w *= 2.0
+    w *= ctx.penalita.get(e["id"], 1.0)
     if ctx.bonus_unilaterale and e.get("unilaterale") and ruolo != "principale":
         w *= 1.5
 

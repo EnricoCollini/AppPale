@@ -147,3 +147,4 @@ dialog { border: none; border-radius: var(--radius); padding: 0; width: min(560p
 .g-tip-row { display: flex; align-items: center; gap: 4px; margin-top: 4px; color: var(--text); }
 .g-tip-row b { margin-left: auto; padding-left: 12px; font-variant-numeric: tabular-nums; }
 .g-sw.tratt { background-image: linear-gradient(90deg, transparent 50%, #fff 50%) !important; background-size: 7px 4px; }
+.badge.warn { background: #fdf1dc; color: #8a5a00; }

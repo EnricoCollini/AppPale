@@ -129,6 +129,8 @@ def sostituisci(
         e_scelto = db.get(esercizio_id)
         if not e_scelto:
             raise EditError(f"esercizio non trovato: {esercizio_id}")
+        if e_scelto["id"] in g.esclusi_infortuni:
+            raise EditError("l'esercizio scelto è sconsigliato per l'infortunio indicato nel profilo")
         if e_scelto["id"] in g.sel.esclusi:
             raise EditError("l'esercizio scelto è tra quelli esclusi dal profilo")
     else:
@@ -187,6 +189,11 @@ def aggiungi(piano: dict, seduta_id: str, esercizio_id: str, serie: int = 3, tut
                 indice = s["indice"]
     if indice is None:
         raise EditError(f"seduta_id non trovata: {seduta_id}")
+    if esercizio_id in g.esclusi_infortuni:
+        # scelta esplicita dell'utente: si rispetta, ma resta un avviso nel piano
+        avviso = f"{e['nome']} è stato aggiunto da te anche se è sconsigliato per l'infortunio indicato: usalo solo se non dà dolore."
+        if avviso not in piano.get("avvisi", []):
+            piano.setdefault("avvisi", []).append(avviso)
     for b_idx, b in enumerate(piano["blocchi"]):
         if not tutti_i_blocchi and not seduta_id.startswith(f"b{b_idx + 1}-"):
             continue

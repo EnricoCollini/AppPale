@@ -46,8 +46,10 @@ from .config import (
     SERIE_MAX_SLOT,
     SERIE_MIN_SLOT,
     SPLIT,
+    INFORTUNI,
     SPORT,
     SPORT_BOOST_MAX,
+    profilo_sport,
     TETTO_PER_SEDUTA,
     VOLUME,
     VOLUME_ADDOME,
@@ -85,7 +87,7 @@ def calcola_target(profilo: dict, delta_volume: dict | None = None) -> dict:
 
     boost: dict[str, int] = {}
     for s in profilo["sport"]:
-        for g, b in SPORT[s]["boost"].items():
+        for g, b in profilo_sport(s, profilo.get("focus_sport", "bilanciato"))["boost"].items():
             boost[g] = boost.get(g, 0) + b
     boost = {g: max(-SPORT_BOOST_MAX, min(SPORT_BOOST_MAX, b)) for g, b in boost.items()}
 
@@ -250,6 +252,21 @@ def puo_aggiungere(seduta: dict, sl: dict, vol_seduta: dict[str, float], profilo
     return durata_seduta(seduta) + extra <= profilo["durata_seduta_min"] * 1.1
 
 
+DISTRETTO_A_GRUPPO = {v: k for k, v in GRUPPO_A_DISTRETTO.items()}
+
+
+def esclusi_per_infortuni(infortuni: list[str], db) -> set[str]:
+    """Esercizi da togliere per gli infortuni del profilo: elenco esplicito più
+    le caratteristiche indicate in evita_se (es. carico assiale alto)."""
+    out: set[str] = set()
+    for i in infortuni:
+        regole = INFORTUNI[i]
+        out |= set(regole["evita"])
+        for campo, valori in regole.get("evita_se", {}).items():
+            out |= {e["id"] for e in db.esercizi if e.get(campo) in valori}
+    return out
+
+
 def _area_gruppo(g: str) -> str | None:
     if g in GRUPPI_SUPERIORI:
         return "upper"
@@ -284,7 +301,15 @@ class Generatore:
         self.db = get_db()
         self.avvisi: list[str] = []
         gruppi_prio = {g for z in self.d["zone_attive"] for g in ZONE[z]}
-        bonus = {eid for s in profilo["sport"] for eid in SPORT[s]["esercizi_bonus"]}
+        focus = profilo.get("focus_sport", "bilanciato")
+        self.regole_sport = {s: profilo_sport(s, focus) for s in profilo["sport"]}
+        self.esclusi_infortuni = esclusi_per_infortuni(profilo.get("infortuni", []), self.db)
+        bonus = {eid for r in self.regole_sport.values() for eid in r["esercizi_bonus"]}
+        bonus |= {eid for i in profilo.get("infortuni", []) for eid in INFORTUNI[i]["bonus"]}
+        penalita: dict[str, float] = {}
+        for regole in [*self.regole_sport.values(), *(INFORTUNI[i] for i in profilo.get("infortuni", []))]:
+            for eid, k in regole.get("penalizza", {}).items():
+                penalita[eid] = penalita.get(eid, 1.0) * k
         self.sel = SelectionContext(
             db=self.db,
             rng=self.rng,
@@ -292,10 +317,12 @@ class Generatore:
             eta=profilo["eta"],
             bmi=self.d["bmi"],
             obiettivo=profilo["obiettivo"],
-            esclusi=set(profilo["esercizi_esclusi"]),
+            esclusi=set(profilo["esercizi_esclusi"]) | self.esclusi_infortuni,
             gruppi_prioritari=gruppi_prio,
             esercizi_bonus=bonus,
-            bonus_unilaterale=any(SPORT[s].get("bonus_unilaterale") for s in profilo["sport"]),
+            bonus_unilaterale=any(r.get("bonus_unilaterale") for r in self.regole_sport.values()),
+            penalita=penalita,
+            bonus_forte={eid for r in self.regole_sport.values() for eid in r["esercizi_bonus"]} if focus == "prevenzione" else set(),
             da_ruotare=set(self.ctx_cont.get("da_ruotare", [])),
         )
         self.gruppi_prio = gruppi_prio
@@ -356,22 +383,28 @@ class Generatore:
                 s["slots"].pop(idx)
 
     def _slot_sport(self, sedute):
-        for sp in self.p["sport"]:
-            for schema, distretto in SPORT[sp]["slot_extra"]:
-                if schema == "rotation":
-                    # sostituisce uno slot core nella seduta che ne ha uno
-                    for s in sedute:
-                        core = [x for x in s["slots"] if x["ruolo"] == "core" and x["schema"] != "rotation"]
-                        if core and not any(x["schema"] == "rotation" for x in s["slots"]):
-                            core[0]["schema"] = "rotation"
-                            core[0]["chiave"] = (core[0]["chiave"] or "") + ":rot"
-                            break
-                else:
-                    area = _area_gruppo("adduttori" if distretto == "adduttori" else distretto) or "lower"
-                    cand = [s for s in sedute if area in s["area"] and not any(x.get("distretto") == distretto for x in s["slots"])]
-                    if cand:
-                        s = min(cand, key=lambda s: len(s["slots"]))
-                        s["slots"].append(_nuovo_slot(schema, "isolamento", distretto, chiave=f"{s['template']}:sport-{distretto}"))
+        extra = [x for r in self.regole_sport.values() for x in r["slot_extra"]]
+        extra += [x for i in self.p.get("infortuni", []) for x in INFORTUNI[i].get("slot_extra", [])]
+        for schema, distretto in dict.fromkeys(extra):
+            if schema == "rotation":
+                # sostituisce uno slot core nella seduta che ne ha uno
+                for s in sedute:
+                    core = [x for x in s["slots"] if x["ruolo"] == "core" and x["schema"] != "rotation"]
+                    if core and not any(x["schema"] == "rotation" for x in s["slots"]):
+                        core[0]["schema"] = "rotation"
+                        core[0]["chiave"] = (core[0]["chiave"] or "") + ":rot"
+                        break
+            else:
+                area = _area_gruppo(DISTRETTO_A_GRUPPO.get(distretto, distretto)) or ("upper" if distretto == "avambracci" else "lower")
+                cand = [s for s in sedute if area in s["area"] and not any(x.get("distretto") == distretto for x in s["slots"])]
+                if not cand:
+                    # ogni seduta ha già quel distretto: il lavoro di prevenzione va comunque aggiunto
+                    cand = [s for s in sedute if area in s["area"] and len(s["slots"]) < ESERCIZI_MAX_SEDUTA[self.L]]
+                if cand:
+                    s = min(cand, key=lambda s: len(s["slots"]))
+                    sl = _nuovo_slot(schema, "isolamento", distretto, chiave=f"{s['template']}:sport-{distretto}")
+                    sl["protetto"] = True  # lavoro di prevenzione voluto: il bilanciamento non lo toglie
+                    s["slots"].append(sl)
 
     def _slot_prioritari(self, sedute):
         """Enfasi: lavoro diretto della zona in almeno 2 sedute (3 per i polpacci),
@@ -560,7 +593,7 @@ class Generatore:
                 c = sl["esercizio"]["contributi"].get(g, 0)
                 if sl["serie"] > SERIE_MIN_SLOT:
                     cand.append((0, -sl["serie"], s, sl))
-                elif tot.get(g, 0) - c * sl["serie"] >= obiettivo - 1 and not sl["prioritario"]:
+                elif tot.get(g, 0) - c * sl["serie"] >= obiettivo - 1 and not sl["prioritario"] and not sl.get("protetto"):
                     cand.append((1, 0, s, sl))
             # infine i principali, mai sotto 3 serie
             for s in sedute:
@@ -846,7 +879,10 @@ class Generatore:
                 "intensita_enfasi": d["intensita_enfasi"],
                 "sport": p["sport"],
                 "target_volume": self.target,
-                "note_sport": [SPORT[s]["nota"] for s in p["sport"]],
+                "focus_sport": p.get("focus_sport", "bilanciato"),
+                "note_sport": [r["nota"] for r in self.regole_sport.values()],
+                "infortuni": [{"id": i, "nome": INFORTUNI[i]["nome"], "nota": INFORTUNI[i]["nota"]} for i in p.get("infortuni", [])],
+                "esercizi_evitati_per_infortuni": sorted(self.esclusi_infortuni),
             },
             "blocchi": blocchi,
             "storico": self.ctx_cont.get("storico") or {"cicli_completati": 0, "esercizi": {}, "zone": {}},
@@ -864,4 +900,9 @@ def genera_piano(profilo_raw: dict, settimane: int = 4, seed: int | None = None,
         seed = random.SystemRandom().randint(1, 10**9)
     g = Generatore(profilo, settimane, int(seed), contesto)
     g.avvisi.extend(avvisi)
+    if profilo.get("infortuni"):
+        g.avvisi.append(
+            f"Infortuni indicati: {len(g.esclusi_infortuni)} esercizi tolti e alternative più tollerate in evidenza. "
+            "Il piano non sostituisce il fisioterapista: se il dolore supera 3/10 o peggiora il giorno dopo, riduci carico o ampiezza."
+        )
     return g.genera()

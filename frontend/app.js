@@ -94,6 +94,18 @@ function riempiOpzioni(o) {
   };
   chips($("#chips-sport"), o.sport, "sport");
   chips($("#chips-zone"), o.zone, "zone_prioritarie");
+  chips($("#chips-infortuni"), o.infortuni, "infortuni");
+  for (const c of document.querySelectorAll('#chips-infortuni .chip')) c.title = o.infortuni.find((x) => x.id === c.dataset.id).nota;
+  fill($("#sel-focus-sport"), o.focus_sport);
+  $("#sel-focus-sport").value = "bilanciato";
+  $("#chips-sport").addEventListener("click", aggiornaFocusSport);
+}
+
+// il focus (potenziamento / prevenzione) ha senso solo se c'è almeno uno sport
+function aggiornaFocusSport() {
+  const conSport = !!document.querySelector('.chip.on[data-name="sport"]');
+  $("#lbl-focus-sport").hidden = !conSport;
+  $("#desc-focus-sport").hidden = !conSport;
 }
 
 function leggiProfilo() {
@@ -104,6 +116,8 @@ function leggiProfilo() {
   for (const k of ["altezza_cm", "peso_kg"]) p[k] = parseFloat(p[k]);
   p.sport = [...document.querySelectorAll('.chip.on[data-name="sport"]')].map((c) => c.dataset.id);
   p.zone_prioritarie = [...document.querySelectorAll('.chip.on[data-name="zone_prioritarie"]')].map((c) => c.dataset.id);
+  p.infortuni = [...document.querySelectorAll('.chip.on[data-name="infortuni"]')].map((c) => c.dataset.id);
+  if (!p.sport.length) delete p.focus_sport;
   const settimane = parseInt(p.settimane, 10);
   const seed = p.seed ? parseInt(p.seed, 10) : null;
   delete p.settimane;
@@ -121,6 +135,7 @@ function impostaProfilo(p) {
     const lista = p[c.dataset.name] || [];
     c.classList.toggle("on", lista.includes(c.dataset.id));
   });
+  aggiornaFocusSport();
 }
 
 async function onGenera(ev) {
@@ -165,6 +180,7 @@ function renderHeader() {
   const box = $("#piano-header");
   box.innerHTML = "";
   const nomeSport = (id) => (state.opzioni?.sport.find((s) => s.id === id) || { nome: id }).nome;
+  const nomeFocus = (id) => (state.opzioni?.focus_sport.find((s) => s.id === id) || { nome: id }).nome;
   const nomeZona = (id) => (state.opzioni?.zone.find((s) => s.id === id) || { nome: id }).nome;
   box.append(
     h("div", { class: "row-between" },
@@ -178,12 +194,14 @@ function renderHeader() {
       h("span", { class: "badge" }, par.modello_progressione_nome),
       ...par.zone_prioritarie.map((z) => h("span", { class: "badge" }, `Priorità: ${nomeZona(z)} (${par.intensita_enfasi})`)),
       ...par.sport.map((s) => h("span", { class: "badge grey" }, `Sport: ${nomeSport(s)}`)),
+      par.sport.length && par.focus_sport ? h("span", { class: "badge grey" }, `Focus sport: ${nomeFocus(par.focus_sport)}`) : null,
+      ...(par.infortuni || []).map((i) => h("span", { class: "badge warn", title: i.nota }, `Infortunio: ${i.nome.split(" (")[0]}`)),
       h("span", { class: "badge grey" }, `${prof.sesso === "F" ? "Donna" : "Uomo"}, ${prof.eta} anni, ${prof.peso_kg} kg, BMI ${prof.derivati.bmi}`),
       h("span", { class: "badge grey", title: "Rigenerando con lo stesso seed e gli stessi input ottieni lo stesso piano" }, `seed ${p.generazione.seed}`),
       p.generazione.modalita === "continuazione" ? h("span", { class: "badge" }, `Continuazione · ciclo ${p.storico.cicli_completati + 1}`) : null,
     ),
   );
-  const avvisi = [...(p.avvisi || []), ...(par.note_sport || [])];
+  const avvisi = [...(p.avvisi || []), ...(par.note_sport || []), ...(par.infortuni || []).map((i) => i.nota)];
   if (avvisi.length) box.append(h("ul", { class: "avvisi" }, avvisi.map((a) => h("li", {}, a))));
 }
 
