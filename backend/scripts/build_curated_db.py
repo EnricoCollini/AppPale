@@ -176,7 +176,49 @@ POPOLARITA: dict[str, int] = {
     "hanging_knee_raise": 7,
     "ab_crunch_machine": 6,
     "hanging_leg_raise": 5,
+    # --- prevenzione e alternative per chi ha un infortunio ---
+    # popolarità bassa: escono soprattutto quando un infortunio o il focus
+    # "prevenzione" di uno sport li mette tra i bonus.
+    "half_kneeling_landmine_press": 3,
+    "barbell_box_squat": 3,
+    "single_leg_press": 3,
+    "single_leg_rdl_dumbbell": 4,
+    "single_leg_glute_bridge": 3,
+    "side_lying_hip_abduction": 3,
+    "dumbbell_single_leg_calf_raise": 3,
+    "spanish_squat": 2,
+    "prone_y_raise": 2,
+    "band_pull_apart": 2,
+    "dumbbell_wrist_curl": 3,
+    "reverse_wrist_curl_dumbbell": 3,
 }
+
+# Esercizi che mancano nel database originale ma servono per la prevenzione.
+EXTRA: list[dict] = [
+    {
+        "id": "cable_external_rotation",
+        "nome": "Rotazione esterna al cavo",
+        "schema": "isolamento",
+        "distretto": "spalle_posteriori",
+        "tipo": "isolamento",
+        "muscoli_primari": ["cuffia_rotatori"],
+        "muscoli_secondari": ["deltoide_posteriore"],
+        "attrezzatura": ["cavi"],
+        "livello": 1,
+        "complessita_tecnica": "bassa",
+        "carico_assiale_colonna": "basso",
+        "unilaterale": True,
+        "range_ripetizioni_consigliato": {"min": 12, "max": 20, "unita": "ripetizioni"},
+        "recupero_consigliato": {"min_sec": 30, "max_sec": 60},
+        "cue_tecnici": [
+            "Gomito al fianco a 90°, un asciugamano arrotolato tra gomito e busto",
+            "Ruota l'avambraccio verso l'esterno senza staccare il gomito, lento in discesa",
+        ],
+        "controindicazioni": ["Carico leggero: è un esercizio di controllo, non di forza massima"],
+        "popolarita": 3,
+        "alternative": ["face_pull", "prone_y_raise", "band_pull_apart"],
+    },
+]
 
 CAMPI = [
     "id",
@@ -213,6 +255,21 @@ def build() -> dict:
         # alternative: solo quelle rimaste nel database curato
         e["alternative"] = [a for a in src.get("alternative", []) if a in POPOLARITA]
         esercizi.append(e)
+
+    ids = set(POPOLARITA)
+    for extra in EXTRA:
+        e = {k: extra.get(k) for k in CAMPI}
+        e["nome"] = extra["nome"]
+        e["popolarita"] = extra["popolarita"]
+        e["alternative"] = [a for a in extra["alternative"] if a in ids]
+        esercizi.append(e)
+    extra_ids = {x["id"] for x in EXTRA}
+    for e in esercizi:
+        # le alternative possono puntare anche agli esercizi extra
+        for x in EXTRA:
+            if e["id"] in x["alternative"] and x["id"] not in e["alternative"]:
+                e["alternative"].append(x["id"])
+    assert not (extra_ids & ids), "un esercizio EXTRA è già nel database originale"
 
     esercizi.sort(key=lambda e: (e["schema"], e.get("distretto") or "", -e["popolarita"]))
     return {

@@ -3,7 +3,7 @@
  "ancora": {"tipo": "caviglia", "xy": [30, 58]},
  "fps": 10,
  "varianti": [
-  {"id": "curl_manubri", "esercizi": ["dumbbell_curl", "hammer_curl"],
+  {"id": "curl_manubri", "esercizi": ["dumbbell_curl", "hammer_curl", "dumbbell_wrist_curl", "reverse_wrist_curl_dumbbell"],
    "attrezzi": [{"tipo": "manubrio", "su": "mano"}, {"tipo": "manubrio", "su": "mano2"}],
    "keyframes": [
     {"pose": {"braccio": 3, "avambraccio": 8}, "passi": 8, "pausa": 2},
@@ -50,7 +50,7 @@
    "keyframes": [
     {"pose": {"braccio": 5, "avambraccio": 8}, "passi": 9, "pausa": 1},
     {"pose": {"braccio": 95, "avambraccio": 98}, "passi": 9, "pausa": 1}]},
-  {"id": "alzate_posteriori", "esercizi": ["rear_delt_dumbbell_fly"],
+  {"id": "alzate_posteriori", "esercizi": ["rear_delt_dumbbell_fly", "prone_y_raise", "band_pull_apart"],
    "attrezzi": [{"tipo": "manubrio", "su": "mano"}, {"tipo": "manubrio", "su": "mano2"}],
    "keyframes": [
     {"pose": {"busto": 105, "braccio": 5, "avambraccio": 15, "coscia": 22, "tibia": -12}, "passi": 8, "pausa": 1},

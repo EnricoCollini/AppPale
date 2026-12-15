@@ -366,8 +366,7 @@
   {
    "id": "calf_in_piedi",
    "esercizi": [
-    "standing_calf_raise_machine"
-   ],
+    "standing_calf_raise_machine", "dumbbell_single_leg_calf_raise"],
    "ancora": {
     "tipo": "punta",
     "xy": [

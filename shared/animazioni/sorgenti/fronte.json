@@ -630,8 +630,7 @@
   {
    "id": "abduzioni_cavo",
    "esercizi": [
-    "cable_hip_abduction"
-   ],
+    "cable_hip_abduction", "side_lying_hip_abduction"],
    "ancora": {
     "tipo": "caviglia",
     "xy": [

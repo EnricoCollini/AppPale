@@ -3,7 +3,7 @@
   "versione": "1.0-curato",
   "origine": "data/raw/database_esercizi.json",
   "totale_originale": 351,
-  "totale_esercizi": 125,
+  "totale_esercizi": 138,
   "nota": "Sottoinsieme degli esercizi più comuni in palestra; popolarita 1-10 = peso di scelta."
  },
  "esercizi": [
@@ -702,7 +702,8 @@
    "popolarita": 9,
    "alternative": [
     "hip_thrust_machine",
-    "cable_pull_through"
+    "cable_pull_through",
+    "single_leg_glute_bridge"
    ]
   },
   {
@@ -1019,6 +1020,49 @@
    ]
   },
   {
+   "id": "single_leg_rdl_dumbbell",
+   "schema": "hinge",
+   "distretto": null,
+   "tipo": "multiarticolare",
+   "muscoli_primari": [
+    "ischiocrurali",
+    "grande_gluteo"
+   ],
+   "muscoli_secondari": [
+    "medio_gluteo",
+    "core",
+    "avambracci"
+   ],
+   "attrezzatura": [
+    "manubri"
+   ],
+   "livello": 3,
+   "complessita_tecnica": "media",
+   "carico_assiale_colonna": "medio",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "cue_tecnici": [
+    "Manubrio nella mano opposta alla gamba d'appoggio",
+    "Bacino parallelo al pavimento, ginocchio d'appoggio morbido"
+   ],
+   "controindicazioni": [
+    "Tenersi a un appoggio con la mano libera se l'equilibrio è precario"
+   ],
+   "nome": "Stacco rumeno monopodalico con manubri",
+   "popolarita": 4,
+   "alternative": [
+    "single_leg_glute_bridge"
+   ]
+  },
+  {
    "id": "cable_pull_through",
    "schema": "hinge",
    "distretto": null,
@@ -1060,6 +1104,48 @@
    "alternative": [
     "hip_thrust_machine",
     "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "single_leg_glute_bridge",
+   "schema": "hinge",
+   "distretto": null,
+   "tipo": "multiarticolare",
+   "muscoli_primari": [
+    "grande_gluteo"
+   ],
+   "muscoli_secondari": [
+    "ischiocrurali",
+    "medio_gluteo",
+    "core"
+   ],
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "cue_tecnici": [
+    "Bacino in bolla: non deve ruotare né cadere",
+    "Spingi con il tallone della gamba a terra"
+   ],
+   "controindicazioni": [
+    "Se compaiono crampi ai femorali avvicinare il piede"
+   ],
+   "nome": "Ponte glutei monopodalico",
+   "popolarita": 3,
+   "alternative": [
+    "single_leg_rdl_dumbbell"
    ]
   },
   {
@@ -1304,6 +1390,78 @@
    ],
    "nome": "Adductor machine",
    "popolarita": 7,
+   "alternative": []
+  },
+  {
+   "id": "dumbbell_wrist_curl",
+   "schema": "isolamento",
+   "distretto": "avambracci",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "avambracci"
+   ],
+   "muscoli_secondari": [],
+   "attrezzatura": [
+    "manubri"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Avambracci appoggiati sulle cosce, palmi in alto",
+    "Flessione completa del polso"
+   ],
+   "controindicazioni": [
+    "Cautela con tunnel carpale o tendiniti del polso"
+   ],
+   "nome": "Wrist curl con manubri",
+   "popolarita": 3,
+   "alternative": []
+  },
+  {
+   "id": "reverse_wrist_curl_dumbbell",
+   "schema": "isolamento",
+   "distretto": "avambracci",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "avambracci"
+   ],
+   "muscoli_secondari": [],
+   "attrezzatura": [
+    "manubri"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Palmi in basso, avambracci appoggiati",
+    "Carico leggero: gli estensori sono deboli"
+   ],
+   "controindicazioni": [
+    "Usato anche nella riabilitazione dell'epicondilite: dosare con attenzione"
+   ],
+   "nome": "Wrist curl inverso con manubri",
+   "popolarita": 3,
    "alternative": []
   },
   {
@@ -1800,7 +1958,8 @@
    "nome": "Abductor machine",
    "popolarita": 8,
    "alternative": [
-    "cable_hip_abduction"
+    "cable_hip_abduction",
+    "side_lying_hip_abduction"
    ]
   },
   {
@@ -1920,7 +2079,49 @@
    "nome": "Abduzione al cavo",
    "popolarita": 4,
    "alternative": [
-    "hip_abduction_machine"
+    "hip_abduction_machine",
+    "side_lying_hip_abduction"
+   ]
+  },
+  {
+   "id": "side_lying_hip_abduction",
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "medio_gluteo"
+   ],
+   "muscoli_secondari": [
+    "abduttori"
+   ],
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 25,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Sul fianco, gamba superiore tesa e leggermente indietro",
+    "Solleva senza ruotare la punta verso l'alto"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "nome": "Abduzione d'anca da sdraiato",
+   "popolarita": 3,
+   "alternative": [
+    "hip_abduction_machine",
+    "cable_hip_abduction"
    ]
   },
   {
@@ -2122,7 +2323,9 @@
    ],
    "nome": "Calf raise in piedi alla macchina",
    "popolarita": 9,
-   "alternative": []
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
   },
   {
    "id": "seated_calf_raise_machine",
@@ -2158,7 +2361,9 @@
    ],
    "nome": "Calf raise seduto",
    "popolarita": 8,
-   "alternative": []
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
   },
   {
    "id": "leg_press_calf_raise",
@@ -2194,7 +2399,48 @@
    ],
    "nome": "Calf raise alla leg press",
    "popolarita": 7,
-   "alternative": []
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
+  },
+  {
+   "id": "dumbbell_single_leg_calf_raise",
+   "schema": "isolamento",
+   "distretto": "polpacci",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "polpacci"
+   ],
+   "muscoli_secondari": [],
+   "attrezzatura": [
+    "manubri"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Manubrio dal lato della gamba che lavora, mano libera all'appoggio",
+    "Discesa completa sotto il gradino"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "nome": "Calf raise a una gamba con manubrio",
+   "popolarita": 3,
+   "alternative": [
+    "standing_calf_raise_machine",
+    "leg_press_calf_raise"
+   ]
   },
   {
    "id": "leg_extension",
@@ -2230,7 +2476,9 @@
    ],
    "nome": "Leg extension",
    "popolarita": 10,
-   "alternative": []
+   "alternative": [
+    "spanish_squat"
+   ]
   },
   {
    "id": "single_leg_extension",
@@ -2266,7 +2514,50 @@
    ],
    "nome": "Leg extension a una gamba",
    "popolarita": 4,
-   "alternative": []
+   "alternative": [
+    "spanish_squat"
+   ]
+  },
+  {
+   "id": "spanish_squat",
+   "schema": "isolamento",
+   "distretto": "quadricipiti",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "quadricipiti"
+   ],
+   "muscoli_secondari": [
+    "grande_gluteo"
+   ],
+   "attrezzatura": [
+    "elastici"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 45,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Elastico spesso dietro le ginocchia, ancorato davanti",
+    "Siediti indietro con le tibie verticali e tieni la posizione"
+   ],
+   "controindicazioni": [
+    "Usato spesso nella tendinopatia rotulea: dosare con il fisioterapista"
+   ],
+   "nome": "Spanish squat",
+   "popolarita": 2,
+   "alternative": [
+    "leg_extension",
+    "single_leg_extension"
+   ]
   },
   {
    "id": "dumbbell_front_raise",
@@ -2468,8 +2759,10 @@
    "nome": "Face pull",
    "popolarita": 9,
    "alternative": [
+    "band_pull_apart",
     "reverse_pec_deck",
-    "rear_delt_dumbbell_fly"
+    "rear_delt_dumbbell_fly",
+    "cable_external_rotation"
    ]
   },
   {
@@ -2510,6 +2803,7 @@
    "nome": "Reverse pec deck",
    "popolarita": 9,
    "alternative": [
+    "band_pull_apart",
     "rear_delt_dumbbell_fly",
     "face_pull",
     "cable_rear_delt_fly"
@@ -2554,7 +2848,8 @@
    "popolarita": 7,
    "alternative": [
     "reverse_pec_deck",
-    "cable_rear_delt_fly"
+    "cable_rear_delt_fly",
+    "band_pull_apart"
    ]
   },
   {
@@ -2595,7 +2890,139 @@
    "popolarita": 5,
    "alternative": [
     "reverse_pec_deck",
-    "rear_delt_dumbbell_fly"
+    "rear_delt_dumbbell_fly",
+    "band_pull_apart"
+   ]
+  },
+  {
+   "id": "cable_external_rotation",
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "cuffia_rotatori"
+   ],
+   "muscoli_secondari": [
+    "deltoide_posteriore"
+   ],
+   "attrezzatura": [
+    "cavi"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "cue_tecnici": [
+    "Gomito al fianco a 90°, un asciugamano arrotolato tra gomito e busto",
+    "Ruota l'avambraccio verso l'esterno senza staccare il gomito, lento in discesa"
+   ],
+   "controindicazioni": [
+    "Carico leggero: è un esercizio di controllo, non di forza massima"
+   ],
+   "nome": "Rotazione esterna al cavo",
+   "popolarita": 3,
+   "alternative": [
+    "face_pull",
+    "prone_y_raise",
+    "band_pull_apart"
+   ]
+  },
+  {
+   "id": "prone_y_raise",
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "trapezio_medio_inferiore",
+    "deltoide_posteriore"
+   ],
+   "muscoli_secondari": [
+    "cuffia_rotatori"
+   ],
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Prono a terra o su panca inclinata, pollici in alto",
+    "Solleva le braccia a Y senza alzare le spalle verso le orecchie"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "nome": "Y raise prono",
+   "popolarita": 2,
+   "alternative": [
+    "band_pull_apart",
+    "reverse_pec_deck",
+    "face_pull",
+    "cable_external_rotation"
+   ]
+  },
+  {
+   "id": "band_pull_apart",
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "tipo": "isolamento",
+   "muscoli_primari": [
+    "deltoide_posteriore",
+    "romboidi"
+   ],
+   "muscoli_secondari": [
+    "trapezio_medio_inferiore",
+    "cuffia_rotatori"
+   ],
+   "attrezzatura": [
+    "elastici"
+   ],
+   "livello": 1,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 25,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "cue_tecnici": [
+    "Braccia tese davanti, apri fino a toccare il petto con l'elastico",
+    "Spalle basse"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "nome": "Pull apart con elastico",
+   "popolarita": 2,
+   "alternative": [
+    "reverse_pec_deck",
+    "face_pull",
+    "rear_delt_dumbbell_fly",
+    "cable_external_rotation"
    ]
   },
   {
@@ -4805,6 +5232,50 @@
    ]
   },
   {
+   "id": "half_kneeling_landmine_press",
+   "schema": "push_verticale",
+   "distretto": null,
+   "tipo": "multiarticolare",
+   "muscoli_primari": [
+    "deltoide_anteriore",
+    "pettorale_alto",
+    "tricipiti"
+   ],
+   "muscoli_secondari": [
+    "dentato_anteriore",
+    "core",
+    "obliqui"
+   ],
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "cue_tecnici": [
+    "Ginocchio a terra dal lato del braccio che spinge",
+    "Spingi in alto e in avanti, protrai la scapola in fondo"
+   ],
+   "controindicazioni": [
+    "Serve un attacco landmine"
+   ],
+   "nome": "Landmine press in ginocchio",
+   "popolarita": 3,
+   "alternative": [
+    "standing_dumbbell_shoulder_press"
+   ]
+  },
+  {
    "id": "cable_woodchop",
    "schema": "rotation",
    "distretto": null,
@@ -5295,7 +5766,8 @@
    "popolarita": 4,
    "alternative": [
     "smith_machine_squat",
-    "heels_elevated_goblet_squat"
+    "heels_elevated_goblet_squat",
+    "barbell_box_squat"
    ]
   },
   {
@@ -5384,6 +5856,97 @@
    "alternative": [
     "goblet_squat_dumbbell"
    ]
+  },
+  {
+   "id": "barbell_box_squat",
+   "schema": "squat",
+   "distretto": null,
+   "tipo": "multiarticolare",
+   "muscoli_primari": [
+    "quadricipiti",
+    "grande_gluteo"
+   ],
+   "muscoli_secondari": [
+    "ischiocrurali",
+    "adduttori",
+    "erettori_spinali",
+    "core"
+   ],
+   "attrezzatura": [
+    "bilanciere",
+    "rack",
+    "panca"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "media",
+   "carico_assiale_colonna": "alto",
+   "unilaterale": false,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "cue_tecnici": [
+    "Siediti sul box mantenendo la tensione, senza rilassarti",
+    "Tibie più verticali, fianchi indietro",
+    "Riparti dal box spingendo forte con i piedi"
+   ],
+   "controindicazioni": [
+    "Non lasciarsi cadere sul box: compressione della colonna",
+    "Usare un rack con fermi di sicurezza"
+   ],
+   "nome": "Box squat con bilanciere",
+   "popolarita": 3,
+   "alternative": [
+    "smith_machine_squat",
+    "hack_squat",
+    "belt_squat"
+   ]
+  },
+  {
+   "id": "single_leg_press",
+   "schema": "squat",
+   "distretto": null,
+   "tipo": "multiarticolare",
+   "muscoli_primari": [
+    "quadricipiti",
+    "grande_gluteo"
+   ],
+   "muscoli_secondari": [
+    "adduttori",
+    "medio_gluteo"
+   ],
+   "attrezzatura": [
+    "macchina"
+   ],
+   "livello": 2,
+   "complessita_tecnica": "bassa",
+   "carico_assiale_colonna": "basso",
+   "unilaterale": true,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "cue_tecnici": [
+    "Piede al centro della pedana",
+    "Ginocchio allineato al secondo dito del piede",
+    "Carico ridotto rispetto al bilaterale, discesa controllata"
+   ],
+   "controindicazioni": [
+    "Stesse cautele della leg press: bacino sempre in appoggio"
+   ],
+   "nome": "Leg press monolaterale",
+   "popolarita": 3,
+   "alternative": []
   }
  ]
 }

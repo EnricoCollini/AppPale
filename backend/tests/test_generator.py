@@ -128,7 +128,8 @@ def test_sport_aggiunge_volume_mirato():
     prof = {**BASE, "giorni": 4, "esperienza": "novizio"}
     corsa = genera_piano({**prof, "sport": ["corsa"]}, 4, seed=2)
     t = corsa["parametri"]["target_volume"]
-    assert t["femorali"]["tier"] == "sport" and t["femorali"]["sport"] == 2
+    assert t["glutei"]["tier"] == "sport" and t["glutei"]["sport"] == 2
+    assert t["femorali"]["sport"] >= 1
     assert corsa["parametri"]["note_sport"]
 
 
@@ -184,3 +185,80 @@ def test_piano_lungo_ruota_accessori_tra_blocchi():
         assert len(ids[1] - ids[0]) >= len(ids[0]) / 3
         assert len(ids[2] - ids[1]) >= len(ids[1]) / 3
         assert len(ids[2] & ids[0]) <= len(ids[0]) / 2
+
+
+# ------------------------------------------------------------ focus sport e infortuni
+
+
+def _ids(piano):
+    return {e["esercizio"]["id"] for b in piano["blocchi"] for s in b["sedute"] for e in s["esercizi"]}
+
+
+def test_focus_sport_cambia_boost_ed_esercizi():
+    from generator.config import profilo_sport
+
+    prof = {**BASE, "giorni": 4, "esperienza": "intermedio", "sport": ["calcio"]}
+    pot = genera_piano({**prof, "focus_sport": "potenziamento"}, 4, seed=3)
+    prev = genera_piano({**prof, "focus_sport": "prevenzione"}, 4, seed=3)
+    bil = genera_piano(prof, 4, seed=3)
+    assert bil["parametri"]["focus_sport"] == "bilanciato"
+    assert prev["parametri"]["target_volume"]["femorali"]["sport"] == 2
+    assert pot["parametri"]["target_volume"]["quadricipiti"]["sport"] == 1
+    assert "quadricipiti" not in profilo_sport("calcio", "prevenzione")["boost"]
+    # in prevenzione arrivano nordic e Copenhagen più spesso che in potenziamento
+    prehab = {"nordic_curl", "short_lever_copenhagen_plank", "hip_adduction_machine", "seated_leg_curl"}
+    n_prev = sum(len(_ids(genera_piano({**prof, "focus_sport": "prevenzione"}, 4, seed=s)) & prehab) for s in range(8))
+    n_pot = sum(len(_ids(genera_piano({**prof, "focus_sport": "potenziamento"}, 4, seed=s)) & prehab) for s in range(8))
+    assert n_prev > n_pot
+
+
+def test_focus_sport_non_valido():
+    with pytest.raises(ProfileError):
+        genera_piano({**BASE, "sport": ["corsa"], "focus_sport": "boh"}, 4, seed=1)
+
+
+def test_infortuni_tolgono_gli_esercizi_rischiosi():
+    from generator.config import INFORTUNI
+    from generator.db import get_db
+    from generator.planner import esclusi_per_infortuni
+
+    db = get_db()
+    for inf in INFORTUNI:
+        evitati = esclusi_per_infortuni([inf], db)
+        for giorni in (3, 4, 5):
+            for liv in ("novizio", "intermedio", "avanzato"):
+                p = genera_piano({**BASE, "giorni": giorni, "esperienza": liv, "infortuni": [inf]}, 8, seed=giorni)
+                presenti = _ids(p)
+                assert not presenti & evitati, (inf, presenti & evitati)
+                # anche le alternative "macchina occupata" rispettano l'infortunio
+                alt = {a["id"] for b in p["blocchi"] for s in b["sedute"] for e in s["esercizi"] for a in e["alternative"]}
+                assert not alt & evitati
+                assert p["parametri"]["infortuni"][0]["id"] == inf
+
+
+def test_lombare_esclude_carico_assiale_alto():
+    p = genera_piano({**BASE, "giorni": 4, "esperienza": "avanzato", "infortuni": ["lombare"]}, 4, seed=5)
+    for b in p["blocchi"]:
+        for s in b["sedute"]:
+            for e in s["esercizi"]:
+                assert e["esercizio"].get("carico_assiale_colonna", "basso") != "alto"
+
+
+def test_spalla_usa_landmine_al_posto_delle_spinte_sopra_la_testa():
+    trovati = set()
+    for seed in range(6):
+        p = genera_piano({**BASE, "giorni": 4, "esperienza": "intermedio", "infortuni": ["spalla"]}, 4, seed=seed)
+        trovati |= _ids(p)
+    assert "half_kneeling_landmine_press" in trovati
+    assert not trovati & {"barbell_overhead_press", "parallel_bar_dip", "shoulder_press_machine"}
+
+
+def test_infortuni_multipli_e_avviso_pattern():
+    p = genera_piano({**BASE, "giorni": 3, "esperienza": "intermedio", "infortuni": ["lombare", "spalla", "ginocchio", "polso"]}, 4, seed=2)
+    assert p["blocchi"][0]["sedute"]
+    assert any("infortun" in a.lower() for a in p["avvisi"])
+
+
+def test_infortunio_non_valido():
+    with pytest.raises(ProfileError):
+        genera_piano({**BASE, "infortuni": ["testa"]}, 4, seed=1)

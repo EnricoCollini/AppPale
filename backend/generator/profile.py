@@ -9,6 +9,8 @@ from .config import (
     MODELLI_PROGRESSIONE,
     OBIETTIVI,
     SPLIT,
+    FOCUS_SPORT,
+    INFORTUNI,
     SPORT,
     ZONE,
     ZONE_GRANDI,
@@ -28,6 +30,8 @@ DEFAULT = {
     "altezza_cm": 175,
     "peso_kg": 75,
     "sport": [],
+    "focus_sport": "bilanciato",
+    "infortuni": [],
     "giorni": 3,
     "durata_seduta_min": 60,
     "metodologia": "auto",
@@ -97,6 +101,18 @@ def normalizza_profilo(raw: dict | None) -> tuple[dict, list[str]]:
     if ignoti:
         errori.append(f"sport non riconosciuti: {ignoti}. Valori ammessi: {list(SPORT)}")
     p["sport"] = [s for s in dict.fromkeys(sport) if s in SPORT]
+    if p.get("focus_sport") in (None, ""):
+        p["focus_sport"] = "bilanciato"
+    if p["focus_sport"] not in FOCUS_SPORT:
+        errori.append(f"focus_sport: usa uno tra {list(FOCUS_SPORT)}")
+
+    infortuni = p.get("infortuni") or []
+    if isinstance(infortuni, str):
+        infortuni = [x.strip() for x in infortuni.split(",") if x.strip()]
+    ignoti = [x for x in infortuni if x not in INFORTUNI]
+    if ignoti:
+        errori.append(f"infortuni non riconosciuti: {ignoti}. Valori ammessi: {list(INFORTUNI)}")
+    p["infortuni"] = [x for x in dict.fromkeys(infortuni) if x in INFORTUNI]
 
     zone = p.get("zone_prioritarie") or []
     if isinstance(zone, str):

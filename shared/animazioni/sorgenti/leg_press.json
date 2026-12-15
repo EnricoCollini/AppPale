@@ -1,8 +1,7 @@
 {
  "id": "leg_press",
  "esercizi": [
-  "leg_press"
- ],
+  "leg_press", "single_leg_press"],
  "vista": "lato",
  "ancora": {
   "tipo": "anca",

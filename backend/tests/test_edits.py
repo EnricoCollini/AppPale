@@ -158,3 +158,16 @@ def test_settimana_inesistente(piano):
 
     with pytest.raises(EditError):
         modifica_prescrizione(piano, piano["blocchi"][0]["sedute"][0]["esercizi"][0]["slot_id"], serie=3, settimane=[99])
+
+
+def test_infortuni_sostituzione_e_aggiunta():
+    from generator import genera_piano
+    from generator.edits import EditError, aggiungi, sostituisci
+
+    p = genera_piano({"sesso": "M", "eta": 30, "giorni": 3, "esperienza": "intermedio", "infortuni": ["spalla"]}, 4, seed=4)
+    ex = next(x for x in tutti(p) if x["schema"] == "push_orizzontale")
+    with pytest.raises(EditError, match="infortunio"):
+        sostituisci(p, ex["slot_id"], "barbell_overhead_press", "scelta")
+    seduta = p["blocchi"][0]["sedute"][0]["seduta_id"]
+    p2 = aggiungi(p, seduta, "barbell_overhead_press")
+    assert any("sconsigliato" in a for a in p2["avvisi"])

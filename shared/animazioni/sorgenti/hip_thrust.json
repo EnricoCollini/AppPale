@@ -61,8 +61,7 @@
   {
    "id": "ponte_glutei",
    "esercizi": [
-    "glute_bridge"
-   ],
+    "glute_bridge", "single_leg_glute_bridge"],
    "keyframes": [
     {
      "pose": {

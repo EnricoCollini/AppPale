@@ -30,7 +30,7 @@ function graficoLinee(box, cfg) {
   box.classList.add("grafico");
   const W = Math.max(320, box.clientWidth || 640);
   const H = 260;
-  const m = { l: 64, r: 36, t: 12, b: 32 };
+  const m = { l: 88, r: 36, t: 12, b: 32 };
   const pw = W - m.l - m.r;
   const ph = H - m.t - m.b;
   const n = cfg.settimane.length;

@@ -640,8 +640,7 @@
   {
    "id": "face_pull",
    "esercizi": [
-    "face_pull"
-   ],
+    "face_pull", "cable_external_rotation"],
    "ancora": {
     "tipo": "caviglia",
     "xy": [

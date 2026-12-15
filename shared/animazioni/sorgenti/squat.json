@@ -39,8 +39,7 @@
    "esercizi": [
     "back_squat_high_bar",
     "back_squat_low_bar",
-    "smith_machine_squat"
-   ],
+    "smith_machine_squat", "barbell_box_squat"],
    "attrezzi": [
     {
      "tipo": "bilanciere",
@@ -157,8 +156,7 @@
   {
    "id": "squat_corpo_libero",
    "esercizi": [
-    "bodyweight_squat"
-   ],
+    "bodyweight_squat", "spanish_squat"],
    "keyframes": [
     {
      "pose": {

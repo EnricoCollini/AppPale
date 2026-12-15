@@ -27,7 +27,7 @@
    "keyframes": [
     {"pose": {"braccio": 30, "avambraccio": 172}, "passi": 8, "pausa": 2},
     {"pose": {"braccio": 178, "avambraccio": 178}, "passi": 8, "pausa": 2}]},
-  {"id": "lento_in_piedi_manubri", "esercizi": ["standing_dumbbell_shoulder_press"],
+  {"id": "lento_in_piedi_manubri", "esercizi": ["standing_dumbbell_shoulder_press", "half_kneeling_landmine_press"],
    "ancora": {"tipo": "caviglia", "xy": [30, 58]},
    "attrezzi": [{"tipo": "manubrio", "su": "mano"}, {"tipo": "manubrio", "su": "mano2"}],
    "keyframes": [

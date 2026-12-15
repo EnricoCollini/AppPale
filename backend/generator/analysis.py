@@ -28,8 +28,19 @@ def _target_sett(t: dict, blocco_idx: int, k: int) -> int:
     return min(start + t["inc"] * k, t["tetto"])
 
 
+NOMI_SCHEMI = {
+    "squat": "squat",
+    "hinge": "stacco/hinge",
+    "push_orizzontale": "spinta orizzontale",
+    "push_verticale": "spinta verticale",
+    "pull_orizzontale": "trazione orizzontale",
+    "pull_verticale": "trazione verticale",
+}
+
+
 def analizza(piano: dict) -> dict:
     target = piano["parametri"]["target_volume"]
+    infortuni = [i["nome"].split(" (")[0].lower() for i in piano["parametri"].get("infortuni", [])]
     gruppi = GRUPPI_PRINCIPALI + GRUPPI_INFO
     settimane_out = []
     avvisi: list[str] = []
@@ -146,7 +157,12 @@ def analizza(piano: dict) -> dict:
             controlli.append(f"Blocco {blocco['indice']}: trazioni ({pull}) meno delle spinte ({push}); consigliato almeno 1:1 [MET V5].")
         if hip and not 0.67 <= knee / hip <= 1.5:
             controlli.append(f"Blocco {blocco['indice']}: rapporto squat/hinge {knee}:{hip} fuori da 0,67-1,5 [MET V7].")
-        if mancanti:
+        if mancanti and infortuni:
+            controlli.append(
+                f"Blocco {blocco['indice']}: per gli infortuni indicati ({', '.join(infortuni)}) mancano gli schemi "
+                f"{', '.join(NOMI_SCHEMI.get(m, m) for m in mancanti)}: è voluto, li riprendi quando il fastidio è passato."
+            )
+        elif mancanti:
             controlli.append(f"Blocco {blocco['indice']}: schemi principali assenti: {', '.join(mancanti)} [MET V8].")
         per_blocco.append({"blocco": blocco["indice"], "fase": blocco["fase"], "rapporti": rapporti, "controlli": controlli})
         avvisi.extend(controlli)
