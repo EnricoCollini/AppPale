@@ -73,6 +73,7 @@ void main() {
     // card di fine seduta
     expect(find.text('SEDUTA FATTA!'), findsOneWidget);
     expect(find.text('★ SESSIONE COMPLETATA ★'), findsOneWidget);
+    expect(find.text('SALVA'), findsOneWidget);
     await tester.tap(find.text('FINE'));
     await tester.pumpAndSettle();
     expect(find.text('B'), findsOneWidget);

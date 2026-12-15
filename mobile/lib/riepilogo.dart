@@ -1,10 +1,12 @@
 // Fine seduta: card in stile arcade da scorrere e condividere (riepilogo,
 // muscoli allenati, tonnellate "equivalenti") e la seduta come testo.
+// Ogni card si può anche salvare nella galleria del telefono.
 
 import 'dart:ui' as ui;
 
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:gal/gal.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -32,18 +34,41 @@ class _PaginaRiepilogoState extends State<PaginaRiepilogo> {
 
   void _avviso(String t) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t)));
 
+  String get _nomeCard => 'paleapp-${['riepilogo', 'muscoli', 'tonnellate'][pagina]}-${s.data ?? oggiIso()}';
+
+  Future<Uint8List> _pngCard() async {
+    final boundary = chiavi[pagina].currentContext!.findRenderObject() as RenderRepaintBoundary;
+    final img = await boundary.toImage(pixelRatio: 3);
+    final png = await img.toByteData(format: ui.ImageByteFormat.png);
+    return png!.buffer.asUint8List();
+  }
+
   Future<void> _condividiCard() async {
     try {
-      final boundary = chiavi[pagina].currentContext!.findRenderObject() as RenderRepaintBoundary;
-      final img = await boundary.toImage(pixelRatio: 3);
-      final png = await img.toByteData(format: ui.ImageByteFormat.png);
-      final nome = 'paleapp-${['riepilogo', 'muscoli', 'tonnellate'][pagina]}-${s.data ?? oggiIso()}.png';
+      final nome = '$_nomeCard.png';
       await SharePlus.instance.share(ShareParams(
-        files: [XFile.fromData(png!.buffer.asUint8List(), mimeType: 'image/png', name: nome)],
+        files: [XFile.fromData(await _pngCard(), mimeType: 'image/png', name: nome)],
         fileNameOverrides: [nome],
       ));
     } catch (e) {
       _avviso('Condivisione non riuscita: $e');
+    }
+  }
+
+  /// Salva la card visibile nella galleria del telefono, album "PaleApp".
+  Future<void> _salvaCard() async {
+    try {
+      final png = await _pngCard();
+      if (!await Gal.hasPermission(toAlbum: true) && !await Gal.requestPermission(toAlbum: true)) {
+        _avviso('Serve il permesso per salvare nella galleria');
+        return;
+      }
+      await Gal.putImageBytes(png, album: 'PaleApp', name: _nomeCard);
+      _avviso('Card salvata nella galleria (album PaleApp)');
+    } on GalException catch (e) {
+      _avviso('Salvataggio non riuscito: ${e.type.message}');
+    } catch (e) {
+      _avviso('Salvataggio non riuscito: $e');
     }
   }
 
@@ -124,9 +149,11 @@ class _PaginaRiepilogoState extends State<PaginaRiepilogo> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
             child: Row(children: [
-              Expanded(child: OutlinedButton(onPressed: _testo, child: const Text('TESTO'))),
-              const SizedBox(width: 10),
-              Expanded(child: FilledButton(onPressed: _condividiCard, child: const Text('CONDIVIDI'))),
+              Expanded(child: OutlinedButton(onPressed: _testo, child: const _Etichetta('TESTO'))),
+              const SizedBox(width: 8),
+              Expanded(child: OutlinedButton(onPressed: _salvaCard, child: const _Etichetta('SALVA'))),
+              const SizedBox(width: 8),
+              Expanded(child: FilledButton(onPressed: _condividiCard, child: const _Etichetta('CONDIVIDI'))),
             ]),
           ),
           TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('FINE')),
@@ -435,4 +462,13 @@ class CorpoPixel extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant CorpoPixel old) => old.serie != serie;
+}
+
+/// Testo di un bottone che si rimpicciolisce invece di andare a capo.
+class _Etichetta extends StatelessWidget {
+  const _Etichetta(this.testo);
+  final String testo;
+  @override
+  Widget build(BuildContext context) =>
+      FittedBox(fit: BoxFit.scaleDown, child: Text(testo, maxLines: 1));
 }
