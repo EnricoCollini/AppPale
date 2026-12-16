@@ -179,6 +179,8 @@ TEMPLATES: dict[str, dict] = {
     "PUSH": {
         "nome": "Push",
         "area": {"upper"},
+        # nel giorno di spinta niente lavoro diretto di trazione [MET 6.2]
+        "escludi": {"dorsali", "spalle_posteriori", "bicipiti", "trapezio", "avambracci"},
         "slots": [
             _s("push_orizzontale", P, pref="piana"),
             _s("push_verticale", S),
@@ -191,6 +193,7 @@ TEMPLATES: dict[str, dict] = {
     "PULL": {
         "nome": "Pull",
         "area": {"upper"},
+        "escludi": {"pettorali", "spalle_anteriori", "tricipiti"},
         "slots": [
             _s("pull_verticale", P),
             _s("pull_orizzontale", S),

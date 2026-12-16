@@ -276,3 +276,28 @@ def test_tutti_gli_sport_e_focus_generano():
         for focus in ("potenziamento", "prevenzione", "bilanciato"):
             p = genera_piano({**BASE, "giorni": 3, "esperienza": "intermedio", "sport": [sport], "focus_sport": focus}, 4, seed=1)
             assert p["parametri"]["note_sport"] and p["blocchi"][0]["sedute"]
+
+
+def test_ppl_ogni_giorno_coerente():
+    """Push / Pull / Legs: nessun esercizio fuori posto (gambe nel Pull, curl nel Push, tricipiti nel Pull...)."""
+    trazione = {"dorsali", "spalle_posteriori", "bicipiti", "trapezio", "avambracci"}
+    spinta = {"pettorali", "spalle_anteriori", "tricipiti"}
+    gambe = {"quadricipiti", "glutei", "femorali", "polpacci", "adduttori"}
+    for giorni in (3, 6):
+        for zone in ([], ["braccia"], ["spalle"], ["polpacci"]):
+            p = genera_piano(
+                {"sesso": "M", "eta": 30, "altezza_cm": 178, "peso_kg": 75, "esperienza": "intermedio", "giorni": giorni,
+                 "metodologia": "push_pull_legs", "zone_prioritarie": zone, "sport": ["arrampicata"]},
+                8, seed=giorni,
+            )
+            for b in p["blocchi"]:
+                for s in b["sedute"]:
+                    tipo = s["nome"].split()[0]
+                    for ex in s["esercizi"]:
+                        e = ex["esercizio"]
+                        if tipo == "Push":
+                            assert not e["schema"].startswith("pull") and e.get("distretto") not in trazione | gambe, (s["nome"], e["nome"])
+                        elif tipo == "Pull":
+                            assert not e["schema"].startswith("push") and e.get("distretto") not in spinta | gambe, (s["nome"], e["nome"])
+                        elif tipo == "Legs":
+                            assert e["schema"] not in ("push_orizzontale", "push_verticale", "pull_orizzontale", "pull_verticale"), (s["nome"], e["nome"])

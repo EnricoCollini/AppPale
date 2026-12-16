@@ -278,6 +278,16 @@ def esclusi_per_infortuni(infortuni: list[str], db) -> set[str]:
     return out
 
 
+def ammesso(seduta: dict, distretto: str) -> bool:
+    """Il distretto è coerente col giorno? (niente gambe nel Pull, niente bicipiti nel Push...)"""
+    if distretto in seduta.get("escludi", ()):
+        return False
+    if distretto == "avambracci":
+        return "upper" in seduta["area"]
+    area = _area_gruppo(DISTRETTO_A_GRUPPO.get(distretto, distretto))
+    return area is None or area in seduta["area"]
+
+
 def _area_gruppo(g: str) -> str | None:
     if g in GRUPPI_SUPERIORI:
         return "upper"
@@ -366,6 +376,7 @@ class Generatore:
                     "template": tname,
                     "nome": t["nome"],
                     "area": set(t["area"]),
+                    "escludi": set(t.get("escludi", ())),
                     "focus": t.get("focus"),
                     "giorno": giorni[i],
                     "slots": slots,
@@ -407,11 +418,10 @@ class Generatore:
                         core[0]["chiave"] = (core[0]["chiave"] or "") + ":rot"
                         break
             else:
-                area = _area_gruppo(DISTRETTO_A_GRUPPO.get(distretto, distretto)) or ("upper" if distretto == "avambracci" else "lower")
-                cand = [s for s in sedute if area in s["area"] and not any(x.get("distretto") == distretto for x in s["slots"])]
+                cand = [s for s in sedute if ammesso(s, distretto) and not any(x.get("distretto") == distretto for x in s["slots"])]
                 if not cand:
                     # ogni seduta ha già quel distretto: il lavoro di prevenzione va comunque aggiunto
-                    cand = [s for s in sedute if area in s["area"] and len(s["slots"]) < ESERCIZI_MAX_SEDUTA[self.L]]
+                    cand = [s for s in sedute if ammesso(s, distretto) and len(s["slots"]) < ESERCIZI_MAX_SEDUTA[self.L]]
                 if cand:
                     s = min(cand, key=lambda s: len(s["slots"]))
                     sl = _nuovo_slot(schema, "isolamento", distretto, chiave=f"{s['template']}:sport-{distretto}")
@@ -427,15 +437,18 @@ class Generatore:
                 continue
             fmin = 3 if g == "polpacci" else 2
             fmin = max(fmin, math.ceil(self.target[g]["tetto"] / TETTO_PER_SEDUTA))
-            area = _area_gruppo(g)
-
             def ha_diretto(s):
                 return any(x.get("distretto") == distretto for x in s["slots"])
 
             presenti = sum(1 for s in sedute if ha_diretto(s))
-            cand = [s for s in sedute if not ha_diretto(s) and (area is None or area in s["area"])]
-            if len(cand) < fmin - presenti:
-                cand += [s for s in sedute if not ha_diretto(s) and s not in cand]
+            # solo nei giorni coerenti: con un PPL a 3 giorni i polpacci restano nel giorno gambe
+            cand = [s for s in sedute if not ha_diretto(s) and ammesso(s, distretto)]
+            if presenti + len(cand) < fmin and len(sedute) <= 3:
+                self.avvisi.append(
+                    f"Zona prioritaria {g.replace('_', ' ')}: con questo split ha lavoro diretto "
+                    f"{'1 volta' if presenti + len(cand) == 1 else f'{presenti + len(cand)} volte'} a settimana. "
+                    "Per allenarla più spesso scegli upper/lower o full body."
+                )
             cand.sort(key=lambda s: len(s["slots"]))
             for s in cand[: max(0, fmin - presenti)]:
                 s["slots"].append(_nuovo_slot("isolamento", "isolamento", distretto, chiave=f"{s['template']}:prio-{g}", prioritario=True))
@@ -572,7 +585,7 @@ class Generatore:
         _, per = volume_sedute(sedute)
         cand = []
         for i, s in enumerate(sedute):
-            if area and area not in s["area"]:
+            if not ammesso(s, distretto):
                 continue
             if len(s["slots"]) >= cap:
                 continue
@@ -711,8 +724,8 @@ class Generatore:
             t.pop("tetto_base", None)
         if alzati:
             self.avvisi.append(
-                f"Hai tempo per più lavoro: volume di partenza alzato di {alzati} serie a settimana per gruppo muscolare "
-                f"per riempire le sedute da {self.p['durata_seduta_min']} min (sempre sotto il massimo recuperabile)."
+                f"Hai tempo per più lavoro: volume di partenza alzato per riempire le sedute da {self.p['durata_seduta_min']} min "
+                "(entro il range ottimale per il tuo livello e sotto il massimo recuperabile)."
             )
 
     def controlla_durata(self, sedute):
