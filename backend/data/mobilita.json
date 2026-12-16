@@ -38,7 +38,8 @@
    "cue_tecnici": [
     "Intensità che permette di parlare",
     "Cadenza costante"
-   ]
+   ],
+   "descrizione": "Sella all'altezza dell'anca, così in basso il ginocchio resta appena piegato. Pedala a resistenza bassa con una cadenza regolare, busto rilassato e mani leggere sul manubrio."
   },
   {
    "id": "rowing_easy",
@@ -74,7 +75,8 @@
    "cue_tecnici": [
     "Sequenza gambe-busto-braccia",
     "Schiena neutra, ritmo basso"
-   ]
+   ],
+   "descrizione": "Piedi fissati sulla pedana. Spingi prima con le gambe, poi porta il busto un po' indietro e infine tira la maniglia al petto. Torna nell'ordine inverso: braccia, busto, gambe. Ritmo lento."
   },
   {
    "id": "treadmill_incline_walk",
@@ -111,7 +113,8 @@
    "cue_tecnici": [
     "Pendenza 5–10%, passo svelto",
     "Non tenersi ai corrimano"
-   ]
+   ],
+   "descrizione": "Imposta una pendenza del 5-10% e una velocità da camminata svelta. Cammina con il busto dritto e le braccia che oscillano, senza tenerti ai corrimano."
   },
   {
    "id": "jumping_jacks",
@@ -147,7 +150,8 @@
    "cue_tecnici": [
     "Atterra morbido sugli avampiedi",
     "Ritmo regolare"
-   ]
+   ],
+   "descrizione": "In piedi, piedi uniti e braccia lungo i fianchi. Con un piccolo salto apri le gambe e porta le braccia sopra la testa, poi torna alla posizione iniziale. Atterra morbido sugli avampiedi."
   },
   {
    "id": "high_knees",
@@ -175,7 +179,8 @@
    "cue_tecnici": [
     "Busto eretto, braccia attive",
     "Contatti brevi con il suolo"
-   ]
+   ],
+   "descrizione": "Corsa sul posto portando le ginocchia all'altezza dell'anca, un lato alla volta. Busto dritto, braccia che accompagnano il movimento, appoggi brevi e leggeri sugli avampiedi."
   },
   {
    "id": "ankle_wall_rock",
@@ -201,7 +206,8 @@
    "cue_tecnici": [
     "Porta il ginocchio verso il muro con il tallone a terra",
     "Il ginocchio va sopra il secondo dito"
-   ]
+   ],
+   "descrizione": "In ginocchio di fronte al muro con un piede avanti, a circa una mano di distanza. Tallone a terra, porta il ginocchio verso il muro sopra il secondo dito e torna indietro. Poi cambia gamba."
   },
   {
    "id": "banded_ankle_distraction",
@@ -227,7 +233,8 @@
    "cue_tecnici": [
     "Elastico basso sulla parte anteriore della caviglia, tirato indietro",
     "Ginocchio avanti oltre le punte"
-   ]
+   ],
+   "descrizione": "Elastico fissato in basso dietro di te e passato davanti alla caviglia. Piede avanti, tallone a terra: spingi il ginocchio in avanti oltre le punte e torna. Poi cambia gamba."
   },
   {
    "id": "ankle_circles",
@@ -255,7 +262,8 @@
    "cue_tecnici": [
     "Cerchi ampi e lenti in entrambe le direzioni",
     "Un piede alla volta"
-   ]
+   ],
+   "descrizione": "In piedi su una gamba, tieniti a un appoggio se serve. Solleva l'altro piede e disegna cerchi ampi e lenti con la punta, in un verso e poi nell'altro. Poi cambia piede."
   },
   {
    "id": "calf_stretch_wall",
@@ -281,7 +289,8 @@
    "cue_tecnici": [
     "Mani al muro, gamba dietro tesa e tallone a terra",
     "Poi piega il ginocchio per il soleo"
-   ]
+   ],
+   "descrizione": "Mani al muro, una gamba avanti piegata e l'altra dietro tesa con il tallone a terra. Spingi il bacino verso il muro finché senti allungare il polpaccio. Poi piega un po' il ginocchio dietro."
   },
   {
    "id": "worlds_greatest_stretch",
@@ -317,7 +326,8 @@
    "cue_tecnici": [
     "Affondo profondo, gomito verso il collo del piede",
     "Ruota il busto aprendo il braccio verso il soffitto"
-   ]
+   ],
+   "descrizione": "Fai un affondo lungo e appoggia le mani a terra. Porta il gomito del lato della gamba avanti verso il collo del piede, poi ruota il busto e apri quel braccio verso il soffitto. Poi cambia lato."
   },
   {
    "id": "hip_90_90",
@@ -345,7 +355,8 @@
    "cue_tecnici": [
     "Seduto con entrambe le ginocchia a 90°",
     "Passa da un lato all'altro con il busto alto"
-   ]
+   ],
+   "descrizione": "Seduto a terra con una gamba davanti e una di lato, entrambe le ginocchia piegate a 90°. Con il busto alto ruota le ginocchia dall'altra parte, senza aiutarti con le mani se riesci."
   },
   {
    "id": "leg_swings_front_back",
@@ -372,7 +383,8 @@
    "cue_tecnici": [
     "Tieniti a un appoggio, slancia la gamba rilassata",
     "Ampiezza che cresce gradualmente"
-   ]
+   ],
+   "descrizione": "Tieniti a un appoggio con una mano. Slancia la gamba esterna avanti e indietro, rilassata e quasi tesa. Aumenta l'ampiezza a poco a poco tenendo il busto fermo. Poi cambia gamba."
   },
   {
    "id": "leg_swings_lateral",
@@ -398,7 +410,8 @@
    "cue_tecnici": [
     "Di fronte al muro, slancia la gamba da un lato all'altro",
     "Bacino fermo e frontale"
-   ]
+   ],
+   "descrizione": "Di fronte al muro con le mani appoggiate. Slancia una gamba da un lato all'altro davanti al corpo, con il bacino fermo e rivolto al muro. Aumenta l'ampiezza a poco a poco."
   },
   {
    "id": "deep_squat_hold",
@@ -424,7 +437,8 @@
    "cue_tecnici": [
     "Kettlebell leggero al petto come contrappeso",
     "Gomiti che spingono le ginocchia in fuori"
-   ]
+   ],
+   "descrizione": "Kettlebell leggero al petto. Scendi in squat più in basso che puoi con i talloni a terra. Resta giù respirando e usa i gomiti per spingere le ginocchia in fuori."
   },
   {
    "id": "hip_flexor_stretch_half_kneeling",
@@ -451,7 +465,8 @@
    "cue_tecnici": [
     "Gluteo della gamba dietro contratto, bacino in retroversione",
     "Avanza il bacino di pochi centimetri"
-   ]
+   ],
+   "descrizione": "In ginocchio su una gamba, l'altra avanti con il piede a terra. Contrai il gluteo della gamba dietro, porta il bacino in dentro e spostalo avanti di pochi centimetri. Senti allungare davanti all'anca."
   },
   {
    "id": "pigeon_stretch",
@@ -478,7 +493,8 @@
    "cue_tecnici": [
     "Gamba anteriore piegata davanti, posteriore distesa",
     "Inclinati in avanti con il busto lungo"
-   ]
+   ],
+   "descrizione": "Una gamba piegata davanti a te a terra, l'altra distesa indietro. Bacino dritto: inclina il busto in avanti appoggiando avambracci o mani. Senti allungare il gluteo della gamba avanti."
   },
   {
    "id": "frog_stretch",
@@ -505,7 +521,8 @@
    "cue_tecnici": [
     "In quadrupedia con ginocchia larghe",
     "Spingi il bacino indietro lentamente"
-   ]
+   ],
+   "descrizione": "In quadrupedia sugli avambracci, apri le ginocchia più larghe che puoi con le caviglie in linea. Spingi lentamente il bacino indietro verso i talloni e torna. Senti allungare l'interno coscia."
   },
   {
    "id": "inchworm",
@@ -532,7 +549,8 @@
    "cue_tecnici": [
     "Piega l'anca, cammina con le mani fino al plank",
     "Torna camminando con i piedi verso le mani"
-   ]
+   ],
+   "descrizione": "In piedi, piegati e appoggia le mani a terra con le gambe quasi tese. Cammina con le mani in avanti fino al plank, poi cammina con i piedi verso le mani e risali."
   },
   {
    "id": "lateral_lunge_mobility",
@@ -558,7 +576,8 @@
    "cue_tecnici": [
     "Base larga, sposta il peso da un'anca all'altra",
     "Gamba tesa con la punta in alto"
-   ]
+   ],
+   "descrizione": "Piedi molto larghi. Piega un ginocchio e sposta il bacino da quel lato tenendo l'altra gamba tesa con la punta in alto. Poi passa dall'altra parte, piano e con il busto dritto."
   },
   {
    "id": "thoracic_open_book",
@@ -588,7 +607,8 @@
    "cue_tecnici": [
     "Sul fianco, ginocchia piegate a 90°",
     "Apri il braccio superiore seguendolo con lo sguardo"
-   ]
+   ],
+   "descrizione": "Sdraiato sul fianco con le ginocchia piegate a 90° e le braccia tese davanti. Apri il braccio di sopra verso l'altro lato seguendolo con lo sguardo, come un libro che si apre. Le ginocchia restano giù."
   },
   {
    "id": "cat_cow",
@@ -624,7 +644,8 @@
    "cue_tecnici": [
     "In quadrupedia alterna flessione ed estensione della colonna",
     "Movimento lento, vertebra per vertebra"
-   ]
+   ],
+   "descrizione": "In quadrupedia, mani sotto le spalle e ginocchia sotto le anche. Espira e incurva la schiena verso l'alto con il mento al petto, poi inspira e inarcala portando lo sguardo avanti. Movimento lento."
   },
   {
    "id": "thread_the_needle",
@@ -654,7 +675,8 @@
    "cue_tecnici": [
     "In quadrupedia, passa un braccio sotto il corpo e poi aprilo verso l'alto",
     "Bacino fermo sopra le ginocchia"
-   ]
+   ],
+   "descrizione": "In quadrupedia, passa un braccio sotto il corpo verso il lato opposto appoggiando la spalla, poi riportalo fuori e aprilo verso il soffitto ruotando il busto. Il bacino resta sopra le ginocchia."
   },
   {
    "id": "foam_roller_thoracic_extension",
@@ -681,7 +703,8 @@
    "cue_tecnici": [
     "Rullo sotto le scapole, mani dietro la testa",
     "Estendi sopra il rullo senza inarcare la zona lombare"
-   ]
+   ],
+   "descrizione": "Sdraiato con il rullo sotto le scapole, ginocchia piegate e mani dietro la testa. Lascia andare il busto indietro sopra il rullo, poi torna su. Sposta il rullo di poco e ripeti, senza scendere sulla zona lombare."
   },
   {
    "id": "band_pass_through",
@@ -710,7 +733,8 @@
    "cue_tecnici": [
     "Presa larga, porta l'elastico da davanti a dietro a braccia tese",
     "Stringi la presa man mano che migliori"
-   ]
+   ],
+   "descrizione": "In piedi, tieni l'elastico davanti con una presa larga. A braccia tese portalo sopra la testa e poi dietro la schiena, poi torna davanti. Se fa fatica allarga la presa."
   },
   {
    "id": "wall_slides",
@@ -736,7 +760,8 @@
    "cue_tecnici": [
     "Avambracci al muro, scivola verso l'alto",
     "Costole giù, scapole che ruotano"
-   ]
+   ],
+   "descrizione": "Avambracci appoggiati al muro all'altezza delle spalle. Fai scivolare le braccia verso l'alto lungo il muro tenendo le costole giù, poi torna. Senti lavorare le scapole."
   },
   {
    "id": "scapular_push_up",
@@ -762,7 +787,8 @@
    "cue_tecnici": [
     "In plank alto, braccia tese",
     "Avvicina e allontana le scapole senza piegare i gomiti"
-   ]
+   ],
+   "descrizione": "In plank sulle mani con le braccia tese. Senza piegare i gomiti, fai avvicinare le scapole lasciando scendere un po' il petto, poi spingi il pavimento allontanandole. Movimento piccolo."
   },
   {
    "id": "band_external_rotation",
@@ -790,7 +816,8 @@
    "cue_tecnici": [
     "Gomito al fianco a 90°, ruota l'avambraccio verso l'esterno",
     "Asciugamano tra gomito e busto"
-   ]
+   ],
+   "descrizione": "Elastico fissato di lato all'altezza della vita. Gomito al fianco piegato a 90°, magari con un asciugamano tra gomito e busto. Ruota l'avambraccio verso l'esterno e torna piano."
   },
   {
    "id": "arm_circles",
@@ -819,7 +846,8 @@
    "cue_tecnici": [
     "Cerchi da piccoli a grandi, in avanti e indietro",
     "Spalle lontane dalle orecchie"
-   ]
+   ],
+   "descrizione": "In piedi con le braccia aperte all'altezza delle spalle. Fai cerchi piccoli che diventano sempre più grandi, prima in avanti e poi indietro. Spalle lontane dalle orecchie."
   },
   {
    "id": "sleeper_stretch",
@@ -847,7 +875,8 @@
    "cue_tecnici": [
     "Sdraiato sul fianco, braccio a 90° davanti",
     "Spingi delicatamente l'avambraccio verso il pavimento"
-   ]
+   ],
+   "descrizione": "Sdraiato sul fianco, braccio di sotto davanti a 90° con il gomito piegato. Con l'altra mano spingi piano l'avambraccio verso il pavimento. Fermati appena senti allungare, senza dolore."
   },
   {
    "id": "doorway_pec_stretch",
@@ -873,7 +902,8 @@
    "cue_tecnici": [
     "Avambraccio sullo stipite a 90°",
     "Avanza con il busto finché senti allungare il petto"
-   ]
+   ],
+   "descrizione": "Avambraccio appoggiato allo stipite di una porta, gomito all'altezza della spalla. Fai un passo avanti e ruota un po' il busto dall'altra parte finché senti allungare il petto. Poi cambia lato."
   },
   {
    "id": "bench_lat_stretch",
@@ -900,7 +930,8 @@
    "cue_tecnici": [
     "In ginocchio, gomiti sulla panca",
     "Spingi il petto verso terra"
-   ]
+   ],
+   "descrizione": "In ginocchio davanti a una panca, gomiti appoggiati sopra e mani unite dietro la testa. Spingi il petto verso il pavimento e i fianchi indietro. Senti allungare i dorsali."
   },
   {
    "id": "wrist_mobility_quadruped",
@@ -927,7 +958,8 @@
    "cue_tecnici": [
     "Mani a terra in varie orientazioni",
     "Dondola avanti-indietro caricando gradualmente"
-   ]
+   ],
+   "descrizione": "In quadrupedia con le mani a terra. Dondola avanti e indietro caricando i polsi a poco a poco, poi gira le dita verso le ginocchia e di lato e ripeti. Senza dolore."
   },
   {
    "id": "neck_cars",
@@ -955,7 +987,8 @@
    "cue_tecnici": [
     "Cerchi lenti e ampi, senza forzare",
     "Spalle ferme"
-   ]
+   ],
+   "descrizione": "In piedi o seduto, spalle ferme. Porta il mento al petto, poi fai ruotare lentamente la testa in un cerchio ampio, prima in un verso e poi nell'altro. Senza forzare."
   },
   {
    "id": "band_monster_walk",
@@ -982,7 +1015,8 @@
    "cue_tecnici": [
     "Miniband alle caviglie, mezzo squat",
     "Passi in diagonale avanti e indietro"
-   ]
+   ],
+   "descrizione": "Miniband alle caviglie o sopra le ginocchia, piedi alla larghezza delle anche e mezzo squat. Fai passi laterali o in diagonale tenendo l'elastico sempre in tensione. Senti lavorare i glutei."
   },
   {
    "id": "glute_bridge_hold",
@@ -1009,7 +1043,8 @@
    "cue_tecnici": [
     "Bacino alto, glutei contratti al massimo",
     "Zona lombare neutra"
-   ]
+   ],
+   "descrizione": "Sdraiato sulla schiena, ginocchia piegate e piedi a terra. Spingi sui talloni e solleva il bacino finché il corpo è in linea dalle spalle alle ginocchia. Stringi i glutei e resta su."
   },
   {
    "id": "banded_good_morning",
@@ -1034,7 +1069,8 @@
    "cue_tecnici": [
     "Elastico sotto i piedi e dietro il collo",
     "Hinge d'anca con la schiena neutra"
-   ]
+   ],
+   "descrizione": "Elastico sotto i piedi e dietro il collo. Ginocchia appena piegate, porta il bacino indietro e inclina il busto in avanti con la schiena dritta. Torna su spingendo il bacino avanti."
   },
   {
    "id": "dead_bug_activation",
@@ -1065,7 +1101,8 @@
    "cue_tecnici": [
     "Espira a fondo mentre estendi braccio e gamba",
     "Zona lombare a terra"
-   ]
+   ],
+   "descrizione": "Sdraiato sulla schiena, braccia verso il soffitto e ginocchia piegate a 90° sopra le anche. Abbassa un braccio e la gamba opposta espirando, con la zona lombare a terra. Torna e cambia lato."
   },
   {
    "id": "foam_roll_quads",
@@ -1092,7 +1129,8 @@
    "cue_tecnici": [
     "Prono sul rullo, scorri dall'anca al ginocchio",
     "Fermati 10–20 s sui punti più sensibili"
-   ]
+   ],
+   "descrizione": "Sdraiato a pancia in giù sugli avambracci con il rullo sotto le cosce. Scorri lentamente dall'anca al ginocchio. Fermati 10-20 secondi dove senti più tensione."
   },
   {
    "id": "foam_roll_glutes",
@@ -1120,7 +1158,8 @@
    "cue_tecnici": [
     "Seduto sul rullo, caviglia sul ginocchio opposto",
     "Inclinati verso il gluteo della gamba incrociata"
-   ]
+   ],
+   "descrizione": "Seduto sul rullo con le mani a terra dietro. Appoggia una caviglia sul ginocchio opposto e inclinati verso il gluteo di quella gamba. Scorri piano avanti e indietro."
   },
   {
    "id": "foam_roll_lats",
@@ -1148,7 +1187,8 @@
    "cue_tecnici": [
     "Sul fianco, braccio teso sopra la testa",
     "Scorri dall'ascella a metà costato"
-   ]
+   ],
+   "descrizione": "Sdraiato sul fianco con il rullo sotto l'ascella e il braccio teso sopra la testa. Scorri dall'ascella fino a metà costato, ruotando un po' il busto per trovare i punti più tesi."
   },
   {
    "id": "foam_roll_calves",
@@ -1176,7 +1216,8 @@
    "cue_tecnici": [
     "Polpaccio sul rullo, l'altra gamba sopra per aumentare la pressione",
     "Ruota il piede dentro e fuori"
-   ]
+   ],
+   "descrizione": "Seduto con le mani a terra dietro e il rullo sotto i polpacci. Solleva il bacino e scorri dalla caviglia al ginocchio. Metti l'altra gamba sopra per premere di più."
   },
   {
    "id": "foam_roll_adductors",
@@ -1203,7 +1244,8 @@
    "cue_tecnici": [
     "Prono, coscia aperta di lato sopra il rullo",
     "Scorri dal ginocchio all'inguine"
-   ]
+   ],
+   "descrizione": "A pancia in giù sugli avambracci, porta una gamba piegata di lato con l'interno coscia sopra il rullo. Scorri dal ginocchio verso l'inguine e torna."
   },
   {
    "id": "supine_hamstring_stretch",
@@ -1229,7 +1271,8 @@
    "cue_tecnici": [
     "Supino, elastico sotto il piede, gamba tesa verso l'alto",
     "Zona lombare a terra"
-   ]
+   ],
+   "descrizione": "Sdraiato sulla schiena con un elastico sotto il piede. Porta la gamba tesa verso l'alto aiutandoti con l'elastico, con l'altra gamba e la zona lombare a terra. Senti allungare dietro la coscia."
   },
   {
    "id": "standing_quad_stretch",
@@ -1255,7 +1298,8 @@
    "cue_tecnici": [
     "Afferra la caviglia e porta il tallone al gluteo",
     "Ginocchia vicine, bacino in retroversione"
-   ]
+   ],
+   "descrizione": "In piedi su una gamba, tieniti a un appoggio se serve. Afferra la caviglia dell'altra gamba e porta il tallone verso il gluteo, con le ginocchia vicine e il bacino in dentro."
   },
   {
    "id": "childs_pose",
@@ -1291,7 +1335,8 @@
    "cue_tecnici": [
     "Glutei sui talloni, braccia distese avanti",
     "Respira lento verso la schiena"
-   ]
+   ],
+   "descrizione": "In ginocchio, siediti sui talloni e piegati in avanti allungando le braccia a terra davanti a te. Fronte verso il pavimento, respira lento e lascia rilassare la schiena."
   },
   {
    "id": "prone_press_up",
@@ -1317,7 +1362,8 @@
    "cue_tecnici": [
     "Prono, spingi con le mani sollevando il petto",
     "Bacino e glutei rilassati a terra"
-   ]
+   ],
+   "descrizione": "Sdraiato a pancia in giù con le mani sotto le spalle. Spingi con le braccia sollevando il petto, mentre bacino e gambe restano a terra e rilassati. Torna giù piano."
   }
  ]
 }

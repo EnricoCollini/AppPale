@@ -1,0 +1,2855 @@
+{
+ "vista": "lato",
+ "fps": 10,
+ "varianti": [
+  {
+   "id": "cyclette",
+   "esercizi": [
+    "cyclette_easy"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     27,
+     37
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 19.9,
+      "tibia": 16.1,
+      "piede": 100,
+      "coscia2": 83.7,
+      "tibia2": -19.1,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 30.0,
+      "tibia": 26.2,
+      "piede": 100,
+      "coscia2": 66.2,
+      "tibia2": -37.0,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 50.4,
+      "tibia": 23.3,
+      "piede": 100,
+      "coscia2": 44.7,
+      "tibia2": -32.4,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 78.3,
+      "tibia": 2.4,
+      "piede": 100,
+      "coscia2": 24.0,
+      "tibia2": -5.4,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 83.7,
+      "tibia": -19.1,
+      "piede": 100,
+      "coscia2": 19.9,
+      "tibia2": 16.1,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 66.2,
+      "tibia": -37.0,
+      "piede": 100,
+      "coscia2": 30.0,
+      "tibia2": 26.2,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 44.7,
+      "tibia": -32.4,
+      "piede": 100,
+      "coscia2": 50.4,
+      "tibia2": 23.3,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 75,
+      "avambraccio": 60,
+      "coscia": 24.0,
+      "tibia": -5.4,
+      "piede": 100,
+      "coscia2": 78.3,
+      "tibia2": 2.4,
+      "piede2": 100
+     },
+     "passi": 2,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      22,
+      38
+     ],
+     "a": [
+      30,
+      38
+     ],
+     "colore": "imbottitura",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      27,
+      39
+     ],
+     "a": [
+      33,
+      51
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      33,
+      51
+     ],
+     "a": [
+      44,
+      33
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      42,
+      32
+     ],
+     "a": [
+      46,
+      32
+     ],
+     "colore": "metallo2",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      22,
+      59
+     ],
+     "a": [
+      48,
+      59
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      33,
+      51
+     ],
+     "a": [
+      33,
+      59
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    }
+   ],
+   "fps": 8
+  },
+  {
+   "id": "vogatore",
+   "esercizi": [
+    "rowing_easy"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     47
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 160,
+      "braccio": 100,
+      "avambraccio": 100,
+      "coscia": 113.8,
+      "tibia": 32.0,
+      "piede": 160,
+      "dx": 4
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 175,
+      "braccio": 95,
+      "avambraccio": 95,
+      "coscia": 90.8,
+      "tibia": 62.7,
+      "piede": 160,
+      "dx": 0
+     },
+     "passi": 4,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 200,
+      "braccio": 20,
+      "avambraccio": 90,
+      "coscia": 90.8,
+      "tibia": 62.7,
+      "piede": 160,
+      "dx": 0
+     },
+     "passi": 5,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 200,
+      "braccio": -45,
+      "avambraccio": 85,
+      "coscia": 90.8,
+      "tibia": 62.7,
+      "piede": 160,
+      "dx": 0
+     },
+     "passi": 4,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 195,
+      "braccio": 60,
+      "avambraccio": 90,
+      "coscia": 90.8,
+      "tibia": 62.7,
+      "piede": 160,
+      "dx": 0
+     },
+     "passi": 5,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      6,
+      52
+     ],
+     "a": [
+      56,
+      52
+     ],
+     "colore": "telaio",
+     "spessore": 2,
+     "gambe": true
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      -3,
+      1,
+      3,
+      3
+     ],
+     "colore": "imbottitura",
+     "su": "anca"
+    },
+    {
+     "tipo": "rett",
+     "xy": [
+      48,
+      44,
+      50,
+      52
+     ],
+     "colore": "metallo2"
+    },
+    {
+     "tipo": "disco",
+     "su": "mano",
+     "raggio": 1.5,
+     "colore": "metallo2",
+     "davanti": true
+    },
+    {
+     "tipo": "disco",
+     "off": [
+      56,
+      46
+     ],
+     "raggio": 4,
+     "colore": "disco"
+    }
+   ]
+  },
+  {
+   "id": "camminata_tapis",
+   "esercizi": [
+    "treadmill_incline_walk"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     38
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 176,
+      "braccio": 18,
+      "avambraccio": 53,
+      "braccio2": -18,
+      "avambraccio2": 17,
+      "coscia": 22,
+      "tibia": 5,
+      "piede": 95,
+      "coscia2": -18,
+      "tibia2": -30,
+      "piede2": 70,
+      "dy": 0
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 176,
+      "braccio": 0,
+      "avambraccio": 35,
+      "braccio2": 0,
+      "avambraccio2": 35,
+      "coscia": 0,
+      "tibia": 0,
+      "piede": 90,
+      "coscia2": 5,
+      "tibia2": -40,
+      "piede2": 60,
+      "dy": -1
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 176,
+      "braccio": -18,
+      "avambraccio": 17,
+      "braccio2": 18,
+      "avambraccio2": 53,
+      "coscia": -18,
+      "tibia": -30,
+      "piede": 70,
+      "coscia2": 22,
+      "tibia2": 5,
+      "piede2": 95,
+      "dy": 0
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 176,
+      "braccio": 0,
+      "avambraccio": 35,
+      "braccio2": 0,
+      "avambraccio2": 35,
+      "coscia": 5,
+      "tibia": -40,
+      "piede": 60,
+      "coscia2": 0,
+      "tibia2": 0,
+      "piede2": 90,
+      "dy": -1
+     },
+     "passi": 5,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      8,
+      58
+     ],
+     "a": [
+      52,
+      56
+     ],
+     "colore": "disco",
+     "spessore": 3
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      52,
+      56
+     ],
+     "a": [
+      52,
+      30
+     ],
+     "colore": "telaio",
+     "spessore": 2
+    },
+    {
+     "tipo": "segmento",
+     "da": [
+      50,
+      30
+     ],
+     "a": [
+      55,
+      28
+     ],
+     "colore": "metallo2",
+     "spessore": 3
+    }
+   ]
+  },
+  {
+   "id": "jumping_jack",
+   "esercizi": [
+    "jumping_jacks"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     40
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 8,
+      "avambraccio": 8,
+      "coscia": 3,
+      "tibia": 3
+     },
+     "passi": 4,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 168,
+      "avambraccio": 172,
+      "coscia": 18,
+      "tibia": 16,
+      "dy": -3
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 168,
+      "avambraccio": 172,
+      "coscia": 18,
+      "tibia": 16
+     },
+     "passi": 4,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 8,
+      "avambraccio": 8,
+      "coscia": 3,
+      "tibia": 3,
+      "dy": -3
+     },
+     "passi": 3,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "skip",
+   "esercizi": [
+    "high_knees"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     38
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 178,
+      "braccio": -40,
+      "avambraccio": 50,
+      "braccio2": 50,
+      "avambraccio2": 150,
+      "coscia": 95,
+      "tibia": 5,
+      "piede": 110,
+      "coscia2": 0,
+      "tibia2": 0,
+      "dy": -2
+     },
+     "passi": 4,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 178,
+      "braccio": 0,
+      "avambraccio": 80,
+      "braccio2": 0,
+      "avambraccio2": 80,
+      "coscia": 10,
+      "tibia": -10,
+      "coscia2": 10,
+      "tibia2": -10,
+      "dy": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 178,
+      "braccio2": -40,
+      "avambraccio2": 50,
+      "braccio": 50,
+      "avambraccio": 150,
+      "coscia2": 95,
+      "tibia2": 5,
+      "piede2": 110,
+      "coscia": 0,
+      "tibia": 0,
+      "dy": -2
+     },
+     "passi": 4,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 178,
+      "braccio": 0,
+      "avambraccio": 80,
+      "braccio2": 0,
+      "avambraccio2": 80,
+      "coscia": 10,
+      "tibia": -10,
+      "coscia2": 10,
+      "tibia2": -10,
+      "dy": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "mobilita_caviglia_muro",
+   "esercizi": [
+    "ankle_wall_rock"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     38,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 172,
+      "coscia": 85.0,
+      "tibia": -5,
+      "piede": 90,
+      "coscia2": -27.3,
+      "tibia2": -90,
+      "piede2": -150,
+      "braccio": 75,
+      "avambraccio": 85
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 165,
+      "coscia": 85.0,
+      "tibia": -35,
+      "piede": 90,
+      "coscia2": -33.0,
+      "tibia2": -90,
+      "piede2": -150,
+      "braccio": 80,
+      "avambraccio": 80
+     },
+     "passi": 8,
+     "pausa": 3
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      49,
+      6,
+      53,
+      59
+     ],
+     "colore": "telaio"
+    }
+   ]
+  },
+  {
+   "id": "mobilita_caviglia_elastico",
+   "esercizi": [
+    "banded_ankle_distraction"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     38,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 172,
+      "coscia": 85.0,
+      "tibia": -5,
+      "piede": 90,
+      "coscia2": -27.3,
+      "tibia2": -90,
+      "piede2": -150,
+      "braccio": 40,
+      "avambraccio": 70
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 165,
+      "coscia": 85.0,
+      "tibia": -35,
+      "piede": 90,
+      "coscia2": -33.0,
+      "tibia2": -90,
+      "piede2": -150,
+      "braccio": 50,
+      "avambraccio": 70
+     },
+     "passi": 8,
+     "pausa": 3
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      4,
+      40,
+      7,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      7,
+      55
+     ],
+     "su": "caviglia",
+     "colore": [
+      79,
+      216,
+      232
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circonduzioni_caviglia",
+   "esercizi": [
+    "ankle_circles"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": -35,
+      "avambraccio": 50,
+      "coscia": 70,
+      "tibia": 20,
+      "piede": 40,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": -35,
+      "avambraccio": 50,
+      "coscia": 70,
+      "tibia": 20,
+      "piede": 95,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": -35,
+      "avambraccio": 50,
+      "coscia": 70,
+      "tibia": 20,
+      "piede": 150,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": -35,
+      "avambraccio": 50,
+      "coscia": 70,
+      "tibia": 20,
+      "piede": 95,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 3,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "allungamento_polpaccio_muro",
+   "esercizi": [
+    "calf_stretch_wall"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     22,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 95,
+      "avambraccio": 90,
+      "coscia": -28,
+      "tibia": -28,
+      "piede": 90,
+      "coscia2": 30,
+      "tibia2": -5
+     },
+     "passi": 10,
+     "pausa": 4
+    },
+    {
+     "pose": {
+      "busto": 145,
+      "braccio": 98,
+      "avambraccio": 95,
+      "coscia": -30,
+      "tibia": -30,
+      "piede": 90,
+      "coscia2": 40,
+      "tibia2": -15
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      49,
+      6,
+      53,
+      59
+     ],
+     "colore": "telaio"
+    }
+   ]
+  },
+  {
+   "id": "worlds_greatest_stretch",
+   "esercizi": [
+    "worlds_greatest_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     42,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 120,
+      "braccio": 0,
+      "avambraccio": 5,
+      "braccio2": 0,
+      "avambraccio2": 5,
+      "coscia": 85,
+      "tibia": 0,
+      "coscia2": -55,
+      "tibia2": -62,
+      "piede2": 20
+     },
+     "passi": 7,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 112,
+      "braccio": 40,
+      "avambraccio": -40,
+      "braccio2": 0,
+      "avambraccio2": 5,
+      "coscia": 88,
+      "tibia": 0,
+      "coscia2": -55,
+      "tibia2": -62,
+      "piede2": 20,
+      "dy": 2
+     },
+     "passi": 7,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 125,
+      "braccio": 175,
+      "avambraccio": 180,
+      "braccio2": 0,
+      "avambraccio2": 5,
+      "coscia": 85,
+      "tibia": 0,
+      "coscia2": -55,
+      "tibia2": -62,
+      "piede2": 20
+     },
+     "passi": 8,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "hip_90_90",
+   "esercizi": [
+    "hip_90_90"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     52
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 176,
+      "braccio": 20,
+      "avambraccio": 30,
+      "braccio2": -20,
+      "avambraccio2": -30,
+      "coscia": 82,
+      "tibia": 0,
+      "piede": 90,
+      "coscia2": 72,
+      "tibia2": -90,
+      "piede2": -90
+     },
+     "passi": 10,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 184,
+      "braccio": 20,
+      "avambraccio": 30,
+      "braccio2": -20,
+      "avambraccio2": -30,
+      "coscia": -72,
+      "tibia": 90,
+      "piede": 90,
+      "coscia2": -82,
+      "tibia2": 0,
+      "piede2": -90
+     },
+     "passi": 10,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "slanci_avanti_dietro",
+   "esercizi": [
+    "leg_swings_front_back"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     28,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 60,
+      "avambraccio": 80,
+      "braccio2": 70,
+      "avambraccio2": 85,
+      "coscia": 70,
+      "tibia": 60,
+      "piede": 140,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 7,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 60,
+      "avambraccio": 80,
+      "braccio2": 70,
+      "avambraccio2": 85,
+      "coscia": -40,
+      "tibia": -45,
+      "piede": 40,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 7,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      52,
+      20,
+      56,
+      59
+     ],
+     "colore": "telaio"
+    }
+   ]
+  },
+  {
+   "id": "slanci_laterali",
+   "esercizi": [
+    "leg_swings_lateral"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 15,
+      "avambraccio": 160,
+      "coscia": 40,
+      "tibia": 40,
+      "coscia2": 0,
+      "tibia2": 0,
+      "piede2": 270
+     },
+     "passi": 7,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 15,
+      "avambraccio": 160,
+      "coscia": -30,
+      "tibia": -30,
+      "coscia2": 0,
+      "tibia2": 0,
+      "piede2": 270
+     },
+     "passi": 7,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "squat_profondo_tenuta",
+   "esercizi": [
+    "deep_squat_hold"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     30,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 158,
+      "braccio": 25,
+      "avambraccio": 120,
+      "coscia": 98,
+      "tibia": -45
+     },
+     "passi": 10,
+     "pausa": 4
+    },
+    {
+     "pose": {
+      "busto": 162,
+      "braccio": 30,
+      "avambraccio": 125,
+      "coscia": 100,
+      "tibia": -48
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "kettlebell",
+     "su": "mano"
+    }
+   ],
+   "braccia_solidali": true
+  },
+  {
+   "id": "allungamento_flessori_anca",
+   "esercizi": [
+    "hip_flexor_stretch_half_kneeling"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     24,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 182.0,
+      "braccio": -30,
+      "avambraccio": 60,
+      "coscia": -8,
+      "tibia": -90,
+      "piede": -170,
+      "coscia2": 82,
+      "tibia2": 2,
+      "piede2": 90,
+      "dx": 0.0
+     },
+     "passi": 10,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 176.7,
+      "braccio": -30,
+      "avambraccio": 60,
+      "coscia": -24,
+      "tibia": -90,
+      "piede": -170,
+      "coscia2": 82,
+      "tibia2": -14,
+      "piede2": 90,
+      "dx": 4.0
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ]
+  },
+  {
+   "id": "piccione",
+   "esercizi": [
+    "pigeon_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     28,
+     53
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 165,
+      "braccio": 5,
+      "avambraccio": 10,
+      "coscia": 70,
+      "tibia": -95,
+      "piede": -90,
+      "coscia2": -84,
+      "tibia2": -88,
+      "piede2": -10
+     },
+     "passi": 10,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 115,
+      "braccio": 60,
+      "avambraccio": 90,
+      "coscia": 70,
+      "tibia": -95,
+      "piede": -90,
+      "coscia2": -84,
+      "tibia2": -88,
+      "piede2": -10
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ]
+  },
+  {
+   "id": "allungamento_rana",
+   "esercizi": [
+    "frog_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     24,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 95,
+      "braccio": 0,
+      "avambraccio": 90,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 102,
+      "braccio": 25,
+      "avambraccio": 90,
+      "coscia": 40,
+      "tibia": -90,
+      "piede": 0
+     },
+     "passi": 10,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "inchworm",
+   "esercizi": [
+    "inchworm"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     16,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 58,
+      "braccio": 25,
+      "avambraccio": 25,
+      "coscia": 8,
+      "tibia": -5
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 60,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": -30,
+      "tibia": -30,
+      "piede": 50
+     },
+     "passi": 6,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 104,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": -72,
+      "tibia": -72,
+      "piede": 15
+     },
+     "passi": 8,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 58,
+      "braccio": 25,
+      "avambraccio": 25,
+      "coscia": 8,
+      "tibia": -5
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "affondo_laterale",
+   "esercizi": [
+    "lateral_lunge_mobility"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     46
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 35,
+      "avambraccio": -45,
+      "braccio2": -35,
+      "avambraccio2": 45,
+      "coscia": 41.7,
+      "tibia": -12.7,
+      "coscia2": -51.2,
+      "tibia2": -47.4,
+      "dx": 7,
+      "dy": -3.5
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "braccio": 35,
+      "avambraccio": -45,
+      "braccio2": -35,
+      "avambraccio2": 45,
+      "coscia": 67.8,
+      "tibia": 17.3,
+      "coscia2": -67.8,
+      "tibia2": -17.3,
+      "dx": 0,
+      "dy": 0.0
+     },
+     "passi": 6,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 35,
+      "avambraccio": -45,
+      "braccio2": -35,
+      "avambraccio2": 45,
+      "coscia": 51.2,
+      "tibia": 47.4,
+      "coscia2": -41.7,
+      "tibia2": 12.7,
+      "dx": -7,
+      "dy": -3.5
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "braccio": 35,
+      "avambraccio": -45,
+      "braccio2": -35,
+      "avambraccio2": 45,
+      "coscia": 67.8,
+      "tibia": 17.3,
+      "coscia2": -67.8,
+      "tibia2": -17.3,
+      "dx": 0,
+      "dy": 0.0
+     },
+     "passi": 6,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "open_book",
+   "esercizi": [
+    "thoracic_open_book"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     36,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 175,
+      "avambraccio": 175,
+      "braccio2": 178,
+      "avambraccio2": 178,
+      "coscia": 175,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 8,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 260,
+      "avambraccio": 265,
+      "braccio2": 178,
+      "avambraccio2": 178,
+      "coscia": 175,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 10,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "gatto_mucca",
+   "esercizi": [
+    "cat_cow"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     22,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 84,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0,
+      "spalle": 0,
+      "dy": -1
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 97,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0,
+      "dy": 1
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "thread_the_needle",
+   "esercizi": [
+    "thread_the_needle"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     22,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 98,
+      "braccio": -60,
+      "avambraccio": -80,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0,
+      "dy": 2
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 88,
+      "braccio": 175,
+      "avambraccio": 178,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "estensioni_toraciche_rullo",
+   "esercizi": [
+    "foam_roller_thoracic_extension"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     38,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -110,
+      "braccio": 150,
+      "avambraccio": -110,
+      "coscia": 150,
+      "tibia": 25,
+      "piede": 110
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -95,
+      "braccio": 150,
+      "avambraccio": -110,
+      "coscia": 148,
+      "tibia": 25,
+      "piede": 110
+     },
+     "passi": 9,
+     "pausa": 3
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      26,
+      54
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ],
+   "braccia_solidali": true
+  },
+  {
+   "id": "pass_through_elastico",
+   "esercizi": [
+    "band_pass_through"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 25,
+      "avambraccio": 25
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 175,
+      "avambraccio": 178
+     },
+     "passi": 8,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": -140,
+      "avambraccio": -135
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 175,
+      "avambraccio": 178
+     },
+     "passi": 8,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "su": "mano",
+     "raggio": 1.8,
+     "colore": [
+      79,
+      216,
+      232
+     ],
+     "davanti": true
+    }
+   ]
+  },
+  {
+   "id": "wall_slide",
+   "esercizi": [
+    "wall_slides"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 95,
+      "avambraccio": 178,
+      "dx": 0
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 150,
+      "avambraccio": 178,
+      "dx": 3
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      42,
+      6,
+      46,
+      59
+     ],
+     "colore": "telaio"
+    }
+   ]
+  },
+  {
+   "id": "push_up_scapolari",
+   "esercizi": [
+    "scapular_push_up"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     12,
+     57
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 106,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": -74,
+      "tibia": -74,
+      "piede": 12,
+      "spalle": 0
+     },
+     "passi": 7,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 104,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": -73,
+      "tibia": -73,
+      "piede": 12,
+      "spalle": -2,
+      "dy": 1
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "extrarotazioni_elastico",
+   "esercizi": [
+    "band_external_rotation"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     36,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 2,
+      "avambraccio": -75,
+      "braccio2": -20,
+      "avambraccio2": 50,
+      "coscia": 4
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 2,
+      "avambraccio": 70,
+      "braccio2": -20,
+      "avambraccio2": 50,
+      "coscia": 4
+     },
+     "passi": 8,
+     "pausa": 2
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      2,
+      20,
+      5,
+      59
+     ],
+     "colore": "telaio"
+    },
+    {
+     "tipo": "cavo",
+     "da": [
+      5,
+      42
+     ],
+     "su": "mano",
+     "colore": [
+      79,
+      216,
+      232
+     ]
+    }
+   ]
+  },
+  {
+   "id": "circonduzioni_braccia",
+   "esercizi": [
+    "arm_circles"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     36,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 80,
+      "avambraccio": 80,
+      "coscia": 4
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 90,
+      "avambraccio": 90,
+      "coscia": 4
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 100,
+      "avambraccio": 100,
+      "coscia": 4
+     },
+     "passi": 3,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "braccio": 90,
+      "avambraccio": 90,
+      "coscia": 4
+     },
+     "passi": 3,
+     "pausa": 0
+    }
+   ],
+   "fps": 12
+  },
+  {
+   "id": "sleeper_stretch",
+   "esercizi": [
+    "sleeper_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     36,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 180,
+      "avambraccio": 180,
+      "braccio2": 165,
+      "avambraccio2": 115,
+      "coscia": 95,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 180,
+      "avambraccio": 125,
+      "braccio2": 150,
+      "avambraccio2": 95,
+      "coscia": 95,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ]
+  },
+  {
+   "id": "allungamento_pettorale_porta",
+   "esercizi": [
+    "doorway_pec_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": -90,
+      "avambraccio": 180,
+      "coscia": 15,
+      "tibia": 0,
+      "coscia2": -5,
+      "tibia2": -5,
+      "dx": 0
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 168,
+      "braccio": -100,
+      "avambraccio": 175,
+      "coscia": 22,
+      "tibia": -10,
+      "coscia2": -10,
+      "tibia2": -10,
+      "dx": 3
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "rett",
+     "xy": [
+      20,
+      6,
+      23,
+      59
+     ],
+     "colore": "legno"
+    }
+   ]
+  },
+  {
+   "id": "allungamento_dorsali_panca",
+   "esercizi": [
+    "bench_lat_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     16,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 115,
+      "braccio": 100,
+      "avambraccio": 170,
+      "coscia": 20,
+      "tibia": -90,
+      "piede": 0
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": 98,
+      "braccio": 95,
+      "avambraccio": 165,
+      "coscia": 30,
+      "tibia": -90,
+      "piede": 0
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "panca",
+     "x": [
+      38,
+      60
+     ],
+     "y": 44
+    }
+   ]
+  },
+  {
+   "id": "mobilita_polsi",
+   "esercizi": [
+    "wrist_mobility_quadruped"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     22,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 92,
+      "braccio": -12,
+      "avambraccio": -12,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0,
+      "dx": -2
+     },
+     "passi": 8,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 88,
+      "braccio": 15,
+      "avambraccio": 15,
+      "coscia": 0,
+      "tibia": -90,
+      "piede": 0,
+      "dx": 2
+     },
+     "passi": 8,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "circonduzioni_collo",
+   "esercizi": [
+    "neck_cars"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     36,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 25,
+      "avambraccio": -45,
+      "braccio2": -25,
+      "avambraccio2": 45,
+      "coscia": 4,
+      "tibia": 4,
+      "coscia2": -4,
+      "tibia2": -4,
+      "piede2": 270
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 175,
+      "braccio": 25,
+      "avambraccio": -45,
+      "braccio2": -25,
+      "avambraccio2": 45,
+      "coscia": 4,
+      "tibia": 4,
+      "coscia2": -4,
+      "tibia2": -4,
+      "piede2": 270
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 25,
+      "avambraccio": -45,
+      "braccio2": -25,
+      "avambraccio2": 45,
+      "coscia": 4,
+      "tibia": 4,
+      "coscia2": -4,
+      "tibia2": -4,
+      "piede2": 270
+     },
+     "passi": 5,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 185,
+      "braccio": 25,
+      "avambraccio": -45,
+      "braccio2": -25,
+      "avambraccio2": 45,
+      "coscia": 4,
+      "tibia": 4,
+      "coscia2": -4,
+      "tibia2": -4,
+      "piede2": 270
+     },
+     "passi": 5,
+     "pausa": 0
+    }
+   ]
+  },
+  {
+   "id": "monster_walk",
+   "esercizi": [
+    "band_monster_walk"
+   ],
+   "vista": "fronte",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     32,
+     42
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": 30,
+      "avambraccio": -40,
+      "coscia": 38.7,
+      "tibia": -4.0,
+      "coscia2": -38.7,
+      "tibia2": 4.0,
+      "dx": 0
+     },
+     "passi": 6,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "braccio": 30,
+      "avambraccio": -40,
+      "coscia": 38.0,
+      "tibia": 8.0,
+      "coscia2": -38.0,
+      "tibia2": -8.0,
+      "dx": 3
+     },
+     "passi": 6,
+     "pausa": 1
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "asta",
+     "da": "caviglia2",
+     "a": "caviglia",
+     "colore": [
+      79,
+      216,
+      232
+     ],
+     "sporgenza": 0,
+     "dischi": false
+    }
+   ]
+  },
+  {
+   "id": "ponte_glutei_tenuta",
+   "esercizi": [
+    "glute_bridge_hold"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     42,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -95,
+      "braccio": 85,
+      "avambraccio": 92,
+      "coscia": 130,
+      "tibia": 15
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": -107,
+      "braccio": 85,
+      "avambraccio": 92,
+      "coscia": 106,
+      "tibia": 15
+     },
+     "passi": 7,
+     "pausa": 8
+    }
+   ]
+  },
+  {
+   "id": "good_morning_elastico",
+   "esercizi": [
+    "banded_good_morning"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     30,
+     58
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": -150,
+      "avambraccio": 150,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 100,
+      "braccio": -150,
+      "avambraccio": 150,
+      "coscia": -8,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 1
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "cavo",
+     "da": [
+      30,
+      59
+     ],
+     "su": "spalla",
+     "colore": [
+      79,
+      216,
+      232
+     ]
+    }
+   ],
+   "braccia_solidali": true
+  },
+  {
+   "id": "dead_bug_attivazione",
+   "esercizi": [
+    "dead_bug_activation"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     34,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 180,
+      "avambraccio": 180,
+      "coscia": 180,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 7,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": -100,
+      "avambraccio": -100,
+      "braccio2": 180,
+      "avambraccio2": 180,
+      "coscia": 180,
+      "tibia": 90,
+      "coscia2": 100,
+      "tibia2": 100,
+      "piede2": 180
+     },
+     "passi": 9,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 180,
+      "avambraccio": 180,
+      "coscia": 180,
+      "tibia": 90,
+      "piede": 180
+     },
+     "passi": 7,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 180,
+      "avambraccio": 180,
+      "braccio2": -100,
+      "avambraccio2": -100,
+      "coscia": 100,
+      "tibia": 100,
+      "piede": 180,
+      "coscia2": 180,
+      "tibia2": 90,
+      "piede2": 180
+     },
+     "passi": 9,
+     "pausa": 2
+    }
+   ]
+  },
+  {
+   "id": "foam_roller_quadricipiti",
+   "esercizi": [
+    "foam_roll_quads"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     50
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 96,
+      "braccio": 0,
+      "avambraccio": 90,
+      "coscia": -88,
+      "tibia": -92,
+      "piede": -10,
+      "dx": 3
+     },
+     "passi": 10,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 96,
+      "braccio": 0,
+      "avambraccio": 90,
+      "coscia": -88,
+      "tibia": -92,
+      "piede": -10,
+      "dx": -4
+     },
+     "passi": 10,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      27,
+      55
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foam_roller_glutei",
+   "esercizi": [
+    "foam_roll_glutes"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     28,
+     49
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -160,
+      "braccio": -20,
+      "avambraccio": -15,
+      "coscia": 100,
+      "tibia": 60,
+      "piede": 150,
+      "coscia2": 130,
+      "tibia2": 0,
+      "piede2": 90,
+      "dx": 2
+     },
+     "passi": 9,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": -160,
+      "braccio": -20,
+      "avambraccio": -15,
+      "coscia": 100,
+      "tibia": 60,
+      "piede": 150,
+      "coscia2": 120,
+      "tibia2": 5,
+      "piede2": 90,
+      "dx": -2
+     },
+     "passi": 9,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      28,
+      55
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foam_roller_dorsali",
+   "esercizi": [
+    "foam_roll_lats"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     28,
+     53
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 95,
+      "braccio": 92,
+      "avambraccio": 92,
+      "braccio2": 20,
+      "avambraccio2": 60,
+      "coscia": -85,
+      "tibia": -85,
+      "piede": 0,
+      "dx": 2
+     },
+     "passi": 10,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 95,
+      "braccio": 92,
+      "avambraccio": 92,
+      "braccio2": 20,
+      "avambraccio2": 60,
+      "coscia": -85,
+      "tibia": -85,
+      "piede": 0,
+      "dx": -3
+     },
+     "passi": 10,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      40,
+      56
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foam_roller_polpacci",
+   "esercizi": [
+    "foam_roll_calves"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     20,
+     49
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -150,
+      "braccio": -15,
+      "avambraccio": -10,
+      "coscia": 85,
+      "tibia": 92,
+      "piede": 170,
+      "dx": 3
+     },
+     "passi": 10,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": -150,
+      "braccio": -15,
+      "avambraccio": -10,
+      "coscia": 85,
+      "tibia": 92,
+      "piede": 170,
+      "dx": -3
+     },
+     "passi": 10,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      33,
+      55
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "id": "foam_roller_adduttori",
+   "esercizi": [
+    "foam_roll_adductors"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     50
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 96,
+      "braccio": 0,
+      "avambraccio": 90,
+      "coscia": 60,
+      "tibia": -60,
+      "piede": -20,
+      "coscia2": -88,
+      "tibia2": -92,
+      "piede2": -10,
+      "dx": 2
+     },
+     "passi": 10,
+     "pausa": 0
+    },
+    {
+     "pose": {
+      "busto": 96,
+      "braccio": 0,
+      "avambraccio": 90,
+      "coscia": 70,
+      "tibia": -50,
+      "piede": -20,
+      "coscia2": -88,
+      "tibia2": -92,
+      "piede2": -10,
+      "dx": -2
+     },
+     "passi": 10,
+     "pausa": 0
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "off": [
+      34,
+      56
+     ],
+     "raggio": 3.5,
+     "colore": [
+      62,
+      98,
+      196
+     ]
+    }
+   ]
+  },
+  {
+   "id": "allungamento_femorali_supino",
+   "esercizi": [
+    "supine_hamstring_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     34,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 150,
+      "avambraccio": 165,
+      "coscia": 160,
+      "tibia": 160,
+      "piede": 250,
+      "coscia2": 90,
+      "tibia2": 90,
+      "piede2": 180
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "busto": -90,
+      "braccio": 165,
+      "avambraccio": 175,
+      "coscia": 178,
+      "tibia": 178,
+      "piede": 270,
+      "coscia2": 90,
+      "tibia2": 90,
+      "piede2": 180
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ],
+   "attrezzi": [
+    {
+     "tipo": "asta",
+     "da": "mano",
+     "a": "punta",
+     "colore": [
+      79,
+      216,
+      232
+     ],
+     "sporgenza": 0,
+     "dischi": false
+    }
+   ]
+  },
+  {
+   "id": "allungamento_quadricipite",
+   "esercizi": [
+    "standing_quad_stretch"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     30,
+     39
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "braccio": -25,
+      "avambraccio": 5,
+      "braccio2": 60,
+      "avambraccio2": 80,
+      "coscia": 0,
+      "tibia": 175,
+      "piede": 170,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 10,
+     "pausa": 2
+    },
+    {
+     "pose": {
+      "braccio": -28,
+      "avambraccio": 2,
+      "braccio2": 60,
+      "avambraccio2": 80,
+      "coscia": -12,
+      "tibia": 165,
+      "piede": 165,
+      "coscia2": 0,
+      "tibia2": 0
+     },
+     "passi": 10,
+     "pausa": 4
+    }
+   ]
+  },
+  {
+   "id": "posizione_bambino",
+   "esercizi": [
+    "childs_pose"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "ginocchio",
+    "xy": [
+     30,
+     56
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 70,
+      "braccio": 88,
+      "avambraccio": 88,
+      "coscia": 55,
+      "tibia": -90,
+      "piede": -180
+     },
+     "passi": 12,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 76,
+      "braccio": 90,
+      "avambraccio": 90,
+      "coscia": 55,
+      "tibia": -90,
+      "piede": -180,
+      "dy": -1
+     },
+     "passi": 12,
+     "pausa": 3
+    }
+   ]
+  },
+  {
+   "id": "estensioni_da_prono",
+   "esercizi": [
+    "prone_press_up"
+   ],
+   "vista": "lato",
+   "ancora": {
+    "tipo": "anca",
+    "xy": [
+     26,
+     55
+    ]
+   },
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 95,
+      "braccio": -58.6,
+      "avambraccio": 94.9,
+      "coscia": -90,
+      "tibia": -90,
+      "piede": -170
+     },
+     "passi": 9,
+     "pausa": 1
+    },
+    {
+     "pose": {
+      "busto": 122,
+      "braccio": -46.2,
+      "avambraccio": 59.9,
+      "coscia": -90,
+      "tibia": -90,
+      "piede": -170
+     },
+     "passi": 9,
+     "pausa": 3
+    }
+   ]
+  }
+ ]
+}

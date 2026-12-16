@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'diario.dart';
 import 'seduta.dart' show formattaKg;
+import 'sprite.dart';
 import 'tema.dart';
 
 Json? preparazioneDi(Json seduta) => seduta['preparazione'] is Map ? (seduta['preparazione'] as Map).cast<String, dynamic>() : null;
@@ -75,7 +76,7 @@ class TendinaRiscaldamento extends StatelessWidget {
       children: [
         if (gen != null) ...[
           _Sezione('Generale${gen['minuti'] != null ? ' · ${gen['minuti']} min' : ''}'),
-          if ((gen['opzioni'] as List?)?.isNotEmpty ?? false) _Testo((gen['opzioni'] as List).join(' · ')),
+          if ((gen['opzioni'] as List?)?.isNotEmpty ?? false) _Opzioni(gen),
           if (gen['intensita'] != null) _Nota('Intensità ${gen['intensita']}'),
           if (gen['perche'] != null) _Nota(gen['perche'].toString()),
         ],
@@ -192,35 +193,89 @@ class _Nota extends StatelessWidget {
   );
 }
 
-/// Un esercizio di mobilità: nome e dosaggio, poi come si fa e perché.
+/// Un esercizio di mobilità: omino animato, nome e dosaggio, come si fa e perché.
+/// I piani generati prima delle descrizioni mostrano il cue tecnico.
 class _Voce extends StatelessWidget {
   const _Voce(this.e);
   final Map e;
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final come = e['descrizione'] ?? e['cue'];
     return Padding(
-      padding: const EdgeInsets.only(bottom: 8),
-      child: Column(
+      padding: const EdgeInsets.only(bottom: 10),
+      child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text.rich(
-            TextSpan(
+          SpriteEsercizio(esercizioId: '${e['id']}', lato: 64),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                TextSpan(
-                  text: '${e['nome']}',
-                  style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
-                ),
-                if (e['dosaggio'] != null)
+                Text.rich(
                   TextSpan(
-                    text: '  ${e['dosaggio']}',
-                    style: t.bodyMedium?.copyWith(color: Arcade.giallo),
+                    children: [
+                      TextSpan(
+                        text: '${e['nome']}',
+                        style: t.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      if (e['dosaggio'] != null)
+                        TextSpan(
+                          text: '  ${e['dosaggio']}',
+                          style: t.bodyMedium?.copyWith(color: Arcade.giallo),
+                        ),
+                    ],
                   ),
+                ),
+                if (come != null) Text('$come', style: t.bodySmall),
+                if (e['motivo'] != null) Text('${e['motivo']}', style: t.bodySmall?.copyWith(color: Arcade.muted)),
               ],
             ),
           ),
-          if (e['cue'] != null) Text('${e['cue']}', style: t.bodySmall),
-          if (e['motivo'] != null) Text('${e['motivo']}', style: t.bodySmall?.copyWith(color: Arcade.muted)),
+        ],
+      ),
+    );
+  }
+}
+
+/// Le opzioni del riscaldamento generale, con l'omino dove c'è l'id.
+class _Opzioni extends StatelessWidget {
+  const _Opzioni(this.gen);
+  final Map gen;
+  @override
+  Widget build(BuildContext context) {
+    final opzioni = (gen['opzioni'] as List? ?? []).map((o) => '$o').toList();
+    final ids = gen['opzioni_id'] as List? ?? [];
+    final conId = [
+      for (var i = 0; i < opzioni.length; i++)
+        if (i < ids.length && ids[i] != null) i,
+    ];
+    if (conId.isEmpty) return _Testo(opzioni.join(' · '));
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 6),
+      child: Wrap(
+        spacing: 10,
+        runSpacing: 8,
+        children: [
+          for (var i = 0; i < opzioni.length; i++)
+            SizedBox(
+              width: 92,
+              child: Column(
+                children: [
+                  if (conId.contains(i))
+                    SpriteEsercizio(esercizioId: '${ids[i]}', lato: 64)
+                  else
+                    const SizedBox(
+                      width: 64,
+                      height: 64,
+                      child: Center(child: Icon(Icons.directions_run, color: Arcade.muted)),
+                    ),
+                  const SizedBox(height: 4),
+                  Text(opzioni[i], textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
+                ],
+              ),
+            ),
         ],
       ),
     );

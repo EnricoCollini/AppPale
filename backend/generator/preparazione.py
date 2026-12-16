@@ -106,7 +106,15 @@ def dosaggio_testo(m: dict) -> str:
 
 
 def _voce(m: dict, motivo: str) -> dict:
-    return {"id": m["id"], "nome": m["nome"], "dosaggio": dosaggio_testo(m), "zona": m["zona"], "cue": (m.get("cue_tecnici") or [None])[0], "motivo": motivo}
+    return {
+        "id": m["id"],
+        "nome": m["nome"],
+        "dosaggio": dosaggio_testo(m),
+        "zona": m["zona"],
+        "cue": (m.get("cue_tecnici") or [None])[0],
+        "motivo": motivo,
+        "descrizione": m.get("descrizione"),
+    }
 
 
 def _zone_seduta(esercizi: list[dict]) -> dict[str, float]:
@@ -180,11 +188,14 @@ def prepara_seduta(seduta: dict, profilo: dict, seed: int) -> dict:
 
     # 1. riscaldamento generale: cardio leggero
     ordine = ["cyclette_easy", "treadmill_incline_walk", "rowing_easy"] if gambe else ["rowing_easy", "cyclette_easy", "treadmill_incline_walk"]
-    cardio = [cat[c]["nome"] for c in ordine if c in cat and c not in evita]
+    cardio_id = [c for c in ordine if c in cat and c not in evita]
+    cardio = [cat[c]["nome"] for c in cardio_id]
     minuti = "8-10" if eta >= 50 or sedentario else "5-8"
     generale = {
         "minuti": minuti,
         "opzioni": cardio + ["ellittica"],
+        # id dei movimenti (animazione e descrizione), null dove non c'è: stessa lunghezza di opzioni
+        "opzioni_id": cardio_id + [None],
         "intensita": "leggera: respiri più forte ma riesci a parlare (RPE 3-4 su 10)",
         "perche": "Alza la temperatura dei muscoli e prepara cuore e articolazioni.",
     }

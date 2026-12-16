@@ -54,13 +54,14 @@ stanno dietro il personaggio; "davanti"/"dietro" forzano l'ordine):
   segmento    {"da": [x,y], "a": [x,y], "colore", "spessore", "gambe"}  (relativo a "su" se c'è)
   rett        {"xy": [x0,y0,x1,y1], "colore"}         blocchi, colonne, schienali
   leva        {"perno": [x,y], "su"}                  braccio di una macchina
-  cavo        {"da": [x,y], "su"}                     cavo dalla carrucola al giunto
+  cavo        {"da": [x,y], "su", "colore"}           cavo dalla carrucola al giunto (o elastico)
   bilanciere  {"su", "off", "raggio"}                 disco visto di lato
   manubrio    {"su", "off", "raggio"}
   kettlebell  {"su"}
   disco       {"su", "off", "raggio", "colore"}       cuscinetti, zavorre
   sbarra      {"xy": [x,y], "supporto"}
-  asta        {"da": "mano2", "a": "mano"}            bilanciere visto di fronte
+  asta        {"da": "mano2", "a": "mano", "colore", "sporgenza", "dischi"}  bilanciere visto di fronte
+                                                      (o elastico tra due giunti: sporgenza 0, dischi false)
   barra       {"su", "raggio"}                        impugnatura vista di lato
 Colori: chiavi di PAL o [r, g, b].
 """
@@ -80,6 +81,7 @@ SORGENTI = DIR / "sorgenti"
 SPRITE = DIR / "sprite"
 INDICE = DIR / "indice.json"
 ESERCIZI = ROOT / "backend" / "data" / "esercizi.json"
+MOBILITA = ROOT / "backend" / "data" / "mobilita.json"  # riscaldamento, mobilità e defaticamento
 
 W = H = 64
 PAVIMENTO = 60  # prima riga del pavimento
@@ -246,7 +248,7 @@ def disegna_attrezzo(dr, a: dict, j: dict):
         cerchio(dr, tuple(a["perno"]), 1.5, PAL["metallo"])
     elif t == "cavo":
         da = tuple(a["da"])
-        dr.line([R(da), R(j[a["su"]])], fill=PAL["cavo"], width=1)
+        dr.line([R(da), R(j[a["su"]])], fill=colore(a.get("colore", "cavo")), width=1)
         cerchio(dr, da, 1.5, PAL["metallo"], PAL["metallo2"])
         cerchio(dr, j[a["su"]], 1.2, PAL["disco"])
     elif t == "bilanciere":
@@ -273,7 +275,7 @@ def disegna_attrezzo(dr, a: dict, j: dict):
         ux, uy = vx / n, vy / n
         e = a.get("sporgenza", 6)
         p0, p1 = (a0[0] - ux * e, a0[1] - uy * e), (a1[0] + ux * e, a1[1] + uy * e)
-        segmento(dr, p0, p1, PAL["metallo"], 1)
+        segmento(dr, p0, p1, colore(a.get("colore", "metallo")), 1)
         if a.get("dischi", True):
             for q, sg in ((p0, 1), (p1, -1)):
                 c = (q[0] + ux * 2 * sg, q[1] + uy * 2 * sg)
@@ -467,6 +469,8 @@ def main(argv: list[str]) -> None:
     gif, tavola = "--gif" in argv, "--pose" in argv
     SPRITE.mkdir(parents=True, exist_ok=True)
     catalogo = {e["id"] for e in json.loads(ESERCIZI.read_text(encoding="utf-8"))["esercizi"]}
+    # anche i movimenti di riscaldamento e mobilità: stesso indice, stessi id del piano
+    catalogo |= {m["id"] for m in json.loads(MOBILITA.read_text(encoding="utf-8"))["mobilita"]}
     indice = {"versione": 1, "frame": [W, H], "animazioni": {}, "esercizi": {}}
     anteprime = []
     for f in sorted(SORGENTI.glob("*.json")):

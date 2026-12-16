@@ -288,11 +288,14 @@ MOBILITA_OUT = ROOT / "data" / "mobilita.json"
 # esercizi di riscaldamento, mobilità e defaticamento che non si usano:
 # attrezzi poco diffusi o movimenti che in sala pesi si vedono di rado
 MOBILITA_ESCLUSI = {"kettlebell_halo", "bear_crawl"}
+# come si esegue ogni movimento (testo curato a mano, al massimo 300 caratteri)
+MOBILITA_DESCRIZIONI = ROOT / "data" / "mobilita_descrizioni.json"
 
 
 def build_mobilita() -> dict:
     """Catalogo per riscaldamento, mobilità e defaticamento (preparazione delle sedute)."""
     raw = json.loads(RAW.read_text(encoding="utf-8"))
+    descrizioni = json.loads(MOBILITA_DESCRIZIONI.read_text(encoding="utf-8"))
     out = []
     for m in raw["mobilita_riscaldamento"]:
         if m["id"] in MOBILITA_ESCLUSI:
@@ -308,6 +311,7 @@ def build_mobilita() -> dict:
                 "attrezzatura": m["attrezzatura"],
                 "dosaggio": m["dosaggio"],
                 "cue_tecnici": m.get("cue_tecnici", []),
+                "descrizione": descrizioni[m["id"]],
             }
         )
     return {"meta": {"origine": "data/raw/database_esercizi.json (mobilita_riscaldamento)", "totale": len(out)}, "mobilita": out}

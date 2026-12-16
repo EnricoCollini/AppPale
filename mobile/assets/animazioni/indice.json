@@ -335,6 +335,282 @@
    "fps": 10,
    "vista": "lato"
   },
+  "cyclette": {
+   "file": "sprite/cyclette.png",
+   "n_frame": 16,
+   "fps": 8,
+   "vista": "lato"
+  },
+  "vogatore": {
+   "file": "sprite/vogatore.png",
+   "n_frame": 27,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "camminata_tapis": {
+   "file": "sprite/camminata_tapis.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "jumping_jack": {
+   "file": "sprite/jumping_jack.png",
+   "n_frame": 14,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "skip": {
+   "file": "sprite/skip.png",
+   "n_frame": 14,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "mobilita_caviglia_muro": {
+   "file": "sprite/mobilita_caviglia_muro.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "mobilita_caviglia_elastico": {
+   "file": "sprite/mobilita_caviglia_elastico.png",
+   "n_frame": 21,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "circonduzioni_caviglia": {
+   "file": "sprite/circonduzioni_caviglia.png",
+   "n_frame": 12,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_polpaccio_muro": {
+   "file": "sprite/allungamento_polpaccio_muro.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "worlds_greatest_stretch": {
+   "file": "sprite/worlds_greatest_stretch.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "hip_90_90": {
+   "file": "sprite/hip_90_90.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "slanci_avanti_dietro": {
+   "file": "sprite/slanci_avanti_dietro.png",
+   "n_frame": 14,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "slanci_laterali": {
+   "file": "sprite/slanci_laterali.png",
+   "n_frame": 14,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "squat_profondo_tenuta": {
+   "file": "sprite/squat_profondo_tenuta.png",
+   "n_frame": 28,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_flessori_anca": {
+   "file": "sprite/allungamento_flessori_anca.png",
+   "n_frame": 27,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "piccione": {
+   "file": "sprite/piccione.png",
+   "n_frame": 27,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_rana": {
+   "file": "sprite/allungamento_rana.png",
+   "n_frame": 25,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "inchworm": {
+   "file": "sprite/inchworm.png",
+   "n_frame": 45,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "affondo_laterale": {
+   "file": "sprite/affondo_laterale.png",
+   "n_frame": 32,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "open_book": {
+   "file": "sprite/open_book.png",
+   "n_frame": 23,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "gatto_mucca": {
+   "file": "sprite/gatto_mucca.png",
+   "n_frame": 22,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "thread_the_needle": {
+   "file": "sprite/thread_the_needle.png",
+   "n_frame": 22,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "estensioni_toraciche_rullo": {
+   "file": "sprite/estensioni_toraciche_rullo.png",
+   "n_frame": 23,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "pass_through_elastico": {
+   "file": "sprite/pass_through_elastico.png",
+   "n_frame": 34,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "wall_slide": {
+   "file": "sprite/wall_slide.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "push_up_scapolari": {
+   "file": "sprite/push_up_scapolari.png",
+   "n_frame": 16,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "extrarotazioni_elastico": {
+   "file": "sprite/extrarotazioni_elastico.png",
+   "n_frame": 19,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "circonduzioni_braccia": {
+   "file": "sprite/circonduzioni_braccia.png",
+   "n_frame": 12,
+   "fps": 12,
+   "vista": "fronte"
+  },
+  "sleeper_stretch": {
+   "file": "sprite/sleeper_stretch.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_pettorale_porta": {
+   "file": "sprite/allungamento_pettorale_porta.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_dorsali_panca": {
+   "file": "sprite/allungamento_dorsali_panca.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "mobilita_polsi": {
+   "file": "sprite/mobilita_polsi.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "circonduzioni_collo": {
+   "file": "sprite/circonduzioni_collo.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "monster_walk": {
+   "file": "sprite/monster_walk.png",
+   "n_frame": 14,
+   "fps": 10,
+   "vista": "fronte"
+  },
+  "ponte_glutei_tenuta": {
+   "file": "sprite/ponte_glutei_tenuta.png",
+   "n_frame": 25,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "good_morning_elastico": {
+   "file": "sprite/good_morning_elastico.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "dead_bug_attivazione": {
+   "file": "sprite/dead_bug_attivazione.png",
+   "n_frame": 38,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "foam_roller_quadricipiti": {
+   "file": "sprite/foam_roller_quadricipiti.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "foam_roller_glutei": {
+   "file": "sprite/foam_roller_glutei.png",
+   "n_frame": 18,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "foam_roller_dorsali": {
+   "file": "sprite/foam_roller_dorsali.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "foam_roller_polpacci": {
+   "file": "sprite/foam_roller_polpacci.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "foam_roller_adduttori": {
+   "file": "sprite/foam_roller_adduttori.png",
+   "n_frame": 20,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_femorali_supino": {
+   "file": "sprite/allungamento_femorali_supino.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "allungamento_quadricipite": {
+   "file": "sprite/allungamento_quadricipite.png",
+   "n_frame": 26,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "posizione_bambino": {
+   "file": "sprite/posizione_bambino.png",
+   "n_frame": 30,
+   "fps": 10,
+   "vista": "lato"
+  },
+  "estensioni_da_prono": {
+   "file": "sprite/estensioni_da_prono.png",
+   "n_frame": 22,
+   "fps": 10,
+   "vista": "lato"
+  },
   "panca_piana_bilanciere": {
    "file": "sprite/panca_piana_bilanciere.png",
    "n_frame": 20,
@@ -585,13 +861,21 @@
  "esercizi": {
   "ab_crunch_machine": "crunch_macchina",
   "ab_wheel_rollout_kneeling": "ab_wheel",
+  "ankle_circles": "circonduzioni_caviglia",
+  "ankle_wall_rock": "mobilita_caviglia_muro",
+  "arm_circles": "circonduzioni_braccia",
   "arnold_press": "lento_seduto_manubri",
   "assisted_dip_machine": "dip_parallele",
   "assisted_pull_up_machine": "trazioni",
   "back_extension_45": "hyperextension_45",
   "back_squat_high_bar": "squat_bilanciere",
   "back_squat_low_bar": "squat_bilanciere",
+  "band_external_rotation": "extrarotazioni_elastico",
+  "band_monster_walk": "monster_walk",
+  "band_pass_through": "pass_through_elastico",
   "band_pull_apart": "alzate_posteriori",
+  "banded_ankle_distraction": "mobilita_caviglia_elastico",
+  "banded_good_morning": "good_morning_elastico",
   "barbell_bench_press": "panca_piana_bilanciere",
   "barbell_bent_over_row": "rematore_bilanciere",
   "barbell_box_squat": "squat_bilanciere",
@@ -601,6 +885,7 @@
   "barbell_romanian_deadlift": "stacco_rumeno_bilanciere",
   "barbell_shrug": "scrollate_bilanciere",
   "belt_squat": "belt_squat",
+  "bench_lat_stretch": "allungamento_dorsali_panca",
   "bird_dog": "bird_dog",
   "bodyweight_squat": "squat_corpo_libero",
   "bulgarian_split_squat_dumbbell": "squat_bulgaro",
@@ -616,15 +901,22 @@
   "cable_pushdown": "pushdown_cavo",
   "cable_rear_delt_fly": "reverse_pec_deck",
   "cable_woodchop": "woodchop_cavo",
+  "calf_stretch_wall": "allungamento_polpaccio_muro",
+  "cat_cow": "gatto_mucca",
   "chest_press_machine": "chest_press",
   "chest_supported_dumbbell_row": "rematore_petto_appoggiato",
+  "childs_pose": "posizione_bambino",
   "chin_up": "trazioni",
   "close_grip_bench_press": "panca_piana_bilanciere",
   "close_grip_lat_pulldown": "lat_machine",
   "conventional_deadlift": "stacco_da_terra",
   "crunch": "crunch",
+  "cyclette_easy": "cyclette",
   "dead_bug": "dead_bug",
+  "dead_bug_activation": "dead_bug_attivazione",
   "decline_bench_press": "panca_declinata",
+  "deep_squat_hold": "squat_profondo_tenuta",
+  "doorway_pec_stretch": "allungamento_pettorale_porta",
   "dumbbell_bench_press": "panca_piana_manubri",
   "dumbbell_bent_over_row": "rematore_manubri",
   "dumbbell_curl": "curl_manubri",
@@ -643,9 +935,17 @@
   "dumbbell_wrist_curl": "curl_manubri",
   "face_pull": "face_pull",
   "farmer_carry_dumbbell": "farmer_walk",
+  "foam_roll_adductors": "foam_roller_adduttori",
+  "foam_roll_calves": "foam_roller_polpacci",
+  "foam_roll_glutes": "foam_roller_glutei",
+  "foam_roll_lats": "foam_roller_dorsali",
+  "foam_roll_quads": "foam_roller_quadricipiti",
+  "foam_roller_thoracic_extension": "estensioni_toraciche_rullo",
+  "frog_stretch": "allungamento_rana",
   "front_plank": "plank",
   "front_squat": "front_squat",
   "glute_bridge": "ponte_glutei",
+  "glute_bridge_hold": "ponte_glutei_tenuta",
   "glute_kickback_machine": "slanci_glutei_cavo",
   "goblet_squat_dumbbell": "goblet_squat",
   "hack_squat": "hack_squat",
@@ -655,25 +955,34 @@
   "hanging_knee_raise": "ginocchia_al_petto_sbarra",
   "hanging_leg_raise": "leg_raise_sbarra",
   "heels_elevated_goblet_squat": "goblet_squat",
+  "high_knees": "skip",
+  "hip_90_90": "hip_90_90",
   "hip_abduction_machine": "abduzioni_macchina",
   "hip_adduction_machine": "adduzioni_macchina",
+  "hip_flexor_stretch_half_kneeling": "allungamento_flessori_anca",
   "hip_thrust_machine": "hip_thrust",
   "hollow_body_hold": "hollow_body",
+  "inchworm": "inchworm",
   "incline_barbell_bench_press": "panca_inclinata_bilanciere",
   "incline_dumbbell_curl": "curl_panca_inclinata",
   "incline_dumbbell_press": "panca_inclinata_manubri",
   "inverted_row": "rematore_inverso",
+  "jumping_jacks": "jumping_jack",
   "kettlebell_swing": "kettlebell_swing",
   "knee_push_up": "push_up_ginocchia",
   "lat_pulldown": "lat_machine",
+  "lateral_lunge_mobility": "affondo_laterale",
   "lateral_raise_machine": "alzate_laterali_macchina",
   "leg_extension": "leg_extension",
   "leg_press": "leg_press",
   "leg_press_calf_raise": "calf_leg_press",
+  "leg_swings_front_back": "slanci_avanti_dietro",
+  "leg_swings_lateral": "slanci_laterali",
   "low_to_high_cable_fly": "croci_cavi_dal_basso",
   "lying_leg_curl": "leg_curl_sdraiato",
   "machine_pulldown": "lat_machine",
   "machine_row": "pulley_basso",
+  "neck_cars": "circonduzioni_collo",
   "neutral_grip_pull_up": "trazioni",
   "nordic_curl": "nordic_curl",
   "one_arm_dumbbell_row": "rematore_manubrio_un_braccio",
@@ -682,7 +991,9 @@
   "parallel_bar_dip": "dip_parallele",
   "pec_deck": "pectoral_machine",
   "pendulum_squat": "hack_squat",
+  "pigeon_stretch": "piccione",
   "preacher_curl_machine": "curl_panca_scott",
+  "prone_press_up": "estensioni_da_prono",
   "prone_y_raise": "alzate_posteriori",
   "pull_up": "trazioni",
   "push_up": "push_up",
@@ -690,7 +1001,9 @@
   "reverse_lunge_bodyweight": "affondo_indietro_corpo_libero",
   "reverse_pec_deck": "reverse_pec_deck",
   "reverse_wrist_curl_dumbbell": "curl_manubri",
+  "rowing_easy": "vogatore",
   "russian_twist_bodyweight": "russian_twist",
+  "scapular_push_up": "push_up_scapolari",
   "seated_cable_row": "pulley_basso",
   "seated_calf_raise_machine": "calf_seduto",
   "seated_dumbbell_shoulder_press": "lento_seduto_manubri",
@@ -706,6 +1019,7 @@
   "single_leg_press": "leg_press",
   "single_leg_rdl_dumbbell": "stacco_rumeno_manubri",
   "skull_crusher": "skull_crusher",
+  "sleeper_stretch": "sleeper_stretch",
   "smith_bench_press": "panca_piana_bilanciere",
   "smith_bulgarian_split_squat": "squat_bulgaro",
   "smith_machine_squat": "squat_bilanciere",
@@ -714,12 +1028,20 @@
   "split_squat_bodyweight": "split_squat_corpo_libero",
   "standing_calf_raise_machine": "calf_in_piedi",
   "standing_dumbbell_shoulder_press": "lento_in_piedi_manubri",
+  "standing_quad_stretch": "allungamento_quadricipite",
   "straight_arm_pulldown": "pulldown_braccia_tese",
   "suitcase_carry_dumbbell": "suitcase_carry",
   "sumo_deadlift": "stacco_da_terra",
+  "supine_hamstring_stretch": "allungamento_femorali_supino",
   "t_bar_row": "rematore_bilanciere",
+  "thoracic_open_book": "open_book",
+  "thread_the_needle": "thread_the_needle",
   "trap_bar_deadlift": "stacco_da_terra",
+  "treadmill_incline_walk": "camminata_tapis",
   "tricep_extension_machine": "pushdown_cavo",
-  "weighted_pull_up": "trazioni_zavorrate"
+  "wall_slides": "wall_slide",
+  "weighted_pull_up": "trazioni_zavorrate",
+  "worlds_greatest_stretch": "worlds_greatest_stretch",
+  "wrist_mobility_quadruped": "mobilita_polsi"
  }
 }

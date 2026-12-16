@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:apppale_palestra/diario.dart';
 import 'package:apppale_palestra/preparazione.dart';
+import 'package:apppale_palestra/sprite.dart';
 import 'package:apppale_palestra/tema.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,12 +14,13 @@ Json esempio() => (jsonDecode(File('../shared/diario_esempio.json').readAsString
 Json preparazione({String slot = 'x-barbell_bench_press'}) => {
       'riscaldamento_generale': {
         'minuti': '5-8',
-        'opzioni': ['Cyclette a ritmo blando', 'Camminata in salita sul tapis roulant'],
+        'opzioni': ['Cyclette a ritmo blando', 'Camminata in salita sul tapis roulant', 'ellittica'],
+        'opzioni_id': ['cyclette_easy', 'treadmill_incline_walk', null],
         'intensita': 'leggera (RPE 3-4 su 10)',
         'perche': 'Alza la temperatura dei muscoli.',
       },
       'riscaldamento_specifico': [
-        {'id': 'band_pass_through', 'nome': 'Pass-through con elastico', 'dosaggio': '2×10-15 rip.', 'zona': 'spalla', 'cue': 'Presa larga', 'motivo': 'prepara: spalla'},
+        {'id': 'band_pass_through', 'nome': 'Pass-through con elastico', 'dosaggio': '2×10-15 rip.', 'zona': 'spalla', 'cue': 'Presa larga', 'motivo': 'prepara: spalla', 'descrizione': 'Tieni l\'elastico con una presa larga.'},
       ],
       'serie_avvicinamento': {
         'slot_id': slot,
@@ -63,6 +65,10 @@ void main() {
   });
 
   testWidgets('tendine informative', (tester) async {
+    SpriteEsercizio.animazioniAttive = false;
+    tester.view.physicalSize = const Size(800, 2400);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
     final seduta = sedute(blocchi(esempio()).first).first;
     seduta['preparazione'] = preparazione();
     await tester.pumpWidget(MaterialApp(
@@ -78,6 +84,10 @@ void main() {
     await tester.tap(find.text('RISCALDAMENTO'));
     await tester.pumpAndSettle();
     expect(find.text('Generale · 5-8 min'), findsOneWidget);
+    expect(find.text('ellittica'), findsOneWidget);
+    // come si esegue al posto del cue; il cue resta per i piani vecchi (open book)
+    expect(find.text("Tieni l'elastico con una presa larga."), findsOneWidget);
+    expect(find.byType(SpriteEsercizio), findsNWidgets(3));
     expect(find.text('Serie di avvicinamento · Panca piana con bilanciere'), findsOneWidget);
     expect(find.textContaining('25 kg × 8'), findsOneWidget);
     await tester.tap(find.text('MOBILITÀ E DEFATICAMENTO'));

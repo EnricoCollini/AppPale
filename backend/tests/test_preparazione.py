@@ -64,3 +64,23 @@ def test_preparazione_aggiornata_dopo_una_modifica():
     nuovo = next(x for x in q["blocchi"][0]["sedute"][0]["esercizi"] if x["slot_id"] == primo)
     assert nuovo["esercizio"]["id"] != ex["esercizio"]["id"]
     assert q["blocchi"][0]["sedute"][0]["preparazione"]["serie_avvicinamento"]["esercizio"] == nuovo["esercizio"]["nome"]
+
+
+def test_descrizioni_e_animazioni_dei_movimenti():
+    """Ogni movimento ha come si esegue (breve) e l'omino animato; il piano li porta."""
+    import json
+    from pathlib import Path
+
+    indice = json.loads((Path(__file__).resolve().parents[2] / "shared" / "animazioni" / "indice.json").read_text(encoding="utf-8"))
+    for m in catalogo().values():
+        assert m["descrizione"] and len(m["descrizione"]) <= 300, m["id"]
+        assert m["id"] in indice["esercizi"], m["id"]
+    p = genera_piano(BASE, 4, seed=3)
+    for s in _sedute(p):
+        pr = s["preparazione"]
+        gen = pr["riscaldamento_generale"]
+        assert len(gen["opzioni_id"]) == len(gen["opzioni"])
+        for nome, mid in zip(gen["opzioni"], gen["opzioni_id"]):
+            assert mid is None or catalogo()[mid]["nome"] == nome
+        for v in pr["riscaldamento_specifico"] + pr["mobilita_finale"]["esercizi"]:
+            assert v["descrizione"] == catalogo()[v["id"]]["descrizione"]
