@@ -371,7 +371,7 @@ SPORT = {
             "nota": "Arti marziali, potenziamento: potenza di anca, core rotazionale e presa.",
         },
         "prevenzione": {
-            "boost": {"addome": 2, "deltoidi_posteriori": 1, "trapezio": 1},
+            "boost": {"addome": 2, "deltoidi_posteriori": 2},
             "esercizi_bonus": ["face_pull", "cable_external_rotation", "dumbbell_shrug", "side_plank", "bird_dog", "short_lever_copenhagen_plank", "farmer_carry_dumbbell"],
             "slot_extra": [],
             "nota": "Arti marziali, prevenzione: collo e trapezi per prese e cadute, cuffia dei rotatori, adduttori e anca per i calci.",
@@ -406,6 +406,289 @@ SPORT = {
             "esercizi_bonus": ["dumbbell_bench_press", "seated_dumbbell_shoulder_press", "cable_pushdown", "face_pull", "cable_external_rotation", "reverse_wrist_curl_dumbbell", "front_plank"],
             "slot_extra": [],
             "nota": "Arrampicata, prevenzione: trazione e presa le alleni già in parete, quindi antagonisti di spinta, cuffia dei rotatori ed estensori del polso (gomito del climber).",
+        },
+    },
+    # --- sport aggiunti su richiesta degli utenti ---------------------------
+    "sci": {
+        "nome": "Sci",
+        "potenziamento": {
+            "boost": {"quadricipiti": 2, "glutei": 2, "addome": 1},
+            "esercizi_bonus": ["back_squat_high_bar", "leg_press", "bulgarian_split_squat_dumbbell", "goblet_squat_dumbbell", "dumbbell_walking_lunge", "barbell_hip_thrust"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Sci, potenziamento: forza eccentrica e tenuta isometrica di quadricipiti e glutei per le curve, core per stare centrati sugli sci.",
+        },
+        "prevenzione": {
+            "boost": {"femorali": 2, "glutei": 1, "addome": 2},
+            "esercizi_bonus": ["nordic_curl", "seated_leg_curl", "single_leg_rdl_dumbbell", "hip_abduction_machine", "dumbbell_reverse_lunge", "side_plank", "cable_pallof_press"],
+            "slot_extra": [("isolamento", "glutei")],
+            "bonus_unilaterale": True,
+            "nota": "Sci, prevenzione (crociato anteriore e ginocchio): femorali forti rispetto ai quadricipiti, medio gluteo per non far cedere il ginocchio verso l'interno, core.",
+        },
+    },
+    "snowboard": {
+        "nome": "Snowboard",
+        "potenziamento": {
+            "boost": {"quadricipiti": 2, "glutei": 2, "addome": 2},
+            "esercizi_bonus": ["goblet_squat_dumbbell", "back_squat_high_bar", "bulgarian_split_squat_dumbbell", "barbell_hip_thrust", "cable_woodchop", "cable_pallof_press"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Snowboard, potenziamento: gambe in semi-accosciata a lungo, glutei e core rotazionale per guidare la tavola.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 1, "addome": 2, "polpacci": 1},
+            "esercizi_bonus": ["reverse_wrist_curl_dumbbell", "dumbbell_wrist_curl", "cable_external_rotation", "face_pull", "dumbbell_single_leg_calf_raise", "side_plank", "push_up"],
+            "slot_extra": [("isolamento", "avambracci")],
+            "nota": "Snowboard, prevenzione: le cadute scaricano su polsi e spalle (avambracci e cuffia dei rotatori), caviglie stabili e core.",
+        },
+    },
+    "trekking": {
+        "nome": "Trekking / escursionismo",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 1, "polpacci": 2, "addome": 1},
+            "esercizi_bonus": ["dumbbell_step_up", "dumbbell_walking_lunge", "bulgarian_split_squat_dumbbell", "farmer_carry_dumbbell", "standing_calf_raise_machine", "leg_press"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Trekking, potenziamento: salite con step-up e affondi, polpacci, trasporto di carichi per lo zaino.",
+        },
+        "prevenzione": {
+            "boost": {"quadricipiti": 1, "glutei": 1, "polpacci": 1, "addome": 2},
+            "esercizi_bonus": ["dumbbell_reverse_lunge", "spanish_squat", "dumbbell_single_leg_calf_raise", "hip_abduction_machine", "bird_dog", "side_plank", "suitcase_carry_dumbbell", "back_extension_45"],
+            "slot_extra": [],
+            "nota": "Trekking, prevenzione: ginocchia in discesa (lavoro lento sui quadricipiti), caviglie e polpacci, schiena e core per lo zaino.",
+        },
+    },
+    "pesca": {
+        "nome": "Pesca",
+        "potenziamento": {
+            "boost": {"addome": 2, "dorsali": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["farmer_carry_dumbbell", "cable_woodchop", "hammer_curl", "one_arm_dumbbell_row", "dumbbell_wrist_curl", "cable_pallof_press"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Pesca, potenziamento: presa e avambracci per canna e recupero, core rotazionale per il lancio, schiena per tirare i pesci grossi.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["bird_dog", "dead_bug", "back_extension_45", "face_pull", "cable_external_rotation", "reverse_wrist_curl_dumbbell"],
+            "slot_extra": [("isolamento", "avambracci")],
+            "nota": "Pesca, prevenzione: schiena bassa (ore in piedi o seduti in barca), spalla e gomito del lancio.",
+        },
+    },
+    "canoa": {
+        "nome": "Canoa / kayak",
+        "potenziamento": {
+            "boost": {"dorsali": 2, "deltoidi_posteriori": 1, "addome": 2},
+            "esercizi_bonus": ["seated_cable_row", "single_arm_cable_row", "lat_pulldown", "pull_up", "one_arm_dumbbell_row", "cable_woodchop"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Canoa/kayak, potenziamento: trazione (dorsali) e rotazione del busto, che danno la forza alla pagaiata.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "pettorali": 1, "addome": 1},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "prone_y_raise", "push_up", "reverse_wrist_curl_dumbbell", "bird_dog"],
+            "slot_extra": [("isolamento", "spalle_posteriori")],
+            "nota": "Canoa/kayak, prevenzione: spalla (cuffia dei rotatori e antagonisti di spinta), polsi e schiena bassa per le ore da seduti.",
+        },
+    },
+    "equitazione": {
+        "nome": "Equitazione",
+        "potenziamento": {
+            "boost": {"addome": 2, "glutei": 1, "dorsali": 1},
+            "esercizi_bonus": ["hip_adduction_machine", "short_lever_copenhagen_plank", "dead_bug", "side_plank", "back_extension_45", "seated_cable_row"],
+            "slot_extra": [("isolamento", "adduttori")],
+            "nota": "Equitazione, potenziamento: adduttori per la presa delle gambe, core e schiena per la postura in sella.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "dorsali": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["bird_dog", "dead_bug", "cable_pallof_press", "back_extension_45", "face_pull", "chest_supported_dumbbell_row"],
+            "slot_extra": [],
+            "nota": "Equitazione, prevenzione: la schiena bassa assorbe i colpi del trotto, quindi core anti-movimento, estensori e postura delle spalle.",
+        },
+    },
+    "biliardo": {
+        "nome": "Biliardo",
+        "potenziamento": {
+            "boost": {"deltoidi_posteriori": 1, "addome": 1},
+            "esercizi_bonus": ["face_pull", "prone_y_raise", "front_plank", "side_plank", "bird_dog", "single_leg_rdl_dumbbell"],
+            "slot_extra": [],
+            "nota": "Biliardo, potenziamento: poco carico fisico; servono stabilità di spalla e del busto per un colpo fermo, e un buon equilibrio.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["back_extension_45", "bird_dog", "dead_bug", "face_pull", "band_pull_apart", "reverse_wrist_curl_dumbbell"],
+            "slot_extra": [],
+            "nota": "Biliardo, prevenzione: tanto tempo piegati sul tavolo, quindi schiena bassa, collo e spalle (estensori, trapezio medio) e gomito del braccio che tira.",
+        },
+    },
+    "bocce": {
+        "nome": "Bocce",
+        "potenziamento": {
+            "boost": {"glutei": 1, "quadricipiti": 1, "addome": 1},
+            "esercizi_bonus": ["dumbbell_reverse_lunge", "dumbbell_split_squat", "goblet_squat_dumbbell", "cable_woodchop", "glute_bridge"],
+            "slot_extra": [],
+            "nota": "Bocce, potenziamento: l'affondo del lancio chiede gambe e glutei, il core dà precisione.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "glutei": 1},
+            "esercizi_bonus": ["bird_dog", "side_plank", "glute_bridge", "dumbbell_reverse_lunge", "cable_external_rotation", "reverse_wrist_curl_dumbbell"],
+            "slot_extra": [],
+            "nota": "Bocce, prevenzione: schiena bassa e ginocchio nell'affondo ripetuto, spalla e gomito del braccio che lancia.",
+        },
+    },
+    "speleologia": {
+        "nome": "Speleologia",
+        "potenziamento": {
+            "boost": {"dorsali": 1, "addome": 2, "glutei": 1, "quadricipiti": 1},
+            "esercizi_bonus": ["pull_up", "lat_pulldown", "farmer_carry_dumbbell", "dumbbell_step_up", "front_plank", "hanging_knee_raise"],
+            "slot_extra": [],
+            "nota": "Speleologia, potenziamento: trazione e presa per corde e passaggi, gambe per risalite, core per strisciare e incastrarsi.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 1, "addome": 2, "glutei": 1},
+            "esercizi_bonus": ["face_pull", "cable_external_rotation", "bird_dog", "suitcase_carry_dumbbell", "hip_abduction_machine", "dumbbell_reverse_lunge"],
+            "slot_extra": [],
+            "nota": "Speleologia, prevenzione: spalle (corde e posizioni forzate), ginocchia e schiena per il sacco.",
+        },
+    },
+    "danza": {
+        "nome": "Danza",
+        "potenziamento": {
+            "boost": {"glutei": 2, "polpacci": 2, "addome": 2, "quadricipiti": 1},
+            "esercizi_bonus": ["single_leg_rdl_dumbbell", "bulgarian_split_squat_dumbbell", "dumbbell_single_leg_calf_raise", "hip_abduction_machine", "single_leg_glute_bridge", "hollow_body_hold"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Danza, potenziamento: forza su una gamba, polpacci per mezze punte e salti, glutei e core per linee e controllo.",
+        },
+        "prevenzione": {
+            "boost": {"polpacci": 2, "glutei": 1, "addome": 2},
+            "esercizi_bonus": ["dumbbell_single_leg_calf_raise", "seated_calf_raise_machine", "side_lying_hip_abduction", "single_leg_glute_bridge", "dead_bug", "bird_dog", "side_plank"],
+            "slot_extra": [("isolamento", "glutei")],
+            "bonus_unilaterale": True,
+            "nota": "Danza, prevenzione: caviglie e tendine d'Achille (polpacci lenti e pesanti), anca e medio gluteo, schiena bassa che lavora spesso in iperestensione.",
+        },
+    },
+    "baseball": {
+        "nome": "Baseball / softball",
+        "potenziamento": {
+            "boost": {"glutei": 2, "addome": 2, "dorsali": 1},
+            "esercizi_bonus": ["trap_bar_deadlift", "barbell_hip_thrust", "kettlebell_swing", "cable_woodchop", "one_arm_dumbbell_row", "bulgarian_split_squat_dumbbell"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Baseball, potenziamento: potenza di anca e core rotazionale per battuta e lancio, sprint tra le basi.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "addome": 1},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "prone_y_raise", "reverse_wrist_curl_dumbbell", "dumbbell_wrist_curl", "single_leg_rdl_dumbbell"],
+            "slot_extra": [("isolamento", "spalle_posteriori"), ("isolamento", "avambracci")],
+            "penalizza": {"barbell_overhead_press": 0.5},
+            "nota": "Baseball, prevenzione (spalla e gomito del lanciatore): rotatori esterni, trapezio inferiore, flessori ed estensori del polso.",
+        },
+    },
+    "pattinaggio": {
+        "nome": "Pattinaggio",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 2, "addome": 1},
+            "esercizi_bonus": ["bulgarian_split_squat_dumbbell", "dumbbell_reverse_lunge", "single_leg_press", "hip_abduction_machine", "hip_adduction_machine", "back_squat_high_bar"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Pattinaggio, potenziamento: spinta laterale con glutei, abduttori e quadricipiti, molto lavoro su una gamba.",
+        },
+        "prevenzione": {
+            "boost": {"glutei": 1, "addome": 2},
+            "esercizi_bonus": ["short_lever_copenhagen_plank", "hip_adduction_machine", "side_lying_hip_abduction", "dumbbell_single_leg_calf_raise", "reverse_wrist_curl_dumbbell", "side_plank"],
+            "slot_extra": [("isolamento", "adduttori")],
+            "nota": "Pattinaggio, prevenzione: inguine e adduttori (Copenhagen), anca, caviglie e polsi per le cadute.",
+        },
+    },
+    "hockey": {
+        "nome": "Hockey",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 1, "addome": 2, "dorsali": 1},
+            "esercizi_bonus": ["trap_bar_deadlift", "bulgarian_split_squat_dumbbell", "barbell_hip_thrust", "cable_woodchop", "hip_adduction_machine", "one_arm_dumbbell_row"],
+            "slot_extra": [("rotation", None)],
+            "bonus_unilaterale": True,
+            "nota": "Hockey, potenziamento: spinta di gambe e glutei, core rotazionale per tiri e contrasti.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "glutei": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["short_lever_copenhagen_plank", "hip_adduction_machine", "hip_abduction_machine", "cable_external_rotation", "bird_dog", "cable_pallof_press"],
+            "slot_extra": [("isolamento", "adduttori")],
+            "nota": "Hockey, prevenzione: inguine e adduttori, anca (posizione molto flessa), spalla nei contrasti e schiena bassa.",
+        },
+    },
+    "nordic_walking": {
+        "nome": "Nordic walking",
+        "potenziamento": {
+            "boost": {"dorsali": 1, "tricipiti": 1, "glutei": 1, "polpacci": 1, "addome": 1},
+            "esercizi_bonus": ["straight_arm_pulldown", "cable_pushdown", "lat_pulldown", "dumbbell_step_up", "standing_calf_raise_machine", "cable_woodchop"],
+            "slot_extra": [],
+            "nota": "Nordic walking, potenziamento: dorsali e tricipiti per la spinta dei bastoncini, glutei e polpacci per il passo.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 1, "addome": 2, "glutei": 1},
+            "esercizi_bonus": ["face_pull", "cable_external_rotation", "reverse_wrist_curl_dumbbell", "bird_dog", "side_plank", "hip_abduction_machine", "dumbbell_single_leg_calf_raise"],
+            "slot_extra": [],
+            "nota": "Nordic walking, prevenzione: spalla e gomito che spingono i bastoncini, anche e ginocchia, core.",
+        },
+    },
+    "pallanuoto": {
+        "nome": "Pallanuoto",
+        "potenziamento": {
+            "boost": {"dorsali": 2, "pettorali": 1, "tricipiti": 1, "addome": 2},
+            "esercizi_bonus": ["lat_pulldown", "pull_up", "dumbbell_bench_press", "cable_pushdown", "hip_adduction_machine", "cable_woodchop"],
+            "slot_extra": [("rotation", None)],
+            "nota": "Pallanuoto, potenziamento: bracciata e tiro (dorsali, pettorali, tricipiti), adduttori e glutei per la gambata a eggbeater, core per i contrasti.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "addome": 1},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "prone_y_raise", "push_up", "short_lever_copenhagen_plank", "hip_adduction_machine"],
+            "slot_extra": [("isolamento", "spalle_posteriori")],
+            "penalizza": {"barbell_overhead_press": 0.5, "parallel_bar_dip": 0.5},
+            "nota": "Pallanuoto, prevenzione: spalla del tiratore (cuffia dei rotatori, scapole) e inguine o anca per la gambata.",
+        },
+    },
+    "pallamano": {
+        "nome": "Pallamano",
+        "potenziamento": {
+            "boost": {"glutei": 2, "quadricipiti": 1, "dorsali": 1, "pettorali": 1, "addome": 1},
+            "esercizi_bonus": ["trap_bar_deadlift", "bulgarian_split_squat_dumbbell", "dumbbell_bench_press", "one_arm_dumbbell_row", "cable_woodchop", "dumbbell_step_up"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Pallamano, potenziamento: salto e cambi di direzione, potenza di tiro dalla spalla e dal busto.",
+        },
+        "prevenzione": {
+            "boost": {"deltoidi_posteriori": 2, "femorali": 1, "glutei": 1},
+            "esercizi_bonus": ["cable_external_rotation", "face_pull", "nordic_curl", "seated_leg_curl", "single_leg_rdl_dumbbell", "hip_abduction_machine", "dumbbell_single_leg_calf_raise"],
+            "slot_extra": [("isolamento", "spalle_posteriori")],
+            "nota": "Pallamano, prevenzione: spalla del tiratore, crociato anteriore (femorali e medio gluteo) e caviglie.",
+        },
+    },
+    "scherma": {
+        "nome": "Scherma",
+        "potenziamento": {
+            "boost": {"quadricipiti": 2, "glutei": 2, "addome": 1},
+            "esercizi_bonus": ["bulgarian_split_squat_dumbbell", "dumbbell_reverse_lunge", "dumbbell_split_squat", "single_leg_press", "barbell_hip_thrust"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Scherma, potenziamento: affondo esplosivo e ritorno in guardia, quadricipiti e glutei su una gamba.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "glutei": 1, "femorali": 1},
+            "esercizi_bonus": ["single_leg_rdl_dumbbell", "short_lever_copenhagen_plank", "side_plank", "cable_pallof_press", "dumbbell_single_leg_calf_raise", "hip_abduction_machine", "spanish_squat"],
+            "slot_extra": [],
+            "bonus_unilaterale": True,
+            "nota": "Scherma, prevenzione: è uno sport asimmetrico, quindi gambe allenate allo stesso modo, ginocchio e caviglia della gamba avanti, adduttori e core.",
+        },
+    },
+    "sub": {
+        "nome": "Snorkeling / sub",
+        "potenziamento": {
+            "boost": {"glutei": 1, "quadricipiti": 1, "femorali": 1, "polpacci": 1, "addome": 1},
+            "esercizi_bonus": ["leg_press", "leg_extension", "seated_leg_curl", "standing_calf_raise_machine", "front_plank", "farmer_carry_dumbbell"],
+            "slot_extra": [],
+            "nota": "Snorkeling/sub, potenziamento: pinneggiata (quadricipiti, femorali, polpacci) e trasporto dell'attrezzatura.",
+        },
+        "prevenzione": {
+            "boost": {"addome": 2, "dorsali": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["bird_dog", "dead_bug", "back_extension_45", "suitcase_carry_dumbbell", "face_pull", "seated_calf_raise_machine", "cable_external_rotation"],
+            "slot_extra": [],
+            "nota": "Snorkeling/sub, prevenzione: schiena bassa per bombole e zavorra, spalle, polpacci soggetti a crampi.",
         },
     },
 }
