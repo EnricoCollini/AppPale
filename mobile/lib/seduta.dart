@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 import 'catalogo.dart';
 import 'diario.dart';
 import 'main.dart';
+import 'preparazione.dart';
 import 'ricerca.dart';
 import 'riepilogo.dart';
 import 'sprite.dart';
@@ -144,6 +145,7 @@ class SedutaView extends StatelessWidget {
               ),
           ]),
         ),
+        TendinaRiscaldamento(seduta: a.seduta, settimana: a.settimana, memoria: memoria),
         for (final ex in lista)
           SchedaEsercizio(
             key: ValueKey('${a.chiave}/${ex['slot_id']}/${esercizioFatto(ex, a.settimana)['id']}'),
@@ -163,6 +165,7 @@ class SedutaView extends StatelessWidget {
               label: const Text('Aggiungi esercizio'),
             ),
           ),
+        TendinaDefaticamento(seduta: a.seduta),
         const SizedBox(height: 8),
         if (esitoEsplicito(a.seduta, a.settimana) == null) ...[
           FilledButton.icon(
