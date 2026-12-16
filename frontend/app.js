@@ -302,7 +302,27 @@ function renderSedute() {
 // ------------------------------------------------- riscaldamento e mobilità
 // Parte informativa e facoltativa: non entra in serie, volume né tonnellaggio.
 function voceMobilita(x) {
-  return h("li", {}, h("strong", {}, x.nome), ` ${x.dosaggio}`, h("span", { class: "muted small" }, ` · ${x.motivo}${x.cue ? ` · ${x.cue}` : ""}`));
+  // l'omino si crea solo quando la tendina si apre (vedi spriteAllApertura)
+  return h("li", { class: "prep-voce" },
+    h("div", { class: "prep-sprite", "data-id": x.id }),
+    h("div", {},
+      h("strong", {}, x.nome), ` ${x.dosaggio}`,
+      h("span", { class: "muted small" }, ` · ${x.motivo}`),
+      h("div", { class: "small" }, x.descrizione || x.cue || ""),
+    ),
+  );
+}
+
+function spriteAllApertura(det) {
+  det.addEventListener("toggle", () => {
+    if (!det.open) return;
+    for (const box of det.querySelectorAll(".prep-sprite:empty")) {
+      const el = Animazioni.elemento(box.dataset.id, 1);
+      if (el) box.append(el);
+      else box.classList.add("vuoto");
+    }
+  });
+  return det;
 }
 
 function kgAvvicinamento(kg, perc) {
@@ -329,26 +349,29 @@ function riscaldamento(s, blocco, visibili) {
       h("p", { class: "muted small" }, a.nota + (kg && visibili.length > 1 ? ` I kg sono calcolati sulla settimana ${w.settimana}.` : "")),
     );
   }
-  return h("details", { class: "prep" },
+  const ids = g.opzioni_id || [];
+  return spriteAllApertura(h("details", { class: "prep" },
     h("summary", {}, "Riscaldamento (facoltativo, non conta nel volume)"),
     h("h4", {}, `1. Generale · ${g.minuti} min`),
-    h("p", { class: "small" }, `${g.opzioni.join(", ")}. Intensità ${g.intensita}. `, h("span", { class: "muted" }, g.perche)),
+    h("div", { class: "prep-cardio" }, g.opzioni.map((nome, i) =>
+      h("div", { class: "prep-cardio-voce" }, ids[i] ? h("div", { class: "prep-sprite", "data-id": ids[i] }) : h("div", { class: "prep-sprite vuoto" }), h("span", { class: "small" }, nome)))),
+    h("p", { class: "small" }, `Intensità ${g.intensita}. `, h("span", { class: "muted" }, g.perche)),
     h("h4", {}, "2. Mobilità e attivazione per gli esercizi di oggi"),
     h("ul", { class: "prep-list" }, pr.riscaldamento_specifico.map(voceMobilita)),
     avv,
-  );
+  ));
 }
 
 function defaticamento(s) {
   const pr = s.preparazione;
-  return h("details", { class: "prep" },
+  return spriteAllApertura(h("details", { class: "prep" },
     h("summary", {}, "Mobilità e defaticamento a fine seduta (facoltativi)"),
     h("h4", {}, "Mobilità e allungamento"),
     h("ul", { class: "prep-list" }, pr.mobilita_finale.esercizi.map(voceMobilita)),
     h("p", { class: "muted small" }, pr.mobilita_finale.nota),
     h("h4", {}, `Defaticamento · ${pr.defaticamento.minuti} min`),
     h("p", { class: "small" }, `${pr.defaticamento.attivita}. `, h("span", { class: "muted" }, pr.defaticamento.nota)),
-  );
+  ));
 }
 
 function rigaEsercizio(ex, blocco, visibili) {

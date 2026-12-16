@@ -273,3 +273,10 @@ details.prep[open] summary::marker { content: "\25BC  "; }
 details.prep h4 { margin: 10px 0 4px; font-size: 0.9rem; color: var(--accent); }
 details.prep .prep-list, details.prep .avvicinamento { margin: 4px 0; padding-left: 20px; }
 details.prep li { margin: 3px 0; }
+
+details.prep .prep-list { list-style: none; padding-left: 0; }
+.prep-voce { display: flex; gap: 10px; align-items: flex-start; margin: 6px 0; }
+.prep-sprite { width: 64px; height: 64px; flex: none; background: var(--bg); border: 2px solid var(--border); }
+.prep-sprite.vuoto { visibility: hidden; }
+.prep-cardio { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0; }
+.prep-cardio-voce { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 110px; text-align: center; }

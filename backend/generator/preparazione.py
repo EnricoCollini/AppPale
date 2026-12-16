@@ -193,7 +193,7 @@ def prepara_seduta(seduta: dict, profilo: dict, seed: int) -> dict:
     minuti = "8-10" if eta >= 50 or sedentario else "5-8"
     generale = {
         "minuti": minuti,
-        "opzioni": cardio + ["ellittica"],
+        "opzioni": cardio + ["Ellittica"],
         # id dei movimenti (animazione e descrizione), null dove non c'è: stessa lunghezza di opzioni
         "opzioni_id": cardio_id + [None],
         "intensita": "leggera: respiri più forte ma riesci a parlare (RPE 3-4 su 10)",
