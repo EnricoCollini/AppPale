@@ -691,6 +691,36 @@ SPORT = {
             "nota": "Snorkeling/sub, prevenzione: schiena bassa per bombole e zavorra, spalle, polpacci soggetti a crampi.",
         },
     },
+    "yoga": {
+        "nome": "Yoga",
+        "potenziamento": {
+            "boost": {"tricipiti": 1, "pettorali": 1, "addome": 2, "glutei": 1},
+            "esercizi_bonus": ["push_up", "dumbbell_bench_press", "cable_pushdown", "front_plank", "hollow_body_hold", "goblet_squat_dumbbell", "single_leg_rdl_dumbbell"],
+            "slot_extra": [],
+            "nota": "Yoga, potenziamento: forza per tenere le posizioni e le transizioni (chaturanga, equilibri sulle braccia), core e gambe su un appoggio.",
+        },
+        "prevenzione": {
+            "boost": {"dorsali": 2, "deltoidi_posteriori": 2, "femorali": 1},
+            "esercizi_bonus": ["seated_cable_row", "lat_pulldown", "face_pull", "cable_external_rotation", "reverse_wrist_curl_dumbbell", "dumbbell_wrist_curl", "single_leg_rdl_dumbbell", "seated_leg_curl"],
+            "slot_extra": [("isolamento", "spalle_posteriori")],
+            "nota": "Yoga, prevenzione: nello yoga si spinge tanto e non si tira quasi mai, quindi trazioni e cuffia dei rotatori per le spalle; polsi che reggono il peso; femorali forti in allungamento (tendine all'attacco).",
+        },
+    },
+    "pilates": {
+        "nome": "Pilates",
+        "potenziamento": {
+            "boost": {"glutei": 2, "femorali": 1, "addome": 1},
+            "esercizi_bonus": ["single_leg_glute_bridge", "barbell_hip_thrust", "hip_abduction_machine", "single_leg_rdl_dumbbell", "dead_bug", "side_plank"],
+            "slot_extra": [],
+            "nota": "Pilates, potenziamento: glutei, catena posteriore e controllo del bacino, gli stessi temi del pilates ma con più carico.",
+        },
+        "prevenzione": {
+            "boost": {"quadricipiti": 1, "glutei": 1, "dorsali": 1, "deltoidi_posteriori": 1},
+            "esercizi_bonus": ["goblet_squat_dumbbell", "leg_press", "dumbbell_romanian_deadlift", "seated_cable_row", "face_pull", "farmer_carry_dumbbell", "dumbbell_single_leg_calf_raise"],
+            "slot_extra": [],
+            "nota": "Pilates, prevenzione: il pilates lavora soprattutto con carichi leggeri, quindi in palestra servono carichi progressivi (squat, stacchi, rematori, camminate con i pesi), utili anche per ossa e tendini.",
+        },
+    },
 }
 
 
