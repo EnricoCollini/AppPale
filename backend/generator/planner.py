@@ -525,15 +525,44 @@ class Generatore:
                 break
         if not solo_aumenti:
             self._riduci_eccessi(sedute, obiettivi)
-        self._rientra_mrv(sedute, obiettivi)
+        # a metà blocco (solo_aumenti) gli slot hanno già le serie delle settimane precedenti: non si tolgono
+        self._rientra_mrv(sedute, obiettivi, togli_slot=not solo_aumenti)
 
-    def _rientra_mrv(self, sedute, obiettivi):
-        """Nessun gruppo oltre l'MRV settimanale (rotazioni e volume indiretto possono sforare)."""
+    def _rientra_mrv(self, sedute, obiettivi, togli_slot=False):
+        """Nessun gruppo oltre l'MRV settimanale (rotazioni e volume indiretto possono sforare).
+        Se togliere serie non basta (slot già al minimo), toglie un esercizio complementare
+        intero: prima l'enfasi della zona, poi gli accessori."""
         for _ in range(60):
             tot, _ = volume_sedute(sedute)
             oltre = sorted(((tot.get(g, 0) - t["mrv"], g) for g, t in self.target.items() if tot.get(g, 0) > t["mrv"]), reverse=True)
-            if not oltre or not any(self._togli_serie(sedute, g, tot, self.target[g]["mrv"], obiettivi) for _, g in oltre[:1]):
+            if not oltre:
                 return
+            g = oltre[0][1]
+            if self._togli_serie(sedute, g, tot, self.target[g]["mrv"], obiettivi):
+                continue
+            if not togli_slot or not self._togli_slot(sedute, g, tot, obiettivi):
+                return
+
+    def _togli_slot(self, sedute, g, tot, obiettivi) -> bool:
+        cand = []
+        for s in sedute:
+            if len(s["slots"]) <= 3:
+                continue
+            for sl in s["slots"]:
+                contr = sl["esercizio"]["contributi"]
+                if contr.get(g, 0) < 1 or sl["ruolo"] in ("principale", "core") or sl.get("protetto"):
+                    continue
+                # gli altri muscoli dell'esercizio non devono finire sotto il loro target
+                if any(h != g and tot.get(h, 0) - c * sl["serie"] < obiettivi.get(h, 0) - 1 for h, c in contr.items() if c >= 1):
+                    continue
+                rango = 0 if "prio-" in (sl.get("chiave") or "") else (1 if sl["ruolo"] in ("accessorio", "isolamento") else 2)
+                cand.append((rango, -sl["serie"], s, sl))
+        if not cand:
+            return False
+        cand.sort(key=lambda x: x[:2])
+        _, _, s, sl = cand[0]
+        s["slots"].remove(sl)
+        return True
 
     def _riduci_eccessi(self, sedute, obiettivi):
         for _ in range(300):
