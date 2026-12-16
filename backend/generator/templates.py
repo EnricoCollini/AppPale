@@ -227,9 +227,11 @@ TEMPLATES: dict[str, dict] = {
             _s("core", C),
         ],
     },
+    # split per distretto: ogni giorno accetta solo i suoi muscoli (+ core)
     "PETTO": {
         "nome": "Petto",
         "area": {"upper"},
+        "solo": {"pettorali", "tricipiti", "spalle_anteriori", "addome"},
         "slots": [
             _s("push_orizzontale", P, pref="piana"),
             _s("push_orizzontale", S, pref="inclinata"),
@@ -242,6 +244,7 @@ TEMPLATES: dict[str, dict] = {
     "DORSO": {
         "nome": "Dorso",
         "area": {"upper"},
+        "solo": {"dorsali", "spalle_posteriori", "bicipiti", "trapezio", "avambracci", "addome"},
         "slots": [
             _s("pull_verticale", P),
             _s("pull_orizzontale", S),
@@ -254,6 +257,7 @@ TEMPLATES: dict[str, dict] = {
     "SPALLE": {
         "nome": "Spalle",
         "area": {"upper"},
+        "solo": {"spalle_laterali", "spalle_posteriori", "spalle_anteriori", "trapezio", "addome"},
         "slots": [
             _s("push_verticale", P),
             _s("isolamento", I, "spalle_laterali"),
@@ -278,6 +282,7 @@ TEMPLATES: dict[str, dict] = {
     "BRACCIA": {
         "nome": "Braccia",
         "area": {"upper"},
+        "solo": {"bicipiti", "tricipiti", "avambracci", "addome"},
         "slots": [
             _s("isolamento", I, "bicipiti"),
             _s("isolamento", I, "tricipiti"),

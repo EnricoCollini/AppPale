@@ -301,3 +301,36 @@ def test_ppl_ogni_giorno_coerente():
                             assert not e["schema"].startswith("push") and e.get("distretto") not in spinta | gambe, (s["nome"], e["nome"])
                         elif tipo == "Legs":
                             assert e["schema"] not in ("push_orizzontale", "push_verticale", "pull_orizzontale", "pull_verticale"), (s["nome"], e["nome"])
+
+
+
+@pytest.mark.parametrize("metodologia,giorni", [("full_body", 3), ("upper_lower", 4), ("phul", 4), ("ulppl", 5), ("bro_split", 5)])
+def test_ogni_split_giorni_coerenti(metodologia, giorni):
+    """Upper senza gambe, Lower senza parte alta, split per distretto con solo i suoi muscoli."""
+    sup = {"pettorali", "dorsali", "spalle_laterali", "spalle_posteriori", "spalle_anteriori", "bicipiti", "tricipiti", "trapezio", "avambracci"}
+    gambe = {"squat", "hinge", "lunge"}
+    solo = {
+        "Petto": {"pettorali", "tricipiti", "spalle_anteriori"},
+        "Dorso": {"dorsali", "spalle_posteriori", "bicipiti", "trapezio", "avambracci"},
+        "Spalle": {"spalle_laterali", "spalle_posteriori", "spalle_anteriori", "trapezio"},
+        "Braccia": {"bicipiti", "tricipiti", "avambracci"},
+    }
+    for zone in ([], ["spalle"], ["braccia"], ["polpacci"]):
+        p = genera_piano(
+            {"sesso": "M", "eta": 30, "altezza_cm": 178, "peso_kg": 75, "esperienza": "intermedio", "giorni": giorni,
+             "metodologia": metodologia, "zone_prioritarie": zone, "sport": ["arrampicata"]},
+            8, seed=giorni,
+        )
+        for b in p["blocchi"]:
+            for s in b["sedute"]:
+                tipo = s["nome"].split()[0]
+                for ex in s["esercizi"]:
+                    e, d = ex["esercizio"], ex["esercizio"].get("distretto")
+                    if d is None or d == "addome":
+                        continue
+                    if tipo == "Upper":
+                        assert e["schema"] not in gambe and d in sup, (s["nome"], e["nome"])
+                    elif tipo in ("Lower", "Gambe"):
+                        assert d not in sup, (s["nome"], e["nome"])
+                    elif tipo in solo:
+                        assert d in solo[tipo] or e["schema"].startswith(("push", "pull")), (s["nome"], e["nome"])

@@ -282,6 +282,8 @@ def ammesso(seduta: dict, distretto: str) -> bool:
     """Il distretto è coerente col giorno? (niente gambe nel Pull, niente bicipiti nel Push...)"""
     if distretto in seduta.get("escludi", ()):
         return False
+    if seduta.get("solo") and distretto not in seduta["solo"]:
+        return False
     if distretto == "avambracci":
         return "upper" in seduta["area"]
     area = _area_gruppo(DISTRETTO_A_GRUPPO.get(distretto, distretto))
@@ -377,6 +379,7 @@ class Generatore:
                     "nome": t["nome"],
                     "area": set(t["area"]),
                     "escludi": set(t.get("escludi", ())),
+                    "solo": set(t.get("solo", ())),
                     "focus": t.get("focus"),
                     "giorno": giorni[i],
                     "slots": slots,
@@ -443,7 +446,7 @@ class Generatore:
             presenti = sum(1 for s in sedute if ha_diretto(s))
             # solo nei giorni coerenti: con un PPL a 3 giorni i polpacci restano nel giorno gambe
             cand = [s for s in sedute if not ha_diretto(s) and ammesso(s, distretto)]
-            if presenti + len(cand) < fmin and len(sedute) <= 3:
+            if presenti + len(cand) < min(fmin, 2):
                 self.avvisi.append(
                     f"Zona prioritaria {g.replace('_', ' ')}: con questo split ha lavoro diretto "
                     f"{'1 volta' if presenti + len(cand) == 1 else f'{presenti + len(cand)} volte'} a settimana. "
