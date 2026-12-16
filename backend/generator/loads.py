@@ -43,6 +43,36 @@ def arrotonda(e: dict, kg: float) -> float:
     return max(v, passo)
 
 
+DISTRETTI_SUPERIORI = ("pettorali", "spalle_laterali", "spalle_posteriori", "spalle_anteriori", "bicipiti", "tricipiti", "dorsali", "trapezio")
+
+
+def area_corpo(e: dict) -> str:
+    sup = e["schema"] in SCHEMI_SUPERIORI or e.get("distretto") in DISTRETTI_SUPERIORI
+    return "superiore" if sup else "inferiore"
+
+
+def calibrazione_personale(e1rm_noti: dict, profilo: dict, db) -> dict[str, float]:
+    """Quanto sei più forte (o meno) della stima da profilo, per parte del corpo,
+    misurato sugli esercizi del diario. Serve a dare carichi sensati agli
+    esercizi nuovi quando si ripianifica (es. si passa da 2 a 4 giorni)."""
+    rapporti: dict[str, list[float]] = {"superiore": [], "inferiore": []}
+    for eid, v in (e1rm_noti or {}).items():
+        e = db.get(eid)
+        if not e or not v:
+            continue
+        stima = stima_e1rm_iniziale(e, profilo)
+        if stima:
+            rapporti[area_corpo(e)].append(v / stima)
+    tutti = sorted(r for lst in rapporti.values() for r in lst)
+    out = {}
+    for area, lst in rapporti.items():
+        lst = sorted(lst) if len(lst) >= 2 else tutti
+        if len(lst) >= 2:
+            mediana = lst[len(lst) // 2] if len(lst) % 2 else (lst[len(lst) // 2 - 1] + lst[len(lst) // 2]) / 2
+            out[area] = round(min(1.6, max(0.6, mediana)), 2)
+    return out
+
+
 def stima_e1rm_iniziale(e: dict, profilo: dict) -> float | None:
     rapp = RAPPORTO_E1RM_PC.get(e["id"])
     if rapp is None:
@@ -50,17 +80,7 @@ def stima_e1rm_iniziale(e: dict, profilo: dict) -> float | None:
     d = profilo["derivati"]
     v = rapp * profilo["peso_kg"] * MOLT_LIVELLO_E1RM[d["livello"]]
     if profilo["sesso"] == "F":
-        sup = e["schema"] in SCHEMI_SUPERIORI or e.get("distretto") in (
-            "pettorali",
-            "spalle_laterali",
-            "spalle_posteriori",
-            "spalle_anteriori",
-            "bicipiti",
-            "tricipiti",
-            "dorsali",
-            "trapezio",
-        )
-        v *= FATTORE_DONNA["superiore" if sup else "inferiore"]
+        v *= FATTORE_DONNA[area_corpo(e)]
     if profilo["stile_vita"] == "sedentario":
         v *= 0.85
     eta = profilo["eta"]

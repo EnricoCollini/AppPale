@@ -76,3 +76,19 @@ def test_api_riepilogo_e_continua(piano_parziale):
     assert r.status_code == 200, r.json
     r = c.post("/api/piani/continua", json={"piano": piano_parziale, "settimane": 4, "fino_a_settimana": 20})
     assert r.status_code == 400
+
+
+def test_da_2_a_4_giorni_usa_il_diario():
+    """Più giorni: split nuovo, ma i carichi partono dal diario e gli esercizi nuovi
+    sono stimati sulla forza misurata, non solo sul profilo."""
+    b2 = {**BASE, "giorni": 2}
+    p1 = genera_piano(b2, 4, seed=3)
+    fatto = json.loads(json.dumps(simula_log(p1, seed=1, non_graditi=1)))
+    p2 = continua_piano(fatto, 4, seed=4, modifiche_profilo={"giorni": 4})
+    assert len(p2["blocchi"][0]["sedute"]) == 4
+    fonti = [ex["fonte_carico"] for s in p2["blocchi"][0]["sedute"] for ex in s["esercizi"] if ex["fonte_carico"]]
+    assert "storico" in fonti and "stima_calibrata" in fonti
+    assert "stima" not in fonti
+    # gli esercizi ad alte ripetizioni (polpacci, alzate) riportano il carico dal diario
+    calf = next(ex for s in p2["blocchi"][0]["sedute"] for ex in s["esercizi"] if ex["esercizio"]["id"] == "leg_press_calf_raise")
+    assert calf["fonte_carico"] == "storico"

@@ -59,7 +59,9 @@ from .config import (
 )
 from .db import attrezzo_principale, get_db, scheda_piano
 from .loads import (
+    area_corpo,
     arrotonda,
+    calibrazione_personale,
     carico_da_e1rm,
     crescita_settimanale,
     nota_carico,
@@ -308,6 +310,7 @@ class Generatore:
         self.rng = random.Random(seed)
         self.ctx_cont = contesto or {}
         self.db = get_db()
+        self.calibrazione = calibrazione_personale(self.ctx_cont.get("e1rm") or {}, self.p, self.db) if self.ctx_cont.get("e1rm") else {}
         self.avvisi: list[str] = []
         gruppi_prio = {g for z in self.d["zone_attive"] for g in ZONE[z]}
         focus = profilo.get("focus_sport", "bilanciato")
@@ -718,6 +721,10 @@ class Generatore:
         fonte = "storico" if e1 else "stima"
         if e1 is None and rr["unita"] == "ripetizioni":
             e1 = stima_e1rm_iniziale(e, self.p)
+            fattore = self.calibrazione.get(area_corpo(e))
+            if e1 and fattore and fattore != 1:
+                e1 = round(e1 * fattore, 1)
+                fonte = "stima_calibrata"
         g = crescita_settimanale(self.L)
         sett = []
         k = 0
@@ -891,7 +898,7 @@ class Generatore:
                 # per l'app, offline: e1RM di partenza stimati per tutto il catalogo,
                 # range di ripetizioni con cui la webapp prescrive un esercizio
                 # aggiunto a una seduta, crescita settimanale dell'e1RM per i kg
-                "stime_e1rm": stime_e1rm(p, self.ctx_cont.get("e1rm")),
+                "stime_e1rm": stime_e1rm(p, self.ctx_cont.get("e1rm"), self.calibrazione),
                 "ripetizioni_aggiunta": ripetizioni_aggiunta(p),
                 "crescita_e1rm_settimanale": crescita_settimanale(self.L),
             },
@@ -904,13 +911,17 @@ class Generatore:
         return piano
 
 
-def stime_e1rm(profilo: dict, e1rm_noti: dict | None = None) -> dict[str, float]:
+def stime_e1rm(profilo: dict, e1rm_noti: dict | None = None, calibrazione: dict | None = None) -> dict[str, float]:
     out = {}
     for e in get_db().esercizi:
         rr = e.get("range_ripetizioni_consigliato") or {}
         if rr.get("unita", "ripetizioni") != "ripetizioni":
             continue
-        v = (e1rm_noti or {}).get(e["id"]) or stima_e1rm_iniziale(e, profilo)
+        v = (e1rm_noti or {}).get(e["id"])
+        if not v:
+            v = stima_e1rm_iniziale(e, profilo)
+            if v and calibrazione and calibrazione.get(area_corpo(e)):
+                v *= calibrazione[area_corpo(e)]
         if v:
             out[e["id"]] = round(v, 1)
     return out

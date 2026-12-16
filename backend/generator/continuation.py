@@ -18,7 +18,7 @@ import random
 
 from .config import GRUPPI_PRINCIPALI, LIVELLI, VOLUME
 from .db import get_db
-from .diario import esito_seduta, memoria_esercizi, miglior_e1rm, serie_voce
+from .diario import RIR_ASSUNTO, esito_seduta, memoria_esercizi, miglior_e1rm, serie_voce
 from .loads import e1rm
 from .planner import genera_piano
 
@@ -29,6 +29,21 @@ def _misura(serie: list[dict]) -> tuple[float | None, int]:
     """(miglior e1RM tra le serie della seduta, ripetizioni totali)."""
     tot = sum(int(x.get("ripetizioni") or 0) for x in serie)
     return miglior_e1rm(serie), tot
+
+
+def _e1rm_alte_rip(serie: list[dict]) -> float | None:
+    """e1RM approssimato anche oltre 15 ripetizioni (isolamenti, polpacci...):
+    meno preciso, ma per ripartire coi carichi è meglio della stima da profilo."""
+    valori = []
+    for x in serie:
+        try:
+            kg, r = float(x.get("kg") or 0), int(x.get("ripetizioni") or 0)
+            rir = int(x["rir"]) if x.get("rir") is not None else RIR_ASSUNTO
+        except (TypeError, ValueError):
+            continue
+        if kg > 0 and r > 0:
+            valori.append(e1rm(kg, r, rir))
+    return max(valori) if valori else None
 
 
 def settimana_raggiunta(piano: dict) -> int:
@@ -82,11 +97,13 @@ def analizza_log(piano: dict, fino_a_settimana: int | None = None) -> dict:
                             fatto,
                             {"id": fatto, "nome": e_fatto.get("nome", fatto), "ruolo": ex["ruolo"], "misure": [], "gradimento": None, "e1rm_piano": None},
                         )
-                    dest["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot})
+                    dest["misure"].append({"settimana": voce.get("settimana"), "e1rm": best, "rip_totali": tot, "e1rm_alte": _e1rm_alte_rip(serie_voce(voce))})
 
     for info in esercizi.values():
         m = sorted(info.pop("misure"), key=lambda x: x["settimana"] or 0)
         info["sedute_registrate"] = len(m)
+        alte = [x["e1rm_alte"] for x in m if x["e1rm_alte"]]
+        info["e1rm_alte_rip"] = round(alte[-1], 1) if alte else None
         if len(m) < 2:
             info["stato"] = "dati_insufficienti" if m else "non_eseguito"
             info["e1rm_finale"] = m[-1]["e1rm"] if m else None
@@ -289,6 +306,8 @@ def continua_piano(
     for eid, v in es.items():
         if v.get("e1rm_finale"):
             e1rm_map[eid] = v["e1rm_finale"]
+        elif v.get("e1rm_alte_rip"):
+            e1rm_map[eid] = v["e1rm_alte_rip"]
         elif v.get("e1rm_piano") and (not registrato or v["stato"] == "non_eseguito"):
             e1rm_map[eid] = v["e1rm_piano"]
 

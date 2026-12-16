@@ -474,7 +474,7 @@ function rigaEsercizio(ex, blocco, visibili) {
       ex.aggiunto_da_utente ? h("span", { class: "ruolo" }, "tua scelta") : null,
       ex.modificato_da_utente ? h("span", { class: "ruolo utente" }, "modificato") : null,
     ),
-    h("div", { class: "ex-meta" }, [e.attrezzatura.join(", "), ex.nota_carico, ex.e1rm_kg ? `e1RM ${ex.fonte_carico === "storico" ? "dal diario" : "stimato"} ${ex.e1rm_kg} kg` : null].filter(Boolean).join(" · ")),
+    h("div", { class: "ex-meta" }, [e.attrezzatura.join(", "), ex.nota_carico, ex.e1rm_kg ? `e1RM ${ex.fonte_carico === "storico" ? "dal diario" : ex.fonte_carico === "stima_calibrata" ? "stimato sui tuoi carichi" : "stimato"} ${ex.e1rm_kg} kg` : null].filter(Boolean).join(" · ")),
     ex.alternative?.length
       ? h("div", { class: "alt" }, "Macchina occupata? ", ex.alternative.map((a) =>
           h("button", { class: "ghost", title: a.attrezzatura.join(", "), onclick: () => sostituisci(ex.slot_id, a.id, "scelta") }, a.nome)))
