@@ -264,3 +264,12 @@ details.cue .come-si-fa ul { margin: 0; }
   .brand span { display: none; }
 }
 .badge.warn { background: var(--accent); color: var(--accent-ink); }
+
+/* riscaldamento e mobilità: parte informativa della seduta */
+details.prep { border: 2px dashed var(--border); padding: 8px 12px; margin: 10px 0; background: var(--bg2); }
+details.prep summary { cursor: pointer; color: var(--ciano); font-size: 0.95rem; }
+details.prep summary::marker { content: "\25B6  "; }
+details.prep[open] summary::marker { content: "\25BC  "; }
+details.prep h4 { margin: 10px 0 4px; font-size: 0.9rem; color: var(--accent); }
+details.prep .prep-list, details.prep .avvicinamento { margin: 4px 0; padding-left: 20px; }
+details.prep li { margin: 3px 0; }
