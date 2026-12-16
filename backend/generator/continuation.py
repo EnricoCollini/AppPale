@@ -31,12 +31,26 @@ def _misura(serie: list[dict]) -> tuple[float | None, int]:
     return miglior_e1rm(serie), tot
 
 
-def analizza_log(piano: dict) -> dict:
+def settimana_raggiunta(piano: dict) -> int:
+    """Ultima settimana con almeno una seduta registrata (completata o saltata); 0 se nessuna."""
+    ultima = 0
+    for blocco in piano["blocchi"]:
+        for w in blocco["settimane"]:
+            if any(esito_seduta(s, w["settimana"]) for s in blocco["sedute"]):
+                ultima = max(ultima, w["settimana"])
+    return ultima
+
+
+def analizza_log(piano: dict, fino_a_settimana: int | None = None) -> dict:
+    """Esito del diario. Con fino_a_settimana (piano interrotto a metà) contano
+    solo le settimane fino a quella: le successive non sono "saltate"."""
     esercizi: dict[str, dict] = {}
     pianificate = eseguite = 0
     for blocco in piano["blocchi"]:
         for s in blocco["sedute"]:
             for w in blocco["settimane"]:
+                if fino_a_settimana and w["settimana"] > fino_a_settimana:
+                    continue
                 pianificate += 1
                 if esito_seduta(s, w["settimana"]) == "completata":
                     eseguite += 1
@@ -99,12 +113,27 @@ def analizza_log(piano: dict) -> dict:
     }
 
 
-def continua_piano(piano_prec: dict, settimane: int = 4, seed: int | None = None, modifiche_profilo: dict | None = None) -> dict:
+def continua_piano(
+    piano_prec: dict,
+    settimane: int = 4,
+    seed: int | None = None,
+    modifiche_profilo: dict | None = None,
+    fino_a_settimana: int | None = None,
+) -> dict:
+    """Ciclo successivo. fino_a_settimana: il piano precedente è stato interrotto
+    a quella settimana (ripianificazione a metà ciclo, es. cambio dei giorni)."""
     if seed is None:
         seed = random.SystemRandom().randint(1, 10**9)
     rng = random.Random(seed)
     db = get_db()
-    esito = analizza_log(piano_prec)
+    tot_sett = piano_prec["parametri"]["settimane"]
+    if fino_a_settimana is not None:
+        fino_a_settimana = int(fino_a_settimana)
+        if not 1 <= fino_a_settimana <= tot_sett:
+            raise ValueError(f"fino_a_settimana: usa un numero tra 1 e {tot_sett}")
+        if fino_a_settimana == tot_sett:
+            fino_a_settimana = None
+    esito = analizza_log(piano_prec, fino_a_settimana)
     es = esito["esercizi"]
     avvisi: list[str] = []
 
@@ -119,7 +148,7 @@ def continua_piano(piano_prec: dict, settimane: int = 4, seed: int | None = None
     storico.setdefault("settimane_totali", 0)
     storico.setdefault("settimane_livello", 0)
 
-    sett_prec = piano_prec["parametri"]["settimane"]
+    sett_prec = fino_a_settimana or tot_sett  # settimane davvero percorse
     aderenza = esito["aderenza"]
     registrato = any(v["sedute_registrate"] for v in es.values())
     if not registrato:
@@ -221,7 +250,10 @@ def continua_piano(piano_prec: dict, settimane: int = 4, seed: int | None = None
     profilo["zone_prioritarie"] = zone_ok
 
     # ---- cosa tenere e cosa ruotare [GEN 7.2] ---------------------------------------
+    # il blocco in cui si era arrivati (l'ultimo se il ciclo è concluso)
     ultimo_blocco = piano_prec["blocchi"][-1]
+    if fino_a_settimana:
+        ultimo_blocco = next(b for b in piano_prec["blocchi"] if any(w["settimana"] == fino_a_settimana for w in b["settimane"]))
     mantieni: dict[str, str] = {}
     da_ruotare: set[str] = set()
     decisioni = []
@@ -280,5 +312,12 @@ def continua_piano(piano_prec: dict, settimane: int = 4, seed: int | None = None
         "decisioni": decisioni,
         "variazioni_volume": variazioni,
         "livello_precedente": LIVELLI[livello],
+        "interrotto_alla_settimana": fino_a_settimana,
+        "settimane_piano_precedente": tot_sett,
     }
+    if fino_a_settimana:
+        piano["avvisi"].insert(
+            0,
+            f"Ripianificato alla settimana {fino_a_settimana} di {tot_sett}: il nuovo piano parte dai carichi e dagli esercizi registrati fin qui.",
+        )
     return piano

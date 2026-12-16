@@ -280,3 +280,22 @@ details.prep .prep-list { list-style: none; padding-left: 0; }
 .prep-sprite.vuoto { visibility: hidden; }
 .prep-cardio { display: flex; flex-wrap: wrap; gap: 12px; margin: 4px 0; }
 .prep-cardio-voce { display: flex; flex-direction: column; align-items: center; gap: 4px; max-width: 110px; text-align: center; }
+
+/* riepilogo del ciclo */
+#riepilogo-ciclo { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 2px dashed var(--border); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 10px 0; }
+.tile { background: var(--card2); border: 2px solid var(--ombra); box-shadow: 3px 3px 0 var(--ombra); padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+.tile strong { font-size: 1.3rem; color: var(--accent); font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; }
+.riep-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 800px) { .riep-grid { grid-template-columns: 1fr; } }
+.riep-sett { width: 100%; }
+.riep-bar { position: relative; display: flex; align-items: center; gap: 6px; font-family: ui-monospace, Consolas, monospace; font-size: 0.85rem; }
+.riep-bar span { display: inline-block; height: 8px; background: var(--ciano); min-width: 2px; max-width: 60%; }
+.riep-ex { list-style: none; padding: 0; margin: 4px 0; }
+.riep-ex li { margin: 4px 0; }
+.stato { display: inline-block; padding: 1px 6px; font-size: 0.75rem; border: 1px solid var(--ombra); }
+.stato.progresso { background: var(--ok); color: #0b1a10; }
+.stato.stallo { background: var(--sotto); color: #1a1300; }
+.stato.regressione { background: var(--oltre); color: #fff; }
+.stato.dati_insufficienti { background: var(--card2); color: var(--muted); }
+.avvisi li.nessun-punto { list-style: none; }

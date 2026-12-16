@@ -19,6 +19,7 @@ from flask import Flask, jsonify, request, send_from_directory
 from generator import genera_piano
 from generator import analysis, config
 from generator.continuation import continua_piano
+from generator.riepilogo import riepilogo_ciclo
 from generator.db import get_db, scheda_breve
 from generator.edits import EditError, aggiungi, modifica_prescrizione, rimuovi, sostituisci
 from generator.profile import DEFAULT, ProfileError
@@ -152,7 +153,17 @@ def continua():
     modifiche = data.get("modifiche_profilo") or {}
     if not isinstance(modifiche, dict):
         raise ApiError("modifiche_profilo: deve essere un oggetto")
-    return jsonify(continua_piano(_piano(data), _settimane(data), _seed(data), modifiche))
+    fino = data.get("fino_a_settimana")
+    try:
+        return jsonify(continua_piano(_piano(data), _settimane(data), _seed(data), modifiche, fino))
+    except ValueError as e:
+        raise ApiError(str(e)) from e
+
+
+@app.post("/api/piani/riepilogo")
+def riepilogo():
+    """Com'è andato il ciclo (anche interrotto a metà), prima di generare il successivo."""
+    return jsonify(riepilogo_ciclo(_piano(_body())))
 
 
 @app.post("/api/piani/sostituisci")

@@ -20,8 +20,9 @@
   <main>
     <!-- ======================= Onboarding ======================= -->
     <section id="vista-profilo" class="card">
-      <h1>Conosciamoci</h1>
-      <p class="muted">Rispondi a qualche domanda: il motore sceglie split, esercizi, volume e carichi con regole fisse e un pizzico di casualità.</p>
+      <div id="riepilogo-ciclo" hidden></div>
+      <h1 id="titolo-profilo">Conosciamoci</h1>
+      <p class="muted" id="intro-profilo">Rispondi a qualche domanda: il motore sceglie split, esercizi, volume e carichi con regole fisse e un pizzico di casualità.</p>
       <form id="form-profilo">
         <fieldset>
           <legend>Chi sei</legend>
@@ -138,13 +139,10 @@
 
       <div class="card">
         <h2>Ciclo successivo</h2>
-        <p class="muted">Finito il mesociclo, rimanda il piano con il diario compilato: il motore tiene le ancore, ruota ciò che è in stallo o ti annoia, aggiorna volume e carichi.</p>
+        <p class="muted">A fine ciclo, o anche a metà se vuoi cambiare qualcosa (giorni, metodologia, infortuni...), apri il riepilogo: vedi com'è andata, riconfermi i parametri e il motore ripianifica dai dati del diario. Tiene le ancore, ruota ciò che è in stallo o non ti piace, aggiorna volume e carichi.</p>
         <div class="row">
-          <label class="inline">Nuovo ciclo di
-            <select id="sel-settimane-cont"><option value="4">4</option><option value="8" selected>8</option><option value="12">12</option></select> settimane
-          </label>
           <button type="button" class="ghost" id="btn-simula">Simula un diario (demo)</button>
-          <button type="button" class="primary" id="btn-continua">Genera il ciclo successivo</button>
+          <button type="button" class="primary" id="btn-continua">Riepilogo e ciclo successivo</button>
         </div>
       </div>
     </section>

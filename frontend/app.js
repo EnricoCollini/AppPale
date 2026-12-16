@@ -13,6 +13,7 @@ const state = {
   settimanaLog: 1,
   diario: false,
   dialog: null, // {modo: "scegli"|"aggiungi", slotId?, sedutaId?, schema?, distretto?}
+  continua: null, // riepilogo del ciclo mentre si riconfermano i parametri per il successivo
 };
 
 // ---------------------------------------------------------------- utilità
@@ -143,7 +144,10 @@ async function onGenera(ev) {
   $("#errori-profilo").hidden = true;
   const body = leggiProfilo();
   try {
-    const piano = await conCaricamento(() => api("/piani/genera", body));
+    const piano = state.continua
+      ? await conCaricamento(() => api("/piani/continua", corpoContinua(body)))
+      : await conCaricamento(() => api("/piani/genera", body));
+    esciDaRiepilogo();
     state.bloccoAttivo = 0;
     salvaPiano(piano);
     mostraPiano();
@@ -152,6 +156,91 @@ async function onGenera(ev) {
     box.textContent = e.message;
     box.hidden = false;
   }
+}
+
+// ------------------------------------------------------ riepilogo del ciclo
+// Si rivede com'è andato il ciclo (anche a metà) e si riconfermano tutti i
+// parametri del profilo, poi il motore ripianifica dai dati del diario.
+const ETICHETTE_STATO = { progresso: "progresso", stallo: "stallo", regressione: "regressione", dati_insufficienti: "pochi dati" };
+
+function corpoContinua(body) {
+  // al backend vanno solo i parametri cambiati: se l'esperienza non cambia,
+  // il motore può ancora decidere da solo il passaggio di livello
+  const vecchio = state.piano.profilo;
+  const modifiche = {};
+  for (const [k, v] of Object.entries(body.profilo)) {
+    if (JSON.stringify(v) !== JSON.stringify(vecchio[k] ?? (Array.isArray(v) ? [] : undefined))) modifiche[k] = v;
+  }
+  if (!body.profilo.sport.length) modifiche.sport = [];
+  return { piano: state.piano, settimane: body.settimane, seed: body.seed, modifiche_profilo: modifiche, fino_a_settimana: state.continua.fino_a_settimana };
+}
+
+function esciDaRiepilogo() {
+  state.continua = null;
+  $("#riepilogo-ciclo").hidden = true;
+  $("#titolo-profilo").textContent = "Conosciamoci";
+  $("#intro-profilo").textContent = "Rispondi a qualche domanda: il motore sceglie split, esercizi, volume e carichi con regole fisse e un pizzico di casualità.";
+  $("#btn-genera").textContent = "Genera la scheda";
+}
+
+async function apriRiepilogo() {
+  const r = await conCaricamento(() => api("/piani/riepilogo", { piano: state.piano }));
+  state.continua = r;
+  impostaProfilo(state.piano.profilo);
+  renderRiepilogo(r);
+  $("#titolo-profilo").textContent = "Riconferma i parametri";
+  $("#intro-profilo").textContent = "Controlla tutto: peso, giorni, metodologia, sport e focus, infortuni, zone. Quello che cambi vale per il prossimo ciclo; il resto lo decide il motore dal diario.";
+  $("#btn-genera").textContent = r.completo ? "Genera il ciclo successivo" : `Ripianifica dalla settimana ${r.settimana_raggiunta}`;
+  mostraProfilo();
+}
+
+function renderRiepilogo(r) {
+  const box = $("#riepilogo-ciclo");
+  box.innerHTML = "";
+  box.hidden = false;
+  const kg = (v) => `${Math.round(v).toLocaleString("it-IT", { useGrouping: "always" })} kg`;
+  const tile = (valore, etichetta) => h("div", { class: "tile" }, h("strong", {}, valore), h("span", { class: "muted small" }, etichetta));
+  const maxT = Math.max(1, ...r.per_settimana.map((w) => w.tonnellaggio_kg));
+  const usaGiorni = r.giorni_suggeriti
+    ? h("button", { type: "button", class: "ghost mini", onclick: () => { $("#form-profilo").elements.giorni.value = r.giorni_suggeriti; toast(`Impostati ${r.giorni_suggeriti} giorni a settimana`); } }, `Usa ${r.giorni_suggeriti} giorni`)
+    : null;
+  box.append(
+    h("div", { class: "row-between" },
+      h("h1", {}, r.completo ? "Ciclo concluso" : r.settimana_raggiunta ? `Ciclo alla settimana ${r.settimana_raggiunta} di ${r.settimane_piano}` : "Riepilogo del ciclo"),
+      h("button", { type: "button", class: "ghost", onclick: () => { esciDaRiepilogo(); mostraPiano(); } }, "Torna al piano"),
+    ),
+    h("div", { class: "tiles" },
+      tile(`${r.settimana_raggiunta}/${r.settimane_piano}`, "settimane fatte"),
+      tile(`${r.sedute_completate}/${r.sedute_pianificate}`, r.completo ? "sedute completate" : "sedute fino a qui"),
+      tile(r.media_sedute_settimana != null ? `${String(r.media_sedute_settimana).replace(".", ",")}/${r.giorni_programmati}` : "–", "sedute a settimana"),
+      tile(kg(r.tonnellaggio_kg), "tonnellaggio registrato"),
+    ),
+    r.suggerimenti.length ? h("ul", { class: "avvisi" }, r.suggerimenti.map((x) => h("li", {}, x)), usaGiorni ? h("li", { class: "nessun-punto" }, usaGiorni) : null) : null,
+    h("div", { class: "riep-grid" },
+      h("div", {},
+        h("h3", {}, "Settimana per settimana"),
+        h("table", { class: "riep-sett" },
+          h("thead", {}, h("tr", {}, h("th", {}, "Sett."), h("th", {}, "Sedute"), h("th", {}, "Tonnellaggio"))),
+          h("tbody", {}, r.per_settimana.map((w) => h("tr", { class: w.percorsa ? "" : "muted" },
+            h("td", {}, `${w.settimana}${w.tipo === "scarico" ? " (scarico)" : ""}`),
+            h("td", {}, w.percorsa ? `${w.completate}/${w.pianificate}${w.saltate ? ` · ${w.saltate} saltate` : ""}` : "–"),
+            h("td", {}, w.tonnellaggio_kg ? h("div", { class: "riep-bar" }, h("span", { style: `width:${(w.tonnellaggio_kg / maxT) * 100}%` }), kg(w.tonnellaggio_kg)) : "–"),
+          ))),
+        ),
+      ),
+      h("div", {},
+        h("h3", {}, "Esercizi"),
+        r.esercizi.length
+          ? h("ul", { class: "riep-ex" }, r.esercizi.slice(0, 12).map((e) => h("li", {},
+              h("span", { class: `stato ${e.stato}` }, ETICHETTE_STATO[e.stato] || e.stato), " ", e.nome,
+              e.variazione_pct != null ? h("span", { class: "muted small" }, ` ${e.variazione_pct > 0 ? "+" : ""}${String(e.variazione_pct).replace(".", ",")}%`) : null,
+              e.e1rm_finale ? h("span", { class: "muted small" }, ` · e1RM ${String(e.e1rm_finale).replace(".", ",")} kg`) : null)))
+          : h("p", { class: "muted" }, "Nessun esercizio registrato nel diario."),
+        r.non_graditi.length ? h("p", { class: "small" }, h("strong", {}, "Non graditi (verranno esclusi): "), r.non_graditi.join(", ")) : null,
+        r.sostituzioni.length ? h("p", { class: "small" }, h("strong", {}, "Sostituiti in palestra: "), r.sostituzioni.map((x) => `${x.pianificato} → ${x.fatto} (${x.volte}×)`).join(", ")) : null,
+      ),
+    ),
+  );
 }
 
 // ------------------------------------------------------------------ piano
@@ -819,13 +908,11 @@ async function cercaEsercizi() {
 }
 
 async function continua() {
-  const settimane = parseInt($("#sel-settimane-cont").value, 10);
-  const nLog = state.piano.blocchi.flatMap((b) => b.sedute.flatMap((s) => s.esercizi)).filter((e) => (e.log || []).length).length;
-  if (!nLog) toast("Il diario è vuoto: il motore assume che il ciclo sia andato come pianificato", 5000);
-  const piano = await conCaricamento(() => api("/piani/continua", { piano: state.piano, settimane }));
-  state.bloccoAttivo = 0;
-  salvaPiano(piano);
-  mostraPiano();
+  await apriRiepilogo();
+}
+
+function haDiario(piano) {
+  return piano.blocchi.some((b) => b.sedute.some((s) => (s.esiti || []).length || s.esercizi.some((e) => (e.log || []).length)));
 }
 
 async function simula() {
@@ -855,8 +942,15 @@ async function carica(ev) {
     piano.analisi = await api("/piani/analizza", { piano });
     state.bloccoAttivo = 0;
     salvaPiano(piano);
-    mostraPiano();
-    toast("Piano caricato. Compila il diario o genera subito il ciclo successivo.");
+    if (haDiario(piano)) {
+      // piano con il diario (dall'app o dalla webapp): si parte dal riepilogo
+      await apriRiepilogo();
+      toast("Piano caricato: ecco com'è andata. Riconferma i parametri e ripianifica, oppure torna al piano.", 6000);
+    } else {
+      esciDaRiepilogo();
+      mostraPiano();
+      toast("Piano caricato. Compila il diario o genera subito il ciclo successivo.");
+    }
   } catch (e) {
     toast(e.message, 6000);
   } finally {
@@ -867,7 +961,7 @@ async function carica(ev) {
 // ------------------------------------------------------------------ avvio
 async function init() {
   $("#form-profilo").addEventListener("submit", onGenera);
-  $("#btn-nuovo").addEventListener("click", mostraProfilo);
+  $("#btn-nuovo").addEventListener("click", () => { esciDaRiepilogo(); mostraProfilo(); });
   $("#btn-scarica").addEventListener("click", scarica);
   $("#file-carica").addEventListener("change", carica);
   $("#btn-continua").addEventListener("click", continua);
