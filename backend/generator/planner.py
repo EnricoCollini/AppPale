@@ -507,9 +507,17 @@ class Generatore:
                     break
             if not fatto:
                 break
-        if solo_aumenti:
-            return
-        self._riduci_eccessi(sedute, obiettivi)
+        if not solo_aumenti:
+            self._riduci_eccessi(sedute, obiettivi)
+        self._rientra_mrv(sedute, obiettivi)
+
+    def _rientra_mrv(self, sedute, obiettivi):
+        """Nessun gruppo oltre l'MRV settimanale (rotazioni e volume indiretto possono sforare)."""
+        for _ in range(60):
+            tot, _ = volume_sedute(sedute)
+            oltre = sorted(((tot.get(g, 0) - t["mrv"], g) for g, t in self.target.items() if tot.get(g, 0) > t["mrv"]), reverse=True)
+            if not oltre or not any(self._togli_serie(sedute, g, tot, self.target[g]["mrv"], obiettivi) for _, g in oltre[:1]):
+                return
 
     def _riduci_eccessi(self, sedute, obiettivi):
         for _ in range(300):
@@ -526,15 +534,23 @@ class Generatore:
             if not fatto:
                 break
 
+    def _sfora_mrv(self, sl, tot) -> bool:
+        """Una serie in più di questo esercizio porterebbe un gruppo oltre l'MRV settimanale?"""
+        return any(h in self.target and tot.get(h, 0) + c > self.target[h]["mrv"] for h, c in sl["esercizio"]["contributi"].items() if c > 0)
+
     def _aggiungi_serie(self, sedute, per, g) -> bool:
         distretto = GRUPPO_A_DISTRETTO.get(g)
         cand = []
+        tot: dict[str, float] = {}
+        for v in per:
+            for h, x in v.items():
+                tot[h] = tot.get(h, 0) + x
         for i, s in enumerate(sedute):
             for sl in s["slots"]:
                 c = sl["esercizio"]["contributi"].get(g, 0)
                 if c < 1:
                     continue
-                if not puo_aggiungere(s, sl, per[i], self.p):
+                if not puo_aggiungere(s, sl, per[i], self.p) or self._sfora_mrv(sl, tot):
                     continue
                 diretto = sl.get("distretto") == distretto or (g == "addome" and sl["ruolo"] == "core")
                 pri = 0 if diretto else (1 if sl["ruolo"] in ("secondario", "accessorio") else 2)
@@ -633,12 +649,12 @@ class Generatore:
             pull = sum(sl["serie"] for s in sedute for sl in s["slots"] if sl["schema"] in pull_s)
             if pull >= push:
                 return
-            _, per = volume_sedute(sedute)
+            tot, per = volume_sedute(sedute)
             cand = [
                 (sl["serie"], i, sl)
                 for i, s in enumerate(sedute)
                 for sl in s["slots"]
-                if sl["schema"] in pull_s and puo_aggiungere(s, sl, per[i], self.p)
+                if sl["schema"] in pull_s and puo_aggiungere(s, sl, per[i], self.p) and not self._sfora_mrv(sl, tot)
             ]
             if cand:
                 min(cand, key=lambda x: x[:2])[2]["serie"] += 1
@@ -647,6 +663,57 @@ class Generatore:
             if not rid:
                 return
             max(rid, key=lambda x: x["serie"])["serie"] -= 1
+
+    def riempi_tempo(self, sedute, usati):
+        """Più giorni o sedute più lunghe = più volume, non sedute più corte.
+
+        Il target base (MEV) con tante sedute finisce prima del tempo indicato:
+        finché le sedute restano sotto il 90% della durata, alza di una serie il
+        volume di partenza dei gruppi, fino al MAV e lasciando 2 serie di margine
+        sotto l'MRV per la rampa del ciclo [GEN 2.4, ENF 2.1]."""
+        soglia = self.p["durata_seduta_min"] * 0.9
+        originali = {g: (t["inizio"], t["tetto"]) for g, t in self.target.items()}
+        alzati = 0
+        for _ in range(8):
+            if sum(durata_seduta(s) for s in sedute) / len(sedute) >= soglia:
+                break
+            prima = sum(sl["serie"] for s in sedute for sl in s["slots"])
+            foto = copy.deepcopy(sedute), {g: dict(t) for g, t in self.target.items()}, set(usati)
+            mossi = False
+            for g, t in self.target.items():
+                if t["tier"] == "ridotto":
+                    continue
+                limite = min(t.setdefault("tetto_base", t["tetto"]), t["mrv"] - 2)
+                if t["inizio"] < limite:
+                    t["inizio"] += 1
+                    t["tetto"] = min(t["mrv"], max(t["tetto"], t["inizio"] + t["inc"] * 2))
+                    mossi = True
+            if not mossi:
+                break
+            self.bilancia(sedute, target_settimana(self.target, 0, 0), usati=usati)
+            tot, _ = volume_sedute(sedute)
+            # niente gruppi oltre il massimo recuperabile (MRV): il volume indiretto
+            # dei multiarticolari conta. Se succede, si torna al giro precedente.
+            sforano = any(tot.get(g, 0) > t["mrv"] for g, t in self.target.items())
+            if sforano or sum(sl["serie"] for s in sedute for sl in s["slots"]) <= prima:
+                sedute[:] = foto[0]
+                self.target = foto[1]
+                usati.clear()
+                usati.update(foto[2])
+                break
+            alzati += 1
+        # il target di partenza diventa quello davvero raggiunto (mai sotto quello base)
+        tot, _ = volume_sedute(sedute)
+        for g, t in self.target.items():
+            base, tetto = originali[g]
+            t["inizio"] = max(base, min(t["inizio"], math.floor(tot.get(g, 0))))
+            t["tetto"] = max(tetto, min(t["tetto"], t["inizio"] + t["inc"] * 2))
+            t.pop("tetto_base", None)
+        if alzati:
+            self.avvisi.append(
+                f"Hai tempo per più lavoro: volume di partenza alzato di {alzati} serie a settimana per gruppo muscolare "
+                f"per riempire le sedute da {self.p['durata_seduta_min']} min (sempre sotto il massimo recuperabile)."
+            )
 
     def controlla_durata(self, sedute):
         limite = self.p["durata_seduta_min"] * 1.1
@@ -841,6 +908,7 @@ class Generatore:
         usati = self.scegli_esercizi(sedute, self.ctx_cont.get("mantieni"))
         self.serie_iniziali(sedute)
         self.bilancia(sedute, target_settimana(self.target, 0, 0), usati=usati)
+        self.riempi_tempo(sedute, usati)
         self.bilancia_push_pull(sedute)
         self.controlla_durata(sedute)
         self.ordina(sedute)

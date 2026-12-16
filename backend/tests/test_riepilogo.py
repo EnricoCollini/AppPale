@@ -92,3 +92,17 @@ def test_da_2_a_4_giorni_usa_il_diario():
     # gli esercizi ad alte ripetizioni (polpacci, alzate) riportano il carico dal diario
     calf = next(ex for s in p2["blocchi"][0]["sedute"] for ex in s["esercizi"] if ex["esercizio"]["id"] == "leg_press_calf_raise")
     assert calf["fonte_carico"] == "storico"
+
+
+def test_piu_giorni_piu_volume_entro_mrv():
+    """Più disponibilità = più volume settimanale, sedute che riempiono il tempo, mai oltre l'MRV."""
+    p2 = genera_piano({**BASE, "giorni": 2}, 4, seed=3)
+    p4 = genera_piano({**BASE, "giorni": 4}, 4, seed=3)
+    s2 = p2["analisi"]["settimane"][0]["serie_totali"]
+    s4 = p4["analisi"]["settimane"][0]["serie_totali"]
+    assert s4 >= s2 * 1.5
+    durate = [s["durata_stimata_min"] for s in p4["blocchi"][0]["sedute"]]
+    assert sum(durate) / len(durate) >= 0.8 * 60
+    for w in p4["analisi"]["settimane"]:
+        for g in w["gruppi"]:
+            assert not g.get("mrv") or g["serie"] <= g["mrv"]
