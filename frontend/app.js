@@ -290,11 +290,65 @@ function renderSedute() {
     cont.append(
       h("div", { class: "card seduta" },
         h("h2", {}, h("span", {}, `${s.giorno} · ${s.nome}`), h("small", {}, `~${s.durata_stimata_min} min · ${s.esercizi.length} esercizi`)),
+        s.preparazione ? riscaldamento(s, blocco, visibili) : null,
         h("div", { class: "table-wrap" }, h("table", {}, h("thead", {}, head), h("tbody", {}, rows))),
         h("div", { class: "actions" }, h("button", { class: "ghost mini", onclick: () => apriDialog({ modo: "aggiungi", sedutaId: s.seduta_id }) }, "+ Aggiungi esercizio")),
+        s.preparazione ? defaticamento(s) : null,
       ),
     );
   }
+}
+
+// ------------------------------------------------- riscaldamento e mobilità
+// Parte informativa e facoltativa: non entra in serie, volume né tonnellaggio.
+function voceMobilita(x) {
+  return h("li", {}, h("strong", {}, x.nome), ` ${x.dosaggio}`, h("span", { class: "muted small" }, ` · ${x.motivo}${x.cue ? ` · ${x.cue}` : ""}`));
+}
+
+function kgAvvicinamento(kg, perc) {
+  const v = Math.round((kg * perc) / 100 / 2.5) * 2.5;
+  return v >= 2.5 ? `${v.toLocaleString("it-IT")} kg` : "a vuoto";
+}
+
+function riscaldamento(s, blocco, visibili) {
+  const pr = s.preparazione;
+  const g = pr.riscaldamento_generale;
+  const a = pr.serie_avvicinamento;
+  let avv = null;
+  if (a) {
+    const ex = s.esercizi.find((x) => x.slot_id === a.slot_id);
+    // kg calcolati sul carico della settimana mostrata (la prima se sono tutte visibili)
+    const w = ex && (ex.settimane.find((x) => x.settimana === visibili[0].settimana) || ex.settimane[0]);
+    const kg = w && w.carico_kg;
+    avv = h("div", {},
+      h("h4", {}, `3. Serie di avvicinamento · ${a.esercizio}`),
+      a.schema.length
+        ? h("ol", { class: "avvicinamento" }, a.schema.map((x) =>
+            h("li", {}, `${x.percentuale}% × ${x.ripetizioni}`, kg ? h("span", { class: "kg" }, ` ${kgAvvicinamento(kg, x.percentuale)}`) : null)))
+        : null,
+      h("p", { class: "muted small" }, a.nota + (kg && visibili.length > 1 ? ` I kg sono calcolati sulla settimana ${w.settimana}.` : "")),
+    );
+  }
+  return h("details", { class: "prep" },
+    h("summary", {}, "Riscaldamento (facoltativo, non conta nel volume)"),
+    h("h4", {}, `1. Generale · ${g.minuti} min`),
+    h("p", { class: "small" }, `${g.opzioni.join(", ")}. Intensità ${g.intensita}. `, h("span", { class: "muted" }, g.perche)),
+    h("h4", {}, "2. Mobilità e attivazione per gli esercizi di oggi"),
+    h("ul", { class: "prep-list" }, pr.riscaldamento_specifico.map(voceMobilita)),
+    avv,
+  );
+}
+
+function defaticamento(s) {
+  const pr = s.preparazione;
+  return h("details", { class: "prep" },
+    h("summary", {}, "Mobilità e defaticamento a fine seduta (facoltativi)"),
+    h("h4", {}, "Mobilità e allungamento"),
+    h("ul", { class: "prep-list" }, pr.mobilita_finale.esercizi.map(voceMobilita)),
+    h("p", { class: "muted small" }, pr.mobilita_finale.nota),
+    h("h4", {}, `Defaticamento · ${pr.defaticamento.minuti} min`),
+    h("p", { class: "small" }, `${pr.defaticamento.attivita}. `, h("span", { class: "muted" }, pr.defaticamento.nota)),
+  );
 }
 
 function rigaEsercizio(ex, blocco, visibili) {

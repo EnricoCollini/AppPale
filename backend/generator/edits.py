@@ -9,7 +9,7 @@ import copy
 import math
 import random
 
-from . import analysis
+from . import analysis, preparazione
 from .db import get_db, scheda_piano
 from .diario import memoria_esercizi
 from .loads import arrotonda, carico_da_e1rm, e1rm, scheda_alternativa
@@ -107,6 +107,7 @@ def _aggiorna(piano: dict) -> dict:
             s["durata_stimata_min"] = round(
                 durata_seduta({"slots": [{"serie": ex["settimane"][0]["serie"], "ruolo": ex["ruolo"]} for ex in s["esercizi"]]})
             )
+    preparazione.aggiungi(piano)
     piano["analisi"] = analysis.analizza(piano)
     return piano
 

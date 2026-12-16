@@ -19,7 +19,7 @@ import random
 import uuid
 from datetime import datetime, timezone
 
-from . import analysis
+from . import analysis, preparazione
 from .config import (
     DISTRETTI_RIP_ALTE,
     SCHEMI_CORE,
@@ -899,6 +899,7 @@ class Generatore:
             "storico": self.ctx_cont.get("storico") or {"cicli_completati": 0, "esercizi": {}, "zone": {}},
             "avvisi": self.ctx_cont.get("avvisi", []) + self.avvisi,
         }
+        preparazione.aggiungi(piano)
         piano["analisi"] = analysis.analizza(piano)
         return piano
 

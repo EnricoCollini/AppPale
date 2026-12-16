@@ -262,3 +262,17 @@ def test_infortuni_multipli_e_avviso_pattern():
 def test_infortunio_non_valido():
     with pytest.raises(ProfileError):
         genera_piano({**BASE, "infortuni": ["testa"]}, 4, seed=1)
+
+
+def test_tutti_gli_sport_e_focus_generano():
+    from generator.config import GRUPPI_PRINCIPALI, SPORT
+
+    ids = {e["id"] for e in get_db().esercizi}
+    for sport, s in SPORT.items():
+        for focus in ("potenziamento", "prevenzione"):
+            r = s[focus]
+            assert r["nota"] and set(r["esercizi_bonus"]) <= ids, (sport, focus)
+            assert set(r["boost"]) <= set(GRUPPI_PRINCIPALI), (sport, focus)
+        for focus in ("potenziamento", "prevenzione", "bilanciato"):
+            p = genera_piano({**BASE, "giorni": 3, "esperienza": "intermedio", "sport": [sport], "focus_sport": focus}, 4, seed=1)
+            assert p["parametri"]["note_sport"] and p["blocchi"][0]["sedute"]

@@ -284,7 +284,39 @@ def build() -> dict:
     }
 
 
+MOBILITA_OUT = ROOT / "data" / "mobilita.json"
+# esercizi di riscaldamento, mobilità e defaticamento che non si usano:
+# attrezzi poco diffusi o movimenti che in sala pesi si vedono di rado
+MOBILITA_ESCLUSI = {"kettlebell_halo", "bear_crawl"}
+
+
+def build_mobilita() -> dict:
+    """Catalogo per riscaldamento, mobilità e defaticamento (preparazione delle sedute)."""
+    raw = json.loads(RAW.read_text(encoding="utf-8"))
+    out = []
+    for m in raw["mobilita_riscaldamento"]:
+        if m["id"] in MOBILITA_ESCLUSI:
+            continue
+        out.append(
+            {
+                "id": m["id"],
+                "nome": m["nome_it"],
+                "categoria": m["categoria"],
+                "zona": m["zona"],
+                "fase": m["fase"],
+                "schemi_collegati": m["schemi_collegati"],
+                "attrezzatura": m["attrezzatura"],
+                "dosaggio": m["dosaggio"],
+                "cue_tecnici": m.get("cue_tecnici", []),
+            }
+        )
+    return {"meta": {"origine": "data/raw/database_esercizi.json (mobilita_riscaldamento)", "totale": len(out)}, "mobilita": out}
+
+
 if __name__ == "__main__":
     db = build()
     OUT.write_text(json.dumps(db, ensure_ascii=False, indent=1), encoding="utf-8")
+    mob = build_mobilita()
+    MOBILITA_OUT.write_text(json.dumps(mob, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"Scritti {mob['meta']['totale']} esercizi di riscaldamento e mobilità in {MOBILITA_OUT}")
     print(f"Scritti {db['meta']['totale_esercizi']} esercizi su {db['meta']['totale_originale']} in {OUT}")
