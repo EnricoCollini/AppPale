@@ -151,7 +151,7 @@ final persone = <Persona>[
   ),
   const Persona(
     nome: 'Chiara',
-    descrizione: 'avanzata 4 giorni, settimane al 70% (molte serie saltate)',
+    descrizione: 'avanzata 4 giorni, salta circa una seduta su tre (settimane tra il 40 e l\'80%)',
     profilo: {'sesso': 'F', 'eta': 31, 'peso_kg': 62, 'giorni': 4, 'esperienza': 'avanzato', 'obiettivo': 'ipertrofia'},
     presenza: 0.7,
     seed: 9,
