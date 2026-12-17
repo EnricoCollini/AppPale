@@ -23,7 +23,9 @@ class ContestoScelta {
     Set<String>? daRuotare,
     Map<String, double>? penalita,
     Set<String>? bonusForte,
-  })  : esclusi = esclusi ?? {},
+    Set<String>? preferiti,
+  })  : preferiti = preferiti ?? {},
+        esclusi = esclusi ?? {},
         gruppiPrioritari = gruppiPrioritari ?? {},
         eserciziBonus = eserciziBonus ?? {},
         daRuotare = daRuotare ?? {},
@@ -43,6 +45,10 @@ class ContestoScelta {
   final Set<String> daRuotare;
   final Map<String, double> penalita;
   final Set<String> bonusForte;
+
+  /// Piano adattato: gli esercizi che c'erano già vincono quasi sempre (vuoto
+  /// nei piani nuovi, che restano identici al builder Python).
+  final Set<String> preferiti;
 }
 
 bool ammessoEsercizio(Json e, ContestoScelta ctx) {
@@ -114,6 +120,7 @@ double peso(Json e, Map slot, ContestoScelta ctx, List<Json> seduta, Set<String>
     if (attr == 'corpo_libero' && const ['push_orizzontale', 'pull_verticale', 'lunge'].contains(e['schema'])) w *= 0.4;
   }
   if (ctx.eta >= 50 && e['carico_assiale_colonna'] == 'alto') w *= 0.6;
+  if (ctx.preferiti.contains(e['id']) && !usatiSettimana.contains(e['id'])) w *= 1000;
   return w;
 }
 

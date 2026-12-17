@@ -361,6 +361,7 @@ class Generatore {
       penalita: penalita,
       bonusForte: focus == 'prevenzione' ? {for (final r in regoleSport.values) ...(r['esercizi_bonus'] as List).cast<String>()} : {},
       daRuotare: {...((ctxCont['da_ruotare'] as List?) ?? const []).cast<String>()},
+      preferiti: {...((ctxCont['preferiti'] as List?) ?? const []).cast<String>()},
     );
     target = calcolaTarget(db, p, ctxCont['delta_volume'] as Map?);
   }
@@ -1101,24 +1102,63 @@ class Generatore {
     return {...blocco, 'sedute': outSedute};
   }
 
+  /// Seduta del generatore ricostruita da una seduta del piano (stessi esercizi,
+  /// stessi slot), con le serie della settimana di carico più vicina a [dalla].
+  Json _sedutaDaPiano(Map s, int dalla) {
+    final t = (db.templates[s['template']] as Map?) ?? const {};
+    final slots = <Json>[];
+    for (final ex in (s['esercizi'] as List)) {
+      final em = ex as Map;
+      final e = db.get((em['esercizio'] as Map)['id'] as String?);
+      if (e == null) continue;
+      final carico = [
+        for (final w in (em['settimane'] as List? ?? const []))
+          if ((w as Map)['tipo'] == 'carico' && w['ponte'] != true) w
+      ];
+      final prima = carico.where((w) => (w['settimana'] as int) <= dalla).toList();
+      final rif = prima.isNotEmpty ? prima.last : (carico.isNotEmpty ? carico.first : null);
+      final sl = _nuovoSlot(em['schema'] as String, em['ruolo'] as String,
+          distretto: em['distretto'] as String?, pref: em['pref'] as String?, chiave: em['chiave_slot'] as String?, prioritario: em['prioritario'] == true);
+      sl['esercizio'] = e;
+      sl['serie'] = ((rif?['serie'] as num?) ?? db.serieMinSlot).toInt();
+      slots.add(sl);
+    }
+    return {
+      'template': s['template'],
+      'nome': s['nome'],
+      'area': {...((s['area'] as List?) ?? const []).cast<String>()},
+      'escludi': {...((t['escludi'] as List?) ?? const []).cast<String>()},
+      'solo': {...((t['solo'] as List?) ?? const []).cast<String>()},
+      'focus': s['focus'],
+      'giorno': s['giorno'],
+      'slots': slots,
+    };
+  }
+
   // ------------------------------------------------------------ main
   Json genera({String? id, String? creatoIl}) {
     final (split, sequenza, avvSplit) = scegliSplit(db, p);
     avvisi.addAll(avvSplit);
-    final sedute = creaSedute(sequenza);
-    final usati = scegliEsercizi(sedute, ctxCont['mantieni'] as Map?);
+    // piano adattato senza cambi di profilo: si riparte dalle sedute che c'erano
+    final fisse = ctxCont['sedute_fisse'] as List?;
+    final sedute = fisse != null ? [for (final s in fisse) _sedutaDaPiano(s as Map, ctxCont['dalla'] as int)] : creaSedute(sequenza);
+    final usati = fisse != null
+        ? {for (final s in sedute) for (final sl in _slots(s)) (sl['esercizio'] as Map)['id'] as String}
+        : scegliEsercizi(sedute, ctxCont['mantieni'] as Map?);
     // piano adattato: blocchi e posizione nella rampa li decide l'adattamento
     final struttura = ctxCont['struttura'] as List?;
     final blocchiDef = struttura != null
         ? [for (final b in struttura) Map<String, dynamic>.from(b as Map)]
         : strutturaBlocchi(settimane, L, p['obiettivo'] as String);
     int rampa(int bIdx) => (blocchiDef[bIdx]['rampa'] as int?) ?? bIdx;
-    serieIniziali(sedute);
-    bilancia(sedute, targetSettimana(target, rampa(0), 0), usati: usati);
-    riempiTempo(sedute, usati);
-    bilanciaPushPull(sedute);
-    controllaDurata(sedute);
-    ordina(sedute);
+    if (fisse == null) {
+      serieIniziali(sedute);
+      bilancia(sedute, targetSettimana(target, rampa(0), 0), usati: usati);
+      riempiTempo(sedute, usati);
+      bilanciaPushPull(sedute);
+      controllaDurata(sedute);
+      ordina(sedute);
+    }
 
     final blocchi = <Json>[];
     var settimaneCarico = 0;

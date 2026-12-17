@@ -24,6 +24,7 @@
 //   blocco.rampa, blocco.k_inizio, blocco.pos_inizio, blocco.ponte, settimana.ponte
 //   piano.adattamenti: [{settimana, data, tipo, modifiche, split, scarico_settimana, note}]
 
+import 'dart:convert';
 import 'dart:math' as math;
 
 import 'analisi.dart' as analisi;
@@ -36,7 +37,11 @@ double sogliaScarico(int livello) => livello >= 3 ? 3 : (livello == 2 ? 7 : 11);
 
 /// Dove si trova il piano all'inizio di una settimana.
 class Posizione {
-  Posizione({required this.rampa, required this.k, required this.pos, required this.contatore, required this.caricoPrima});
+  Posizione({required this.rampa, required this.k, required this.pos, required this.contatore, required this.caricoPrima, this.vuote = 0});
+
+  /// Settimane di fila senza allenamento subito prima (2 o più: rientro).
+  final int vuote;
+  bool get rientro => vuote >= 2;
 
   /// Indice del blocco nella rampa di volume (0 = primo blocco).
   final int rampa;
@@ -71,7 +76,7 @@ int ultimaSettimana(Map piano) {
 /// Posizione all'inizio della settimana [dalla], dai blocchi del piano e dal
 /// volume fatto nelle settimane prima ([volumePct]: settimana -> % del previsto).
 Posizione posizione(Map piano, int dalla, Map<int, int> volumePct) {
-  var rampa = -1, k = 0, pos = 0, caricoPrima = 0;
+  var rampa = -1, k = 0, pos = 0, caricoPrima = 0, vuote = 0;
   var c = 0.0;
   var nuovo = true;
   for (final b in _blocchi(piano)) {
@@ -84,6 +89,14 @@ Posizione posizione(Map piano, int dalla, Map<int, int> volumePct) {
       final ponte = vero(w['ponte']);
       final scarico = w['tipo'] == 'scarico';
       final pct = volumePct[w['settimana']];
+      if (pct == 0) {
+        // settimana senza allenamento: vale come scarico ma la rampa non avanza
+        vuote++;
+        c = 0;
+        nuovo = true;
+        continue;
+      }
+      vuote = 0;
       var azzera = false;
       if (scarico) {
         azzera = true;
@@ -106,6 +119,8 @@ Posizione posizione(Map piano, int dalla, Map<int, int> volumePct) {
     }
   }
   if (rampa < 0) return Posizione(rampa: 0, k: 0, pos: 0, contatore: 0, caricoPrima: 0);
+  // rientro dopo due o più settimane ferme: stesso blocco, rampa dall'inizio
+  if (vuote >= 2) return Posizione(rampa: rampa, k: 0, pos: 0, contatore: 0, caricoPrima: caricoPrima, vuote: vuote);
   if (nuovo || pos >= 4) return Posizione(rampa: rampa + 1, k: 0, pos: 0, contatore: c, caricoPrima: caricoPrima);
   return Posizione(rampa: rampa, k: k, pos: pos, contatore: c, caricoPrima: caricoPrima);
 }
@@ -226,7 +241,9 @@ int _seriePreviste(Map piano, int settimana) {
 // la decidono i blocchi della struttura, e parametri.settimane si corregge dopo.
 
 /// Contesto per il generatore: esercizi da tenere, carichi dal diario, rampa.
-Json _contesto(DatiMotore db, Json piano, int dalla, Posizione pos, List<Json> struttura) {
+Json _contesto(DatiMotore db, Json piano, int dalla, Posizione pos, List<Json> struttura, {bool stesseSedute = false}) {
+  // al rientro dopo settimane ferme i carichi ripartono più bassi
+  final rientro = pos.rientro ? fattoreRientro : 1.0;
   final es = dalla > 1 ? analizzaLog(db, piano, dalla - 1)['esercizi'] as Map : const {};
   final g = ((piano['parametri'] as Map)['crescita_e1rm_settimanale'] as num?)?.toDouble() ?? crescitaSettimanaleDefault;
   final e1rmMap = <String, dynamic>{};
@@ -236,7 +253,7 @@ Json _contesto(DatiMotore db, Json piano, int dalla, Posizione pos, List<Json> s
     if (vm['gradimento'] == 'non_mi_piace') nonGraditi.add(vm['id'] as String);
     final e = vero(vm['e1rm_finale']) ? vm['e1rm_finale'] : (vero(vm['e1rm_alte_rip']) ? vm['e1rm_alte_rip'] : null);
     // misura dell'ultima settimana fatta: la settimana [dalla] è una settimana di carico dopo
-    if (e != null) e1rmMap[vm['id'] as String] = pyRound((e as num) * (1 + g), 1);
+    if (e != null) e1rmMap[vm['id'] as String] = pyRound((e as num) * (1 + g) * rientro, 1);
   }
   // esercizi del piano senza misure: il carico di partenza del piano, cresciuto fin qui
   for (final b in _blocchi(piano)) {
@@ -247,12 +264,17 @@ Json _contesto(DatiMotore db, Json piano, int dalla, Posizione pos, List<Json> s
         if (vero(em['gradimento']) && em['gradimento'] == 'non_mi_piace') nonGraditi.add(eid);
         final base = em['e1rm_kg'] as num?;
         if (!e1rmMap.containsKey(eid) && base != null && base > 0) {
-          e1rmMap[eid] = pyRound(base * math.pow(1 + g, pos.caricoPrima), 1);
+          e1rmMap[eid] = pyRound(base * math.pow(1 + g, pos.caricoPrima) * rientro, 1);
         }
       }
     }
   }
-  final corrente = bloccoDellaSettimana(piano, dalla - 1) ?? bloccoDellaSettimana(piano, dalla) ?? _blocchi(piano).first;
+  // gli esercizi da tenere sono quelli che la settimana [dalla] aveva in programma
+  final corrente = bloccoDellaSettimana(piano, dalla) ?? bloccoDellaSettimana(piano, dalla - 1) ?? _blocchi(piano).first;
+  final preferiti = <String>{
+    for (final s in (corrente['sedute'] as List))
+      for (final ex in (s as Map)['esercizi'] as List) ((ex as Map)['esercizio'] as Map)['id'] as String
+  }..removeAll(nonGraditi);
   final mantieni = <String, String>{};
   final principali = <String, List<String>>{};
   for (final s in (corrente['sedute'] as List)) {
@@ -273,16 +295,23 @@ Json _contesto(DatiMotore db, Json piano, int dalla, Posizione pos, List<Json> s
     'piano_precedente_id': piano['id'],
     'mantieni': mantieni,
     'principali_schema': principali,
+    'preferiti': preferiti.toList()..sort(),
     'e1rm': e1rmMap,
     'delta_volume': storico['delta_volume'] ?? <String, dynamic>{},
     'storico': copiaProfonda(storico),
     'avvisi': <String>[],
     'struttura': struttura,
+    'dalla': dalla,
+    // stesso profilo: le sedute restano quelle che la settimana aveva in programma
+    if (stesseSedute && !vero(corrente['ponte']) && nonGraditi.isEmpty) 'sedute_fisse': copiaProfonda(corrente['sedute']),
     '_non_graditi': nonGraditi.toList()..sort(),
   };
 }
 
 const crescitaSettimanaleDefault = 0.0;
+
+/// Carichi al rientro dopo 2 o più settimane senza allenamento (-7%).
+const fattoreRientro = 0.93;
 
 Json _profilo(Json piano, Map? modifiche, List<String> nonGraditi) {
   final profilo = <String, dynamic>{
@@ -295,6 +324,16 @@ Json _profilo(Json piano, Map? modifiche, List<String> nonGraditi) {
   final esclusi = <String>{...((profilo['esercizi_esclusi'] as List?) ?? const []).cast<String>(), ...nonGraditi};
   profilo['esercizi_esclusi'] = esclusi.toList()..sort();
   return profilo;
+}
+
+/// Le modifiche non cambiano niente del profilo (es. solo lo scarico si sposta).
+bool _stessoProfilo(Json piano, Map? modifiche) {
+  final prima = (piano['profilo'] as Map?) ?? const {};
+  for (final e in (modifiche ?? const {}).entries) {
+    if (e.value == null) continue;
+    if (jsonEncode(e.value) != jsonEncode(prima[e.key])) return false;
+  }
+  return true;
 }
 
 /// Adatta il piano dalla settimana [dalla] (1 = tutto il piano).
@@ -326,6 +365,9 @@ Json adattaPiano(
   final stanco = fatica == 'stanco' && pos.contatore > 0 && dalla > 1 && _principaleInStallo(db, piano, dalla - 1);
   final note = <String>[];
   if (stanco) note.add('Sei stanco e un esercizio principale è fermo: anticipo lo scarico alla settimana $dalla.');
+  if (pos.rientro) {
+    note.add('Rientro dopo ${pos.vuote} settimane senza allenamento: carichi un po\' più bassi (-7%) e rampa dall\'inizio del blocco.');
+  }
 
   final nuoviBlocchi = <Json>[];
   Json? generato;
@@ -383,7 +425,7 @@ Json adattaPiano(
       final dopo = Posizione(rampa: pos.rampa, k: pos.k, pos: pos.pos, contatore: pos.contatore / 2, caricoPrima: pos.caricoPrima);
       final str = strutturaFutura(
           dalla: dalla + 1, fine: totale, livello: livello, obiettivo: parametri['obiettivo'] as String, da: dopo);
-      final ctx2 = _contesto(db, piano, dalla, pos, str);
+      final ctx2 = _contesto(db, piano, dalla, pos, str, stesseSedute: true);
       profilo = _profilo(piano, null, (ctx2['_non_graditi'] as List).cast<String>());
       generato = generaPiano(db, profilo,
           settimane: 4, seed: seed + 1, contesto: ctx2, id: piano['id'] as String?, creatoIl: piano['creato_il'] as String?);
@@ -394,7 +436,8 @@ Json adattaPiano(
   } else {
     final str = strutturaFutura(
         dalla: dalla, fine: fine, livello: livello, obiettivo: parametri['obiettivo'] as String, da: pos, scaricoSubito: stanco);
-    final ctx = _contesto(db, piano, dalla, pos, str);
+    final invariato = _stessoProfilo(piano, modifiche);
+    final ctx = _contesto(db, piano, dalla, pos, str, stesseSedute: invariato);
     profilo = _profilo(piano, modifiche, (ctx['_non_graditi'] as List).cast<String>());
     generato = generaPiano(db, profilo,
         settimane: 4, seed: seed, contesto: ctx, id: piano['id'] as String?, creatoIl: piano['creato_il'] as String?);
@@ -457,6 +500,10 @@ Json? riprogrammaScarico(DatiMotore db, Json piano, {required int dalla, Map<int
   final voluti = {for (final b in str) for (final w in b['settimane'] as List) (w as Map)['settimana']: w['tipo']};
   final attuali = {for (final w in settimaneDelPiano(piano)) if (w.$1 >= dalla) w.$1: w.$2};
   final uguali = voluti.length == attuali.length && voluti.entries.every((e) => attuali[e.key] == e.value);
+  final rientroFatto = ((piano['adattamenti'] as List?) ?? const []).any((a) => (a as Map)['settimana'] == dalla);
+  if (pos.rientro && !rientroFatto) {
+    return adattaPiano(db, piano, dalla: dalla, volumePct: volumePct, fatica: fatica, tipo: 'rientro', data: data);
+  }
   if (uguali) return null;
   return adattaPiano(db, piano, dalla: dalla, volumePct: volumePct, fatica: fatica, tipo: 'scarico', data: data);
 }
