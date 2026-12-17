@@ -1,51 +1,81 @@
-# AppPale Palestra (Android)
+# AppPale Arcade (app completa)
 
-App Flutter da usare in palestra con il piano generato dalla webapp. Funziona offline: il piano vive in un file sul telefono.
+L'app completa di AppPale: **onboarding**, **builder del piano dentro l'app**, diario in palestra, **recap di fine settimana** e **ciclo successivo** generato sul telefono. Funziona offline: niente PC, niente server.
 
-1. Nella webapp sul PC genera il piano e premi **Scarica JSON**; passa il file al telefono (Drive, mail, cavo).
-2. Nell'app: **Importa il piano JSON**.
-3. **Oggi** mostra la prossima seduta: per ogni esercizio vedi serie × ripetizioni, i kg suggeriti, le **ultime 3 serie** che hai fatto (kg × ripetizioni, con la data) e l'**e1RM** stimato. Le ripetizioni proposte sono il valore centrale del range (es. 7 per 6-8) o quelle della piramide. Scrivi kg e ripetizioni serie per serie, oppure premi ✓ se la serie è andata come proposto; se ne fai 2 su 3 lasci vuota la terza o la togli con ✕, se ne fai una in più premi **+ Serie**. Un kg lasciato vuoto prende quello della serie sopra.
-   Con ⇄ cambi esercizio scegliendo tra le alternative del piano: **Solo oggi** (macchina occupata, il piano resta com'è) o **Per tutto il piano** (non ti piace: viene sostituito in tutte le sedute con i kg ricalcolati, e la webapp non lo riproporrà nel ciclo dopo). Oltre alle alternative consigliate puoi **cercare un altro esercizio** in tutto il catalogo (per nome, attrezzo o muscolo). Le serie già registrate restano all'esercizio che hai fatto davvero.
-   **Aggiungi esercizio** in fondo alla seduta: lo cerchi nel catalogo, scegli quante serie e finisce in quella seduta in tutte le settimane, con la stessa prescrizione che gli darebbe la webapp. Un esercizio aggiunto per sbaglio si toglie con il cestino finché non ha serie registrate.
-4. **Seduta completata** o **Salta questa seduta** chiudono la seduta e passano alla prossima. Dal tab **Piano** apri qualsiasi seduta per correggerla o riaprirla.
-5. **Progressi**: kg ed e1RM settimana per settimana per esercizio, tonnellaggio, serie per gruppo muscolare (fatte / pianificate).
-6. Quando tutte le sedute sono completate o saltate l'app propone **Esporta JSON** (salva file o condividi): caricalo nella webapp con **Carica piano** e genera il ciclo successivo.
+È una cartella nuova, separata da `mobile/` (l'app diario che importa il JSON dalla webapp) e dalla webapp: quelle restano com'erano. Ha un altro applicationId (`it.apppale.app`, nome "AppPale Arcade"), quindi si installa **accanto** all'app attuale senza toccarne i dati.
 
-Importando un piano nuovo, la memoria delle ultime serie per esercizio non si perde: passa nello storico del piano nuovo (lo fa anche la webapp quando genera la continuazione).
+## Cosa fa
 
-Stile arcade come la webapp: stessa palette delle animazioni, font pixel (Press Start 2P e Pixelify Sans, SIL Open Font License, licenze in `assets/fonts`), riquadri squadrati. Ogni esercizio mostra la sua animazione pixel art (tocca lo sprite per vederla grande con la tecnica), anche offline.
+1. **Onboarding arcade**: Pale, un kettlebell pixel art, fa le domande del questionario della webapp una alla volta (nome, corpo, stile di vita, livello, obiettivo, giorni e durata, split, zone prioritarie, sport e focus, infortuni, durata del piano), mostra la "scheda giocatore" e genera il piano.
+2. **Piano generato sul telefono** dal motore in `lib/motore/`: è il porting in Dart di `backend/generator`, con lo stesso generatore casuale di Python. A parità di profilo e seed il piano è **identico** a quello della webapp (vedi Test).
+3. **Diario in palestra**: le schermate dell'app `mobile/` (Oggi, Piano, Progressi, swap, aggiunta esercizi, riscaldamento, card di fine seduta).
+4. **Recap di fine settimana**: quando tutte le sedute della settimana hanno un esito, in Oggi e in cima a Piano compare il recap (sedute fatte, volume fatto rispetto al previsto, tonnellate, cosa arriva la settimana dopo) con la domanda sulla fatica (fresco, normale, stanco). **Mantieni** è a un tocco; **Adatta** apre la ripianificazione da quella settimana (giorni, durata, peso, split, durata del piano).
+5. **Fine ciclo**: riepilogo (esercizi in progresso, fermi o in calo, costanza, suggerimenti) e **ciclo successivo** generato sul telefono dai carichi del diario. Lo stesso dal menu con "Adatta il piano da qui".
+6. **Import/export del JSON** restano: per una copia o per usare il piano con la webapp.
+
+## Dati nuovi nel piano JSON (facoltativi)
+
+```json
+"recap_settimane": [{"settimana": 1, "fatica": "normale", "scelta": "mantieni", "data": "2026-12-17",
+                     "sedute_completate": 3, "sedute_pianificate": 3, "volume_pct": 100, "tonnellaggio_kg": 13500}],
+"feedback": {"fatica": 3}
+```
+
+`feedback.fatica` (scala 1-5) è il campo che il motore già usa nel ciclo successivo: con fatica 4 o più il volume riparte più basso. La webapp ignora `recap_settimane`. `volume_pct` di ogni settimana è il dato su cui si appoggerà lo scarico dinamico (settimana sotto il 60% = scarico).
 
 ## Build dell'APK sul PC (Windows)
 
-Serve Flutter **3.50 o più recente** (`flutter upgrade`) e Android Studio con l'Android SDK.
+Come per `mobile/`: Flutter 3.50 o più recente e Android Studio con l'Android SDK.
 
 ```powershell
 cd paleapp\AppPale
 git pull
-cd mobile
+cd app
 flutter pub get
-flutter test                 # test del diario, stessi numeri del backend
+flutter test
 flutter build apk --release
 ```
 
-L'APK è in `mobile\build\app\outputs\flutter-apk\app-release.apk`: copialo sul telefono e aprilo (bisogna consentire l'installazione da origini sconosciute). Con il telefono collegato via USB e il debug USB attivo basta `flutter install` (oppure `flutter run --release`). Da Android Studio: apri la cartella `mobile`, poi *Build > Flutter > Build APK*.
+L'APK è in `app\build\app\outputs\flutter-apk\app-release.apk`. Con il telefono collegato basta `flutter install`.
 
-L'APK release è firmato con la chiave di debug del tuo PC: va bene per installarlo sul tuo telefono, e gli aggiornamenti si installano sopra senza perdere i dati finché compili dallo stesso PC. Se cambi PC, esporta prima il JSON: disinstallare l'app cancella il diario.
-
-## Codice
+## Motore del builder
 
 ```
-lib/diario.dart      regole del diario sul piano JSON (stesse di backend/generator/diario.py)
-lib/archivio.dart    salvataggio del piano sul telefono
-lib/main.dart        app, import/export, tab Oggi e Piano
-lib/seduta.dart      registrazione di una seduta
-lib/progressi.dart   grafici dei progressi
-lib/catalogo.dart    catalogo esercizi offline: ricerca, swap, aggiunta a una seduta
-lib/ricerca.dart     pagina di ricerca nel catalogo
-lib/tema.dart        stile arcade (palette, font, riquadri, barre a blocchi)
-lib/sprite.dart      animazioni pixel art degli esercizi
-assets/catalogo.json generato da backend/scripts/esporta_catalogo.py (non modificarlo a mano)
-assets/animazioni/   copia di shared/animazioni, fatta dallo stesso script
-assets/fonts/        font pixel e licenze
-test/                test; diario_test.dart legge ../shared/diario_esempio.json come il backend
+lib/motore/py.dart            random.Random di Python (Mersenne Twister), round(), ordinamenti stabili
+lib/motore/dati.dart          database esercizi e tabelle (db.py, config.py)
+lib/motore/profilo.dart       profile.py
+lib/motore/selezione.dart     selection.py
+lib/motore/carichi.dart       loads.py
+lib/motore/planner.dart       planner.py + templates.py
+lib/motore/analisi.dart       analysis.py
+lib/motore/preparazione.dart  preparazione.py
+lib/motore/diario_motore.dart diario.py (lettura del diario lato motore)
+lib/motore/continuazione.dart continuation.py
+lib/motore/riepilogo_ciclo.dart riepilogo.py
+lib/motore/motore.dart        facciata usata dall'app (carica gli asset)
+assets/motore/motore.json     dati esportati da tool/esporta_motore.py (non modificarlo a mano)
 ```
+
+Le regole restano scritte una volta sola nel backend Python: quando cambiano, si aggiorna il porting e si rigenerano dati e riferimenti.
+
+```bash
+python app/tool/esporta_motore.py   # dati del motore per l'app
+python app/tool/genera_golden.py    # piani di riferimento per il test di equivalenza
+```
+
+`backend/tests/test_app_motore.py` fallisce se i dati dell'app non sono allineati al backend.
+
+## Test
+
+- `test/motore_golden_test.dart`: per 12 profili (livelli, split, sport, infortuni, zone, 4-8-12 settimane) il motore Dart genera lo **stesso JSON** del builder Python, più ciclo successivo e riepilogo da un diario simulato. Per una verifica più ampia: `python app/tool/genera_golden.py --casuali 120 --file /tmp/casuali.json.gz` e poi `GOLDEN=/tmp/casuali.json.gz flutter test test/motore_golden_test.dart` (120 profili casuali: tutti identici).
+- `test/arcade_test.dart`: onboarding fino al piano salvato, recap con fatica e "mantieni", ciclo successivo generato sul telefono.
+- `test/screenshot_test.dart`: schermate con i font veri, solo con `SCREENSHOT=cartella`.
+- gli altri test vengono dall'app `mobile/` (diario, swap, catalogo, preparazione).
+
+## Prossimi passi
+
+Il recap è il punto d'ingresso dell'adattamento settimanale. Oggi "Adatta" usa la ripianificazione a metà piano già presente nel motore (nuovo ciclo dalla settimana dopo). I passi successivi, come da documento "Piano adattivo settimana per settimana":
+
+1. `adatta_piano`: stesso piano e stessa posizione nella rampa di volume quando si cambia split o giorni;
+2. settimana ponte ("solo la prossima settimana" con meno giorni, poi ritorno al piano);
+3. scarico dinamico: contatore di fatica dalle `volume_pct` dei recap, scarico spostato o anticipato con "stanco".

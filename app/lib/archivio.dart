@@ -42,6 +42,16 @@ class Archivio {
     });
   }
 
+  /// Toglie il piano attuale per ricominciare: resta in piano.archiviato.json
+  /// (la copia di sicurezza no, altrimenti all'avvio tornerebbe lui).
+  Future<void> archivia() async {
+    await _coda.catchError((_) {});
+    final f = await _file('piano.json');
+    if (await f.exists()) await f.rename((await _file('piano.archiviato.json')).path);
+    final bak = await _file('piano.bak.json');
+    if (await bak.exists()) await bak.delete();
+  }
+
   /// Prima di sostituire il piano con uno nuovo ne tiene una copia.
   Future<void> copiaDiSicurezza() async {
     final f = await _file('piano.json');

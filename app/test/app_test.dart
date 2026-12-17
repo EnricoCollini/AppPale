@@ -25,11 +25,12 @@ Future<void> attendiCaricamento(WidgetTester tester) async {
 
 void main() {
   SpriteEsercizio.animazioniAttive = false;
-  testWidgets('senza piano chiede di importarlo', (tester) async {
+  testWidgets('senza piano parte l\'onboarding (o si importa un JSON)', (tester) async {
     final dir = Directory.systemTemp.createTempSync('apppale');
     await tester.pumpWidget(AppPale(archivio: Archivio(dir)));
     await attendiCaricamento(tester);
-    expect(find.text('Importa il piano JSON'), findsOneWidget);
+    expect(find.text('START ▶'), findsOneWidget);
+    expect(find.text('HO GIÀ UN PIANO JSON'), findsOneWidget);
   });
 
   testWidgets('con un piano mostra la prossima seduta e le ultime serie', (tester) async {
@@ -48,6 +49,10 @@ void main() {
     ];
     piano['blocchi'][0]['sedute'][1]['esiti'] = [
       {'settimana': 1, 'stato': 'completata'},
+    ];
+    // il recap della settimana 1 è già stato fatto
+    piano['recap_settimane'] = [
+      {'settimana': 1, 'fatica': 'normale', 'scelta': 'mantieni'},
     ];
     File('${dir.path}/piano.json').writeAsStringSync(jsonEncode(piano));
     await tester.pumpWidget(AppPale(archivio: Archivio(dir)));

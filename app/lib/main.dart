@@ -1,6 +1,9 @@
-// AppPale Palestra: si importa il piano JSON generato dalla webapp, si
-// registrano kg e ripetizioni serie per serie, e a fine ciclo si esporta il
-// JSON da ricaricare nella webapp per generare il ciclo successivo.
+// AppPale Arcade: l'app completa. L'onboarding raccoglie il profilo, il
+// motore del builder (lib/motore, lo stesso della webapp) genera il piano sul
+// telefono, in palestra si registrano kg e ripetizioni serie per serie, a fine
+// settimana c'è il recap e a fine ciclo il ciclo successivo si genera qui,
+// senza PC né connessione. Import/export del JSON restano come copia e per
+// usare il piano con la webapp.
 
 import 'dart:async';
 import 'dart:convert';
@@ -13,7 +16,12 @@ import 'package:share_plus/share_plus.dart';
 import 'archivio.dart';
 import 'catalogo.dart';
 import 'diario.dart';
+import 'mascotte.dart';
+import 'motore/motore.dart';
+import 'nuovo_ciclo.dart';
+import 'onboarding.dart';
 import 'progressi.dart';
+import 'recap.dart';
 import 'seduta.dart';
 import 'sprite.dart';
 import 'tema.dart';
@@ -30,7 +38,7 @@ class AppPale extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'AppPale',
+      title: 'AppPale Arcade',
       debugShowCheckedModeBanner: false,
       theme: Arcade.tema(),
       home: Home(archivio: archivio ?? Archivio()),
@@ -48,6 +56,7 @@ class Stato extends ChangeNotifier {
   Timer? _timer;
 
   Future<void> avvia() async {
+    unawaited(Motore.carica().then((_) {}, onError: (_) {}));
     await IndiceAnimazioni.carica();
     try {
       catalogo = Catalogo.daJson(await rootBundle.loadString('assets/catalogo.json', cache: false));
@@ -80,6 +89,14 @@ class Stato extends ChangeNotifier {
     await archivio.copiaDiSicurezza();
     piano = nuovo;
     await archivio.salva(nuovo);
+    notifyListeners();
+  }
+
+  /// Torna all'onboarding (il piano attuale resta nella copia di sicurezza).
+  Future<void> ricomincia() async {
+    await salvaOra();
+    await archivio.archivia();
+    piano = null;
     notifyListeners();
   }
 
@@ -199,7 +216,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     }
   }
 
-  /// Dopo aver chiuso una seduta: se il ciclo è finito, invita a esportare.
+  /// Dopo aver chiuso una seduta: se il ciclo è finito, propone il ciclo successivo.
   Future<void> dopoEsito() async {
     final piano = stato.piano;
     if (piano == null || prossimoAllenamento(piano) != null || !mounted) return;
@@ -207,26 +224,90 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       context: context,
       builder: (c) => AlertDialog(
         icon: const Icon(Icons.emoji_events_outlined),
-        title: const Text('Ciclo finito!'),
-        content: const Text('Scarica il JSON con il diario e caricalo nella webapp sul PC: genererà il ciclo successivo partendo dai tuoi carichi.'),
+        title: const Text('CICLO FINITO!'),
+        content: const Text('Hai chiuso tutte le sedute. Vediamo com\'è andata e preparo il ciclo successivo partendo dai tuoi carichi.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Dopo')),
-          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Esporta JSON')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Nuovo ciclo')),
         ],
       ),
     );
-    if (ok == true) await esportaPiano();
+    if (ok == true) await nuovoCiclo();
+  }
+
+  /// Fine ciclo (o ripianificazione da [daSettimana]) con il motore sul telefono.
+  Future<void> nuovoCiclo({int? daSettimana}) async {
+    final piano = stato.piano;
+    if (piano == null) return;
+    await stato.salvaOra();
+    if (!mounted) return;
+    final fatto = await Navigator.of(context).push<bool>(MaterialPageRoute(
+      builder: (_) => PaginaNuovoCiclo(piano: piano, daSettimana: daSettimana, onNuovoPiano: stato.sostituisci),
+    ));
+    if (fatto == true && mounted) {
+      setState(() => tab = 0);
+      _avviso(daSettimana == null ? 'Nuovo ciclo pronto: si riparte!' : 'Piano adattato: si riparte dalla prossima seduta');
+    }
+  }
+
+  /// Recap di fine settimana: mantieni (un tocco) o adatta da qui.
+  void recapMantieni(int settimana, String fatica) {
+    final piano = stato.piano!;
+    salvaRecap(piano, datiRecap(piano, settimana), fatica: fatica, scelta: 'mantieni');
+    stato.modificato(subito: true);
+    _avviso('Si continua con il piano: settimana ${settimana + 1}!');
+  }
+
+  Future<void> recapAdatta(int settimana, String fatica) async {
+    final piano = stato.piano!;
+    salvaRecap(piano, datiRecap(piano, settimana), fatica: fatica, scelta: 'adatta');
+    stato.modificato(subito: true);
+    await nuovoCiclo(daSettimana: settimana);
+  }
+
+  Future<void> ricomincia() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Ricominciare da capo?'),
+        content: const Text('Rifai l\'onboarding e generi un piano nuovo. Il piano attuale resta in una copia di sicurezza: '
+            'se vuoi tenerlo, esportalo prima.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('Annulla')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Ricomincia')),
+        ],
+      ),
+    );
+    if (ok == true) await stato.ricomincia();
   }
 
   @override
   Widget build(BuildContext context) {
     if (!stato.caricato) return const Scaffold(body: Center(child: CircularProgressIndicator()));
     final piano = stato.piano;
-    if (piano == null) return Benvenuto(onImporta: importa);
+    if (piano == null) {
+      return Onboarding(
+        onImporta: importa,
+        onPiano: (p) async {
+          await stato.sostituisci(p);
+          if (mounted) setState(() => tab = 0);
+        },
+      );
+    }
 
+    final recap = settimanaDaRecap(piano);
+    final cardRecap = recap == null
+        ? null
+        : CardRecap(
+            key: ValueKey('recap-$recap'),
+            piano: piano,
+            settimana: recap,
+            onMantieni: (f) => recapMantieni(recap, f),
+            onAdatta: (f) => recapAdatta(recap, f),
+          );
     final pagine = [
-      TabOggi(stato: stato, onEsporta: esportaPiano, onEsito: dopoEsito),
-      TabPiano(stato: stato, onEsito: dopoEsito),
+      TabOggi(stato: stato, onEsporta: esportaPiano, onEsito: dopoEsito, onNuovoCiclo: nuovoCiclo, recap: cardRecap),
+      TabPiano(stato: stato, onEsito: dopoEsito, recap: cardRecap),
       TabProgressi(piano: piano),
     ];
     final titoli = ['Allenamento', 'Piano', 'Progressi'];
@@ -234,12 +315,18 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       appBar: AppBar(
         title: Text(titoli[tab].toUpperCase()),
         actions: [
-          IconButton(tooltip: 'Esporta JSON', icon: const Icon(Icons.upload_file), onPressed: esportaPiano),
           PopupMenuButton<String>(
-            onSelected: (v) => v == 'importa' ? importa() : esportaPiano(),
-            itemBuilder: (_) => const [
-              PopupMenuItem(value: 'importa', child: Text('Importa un piano')),
-              PopupMenuItem(value: 'esporta', child: Text('Esporta JSON per la webapp')),
+            onSelected: (v) => switch (v) {
+              'adatta' => nuovoCiclo(daSettimana: settimanaInCorso(piano)),
+              'importa' => importa(),
+              'ricomincia' => ricomincia(),
+              _ => esportaPiano(),
+            },
+            itemBuilder: (_) => [
+              if (settimanaInCorso(piano) != null) const PopupMenuItem(value: 'adatta', child: Text('Adatta il piano da qui')),
+              const PopupMenuItem(value: 'esporta', child: Text('Esporta JSON (copia o webapp)')),
+              const PopupMenuItem(value: 'importa', child: Text('Importa un piano')),
+              const PopupMenuItem(value: 'ricomincia', child: Text('Ricomincia da capo')),
             ],
           ),
         ],
@@ -258,45 +345,14 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   }
 }
 
-class Benvenuto extends StatelessWidget {
-  const Benvenuto({super.key, required this.onImporta});
-  final VoidCallback onImporta;
-
-  @override
-  Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(mainAxisAlignment: MainAxisAlignment.center, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            const Center(child: SpriteEsercizio(esercizioId: 'back_squat_high_bar', lato: 160)),
-            const SizedBox(height: 20),
-            Text('APPPALE',
-                style: t.headlineMedium?.copyWith(shadows: const [Shadow(color: Arcade.rosso, offset: Offset(3, 3))]),
-                textAlign: TextAlign.center),
-            const SizedBox(height: 8),
-            Text(
-              'Genera il piano nella webapp sul PC, scaricalo con "Scarica JSON" e importalo qui. '
-              'In palestra scrivi kg e ripetizioni di ogni serie; a fine ciclo esporti il JSON e lo ricarichi nella webapp.',
-              style: t.bodyMedium,
-              textAlign: TextAlign.center,
-            ),
-            const SizedBox(height: 24),
-            FilledButton.icon(onPressed: onImporta, icon: const Icon(Icons.file_open), label: const Text('Importa il piano JSON')),
-          ]),
-        ),
-      ),
-    );
-  }
-}
-
 // -------------------------------------------------------------------- Oggi
 class TabOggi extends StatelessWidget {
-  const TabOggi({super.key, required this.stato, required this.onEsporta, required this.onEsito});
+  const TabOggi({super.key, required this.stato, required this.onEsporta, required this.onEsito, required this.onNuovoCiclo, this.recap});
   final Stato stato;
   final VoidCallback onEsporta;
   final VoidCallback onEsito;
+  final VoidCallback onNuovoCiclo;
+  final Widget? recap;
 
   @override
   Widget build(BuildContext context) {
@@ -310,17 +366,22 @@ class TabOggi extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.all(4),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              const Center(child: Mascotte(lato: 80, umore: Umore.festa)),
+              const SizedBox(height: 8),
               Text('CICLO FINITO!', style: Theme.of(context).textTheme.titleLarge),
               const SizedBox(height: 8),
               Text('${st.completate} sedute completate, ${st.saltate} saltate. '
-                  'Esporta il JSON e caricalo nella webapp per continuare la preparazione.'),
+                  'Guarda com\'è andata e genera il ciclo successivo: riparte dai tuoi carichi.'),
               const SizedBox(height: 12),
-              FilledButton.icon(onPressed: onEsporta, icon: const Icon(Icons.upload_file), label: const Text('Esporta JSON')),
+              FilledButton.icon(onPressed: onNuovoCiclo, icon: const Icon(Icons.autorenew), label: const Text('Nuovo ciclo')),
+              const SizedBox(height: 8),
+              OutlinedButton.icon(onPressed: onEsporta, icon: const Icon(Icons.upload_file), label: const Text('Esporta JSON')),
             ]),
           ),
         ),
       ]);
     }
+    if (recap != null) return ListView(children: [recap!]);
     return SedutaView(
       key: ValueKey(prossimo.chiave),
       stato: stato,
@@ -334,9 +395,10 @@ class TabOggi extends StatelessWidget {
 
 // ------------------------------------------------------------------- Piano
 class TabPiano extends StatelessWidget {
-  const TabPiano({super.key, required this.stato, required this.onEsito});
+  const TabPiano({super.key, required this.stato, required this.onEsito, this.recap});
   final Stato stato;
   final VoidCallback onEsito;
+  final Widget? recap;
 
   @override
   Widget build(BuildContext context) {
@@ -349,7 +411,9 @@ class TabPiano extends StatelessWidget {
     }
     final st = statoSedute(piano);
     final params = (piano['parametri'] as Map?) ?? {};
+    final recapFatti = {for (final r in recapSalvati(piano)) intero(r['settimana']): r};
     return ListView(padding: const EdgeInsets.only(bottom: 24), children: [
+      ?recap,
       ListTile(
         title: Text(params['split_nome']?.toString() ?? 'Piano'),
         subtitle: Text('${params['settimane'] ?? perSettimana.length} settimane · ${st.completate} completate, ${st.saltate} saltate, ${st.daFare} da fare'),
@@ -357,7 +421,9 @@ class TabPiano extends StatelessWidget {
       for (final w in perSettimana.entries) ...[
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-          child: Text('Settimana ${w.key}${w.value.first.tipo == 'scarico' ? ' · scarico' : ''}',
+          child: Text(
+              'Settimana ${w.key}${w.value.first.tipo == 'scarico' ? ' · scarico' : ''}'
+              '${recapFatti[w.key] != null ? ' · ${recapFatti[w.key]!['fatica']}' : ''}',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
         ),
         for (final a in w.value)
