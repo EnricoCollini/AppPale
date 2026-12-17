@@ -22,7 +22,8 @@ double passoAttrezzo(Map e) =>
 
 double arrotonda(Map e, num kg) {
   final passo = passoAttrezzo(e);
-  final v = (kg / passo).floor() * passo;
+  // al passo più vicino (la mezza in su), come loads.py
+  final v = (kg / passo + 0.5).floor() * passo;
   return v > passo ? v : passo;
 }
 

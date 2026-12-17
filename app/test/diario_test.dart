@@ -180,6 +180,6 @@ void main() {
     expect(panca.containsKey('sostituzione'), isFalse);
     expect(piano['profilo']['esercizi_esclusi'], isEmpty);
     expect((panca['log'] as List).any((v) => (v as Map).containsKey('esercizio_id')), isFalse);
-    expect(prescrizione(panca, 1)['carico_kg'], 60);
+    expect(prescrizione(panca, 1)['carico_kg'], 62.5); // ricalcolato dall'e1RM, al passo più vicino
   });
 }

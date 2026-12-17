@@ -96,6 +96,7 @@ python app/tool/genera_golden.py    # piani di riferimento per il test di equiva
 
 L'adattamento gira tutto nel motore dell'app (`lib/motore/adattamento.dart`); il builder Python non ha ancora l'equivalente, quindi i piani adattati non hanno un test di identità col backend (i piani normali sì, e non cambiano). Restano, dal documento "Piano adattivo settimana per settimana":
 
+I carichi proposti si arrotondano al passo più vicino dell'attrezzo (prima per difetto, che sui pesi piccoli toglieva fino al 20-30%), nel builder Python e nell'app allo stesso modo.
+
 1. suggerimenti automatici nel recap (aderenza bassa due settimane di fila, due principali in stallo, ripetizioni sempre sopra il range);
-2. i carichi si arrotondano per difetto al passo dell'attrezzo (come nel builder): con pesi piccoli il salto è grosso (7,4 kg con manubri a passi di 2 diventano 6). Va deciso insieme al builder Python per non perdere l'identità dei piani;
-3. le soglie dello scarico dinamico vanno verificate su qualche ciclo vero.
+2. le soglie dello scarico dinamico vanno verificate su qualche ciclo vero.

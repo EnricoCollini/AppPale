@@ -375,7 +375,7 @@ double passoKg(Map esercizio) {
 
 /// Kg arrotondati per difetto al passo dell'attrezzo (come arrotonda nel backend).
 double arrotondaKg(double kg, double passo) {
-  final v = (kg / passo + 1e-9).floorToDouble() * passo;
+  final v = (kg / passo + 0.5 + 1e-9).floorToDouble() * passo; // al passo più vicino, come il motore
   return v < passo ? passo : double.parse(v.toStringAsFixed(2));
 }
 
