@@ -72,6 +72,20 @@ class _MascotteState extends State<Mascotte> with SingleTickerProviderStateMixin
   }
 }
 
+/// Pale fermo (niente animazione): per il logo nelle card da condividere.
+class PaleFermo extends StatelessWidget {
+  const PaleFermo({super.key, this.lato = 28, this.colore = Arcade.giallo});
+  final double lato;
+  final Color colore;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+        width: lato,
+        height: lato * 15 / 16,
+        child: CustomPaint(painter: _PittoreMascotte(0, false, false, colore)),
+      );
+}
+
 class _PittoreMascotte extends CustomPainter {
   _PittoreMascotte(this.salto, this.occhiChiusi, this.boccaAperta, this.colore);
   final double salto;

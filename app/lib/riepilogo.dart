@@ -11,6 +11,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
 import 'diario.dart';
+import 'mascotte.dart';
 import 'sessione.dart';
 import 'sprite.dart';
 import 'tema.dart';
@@ -198,6 +199,8 @@ class LogoPaleApp extends StatelessWidget {
 
 Widget _testata(Sessione s, String sottotitolo, Color colore) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Row(children: [
+        const PaleFermo(lato: 30),
+        const SizedBox(width: 8),
         const LogoPaleApp(),
         const Spacer(),
         Text(dataLeggibile(s.data), style: Arcade.titolo(7, color: Arcade.muted)),

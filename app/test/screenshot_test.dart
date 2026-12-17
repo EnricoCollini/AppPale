@@ -7,7 +7,10 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:apppale_app/archivio.dart';
+import 'package:apppale_app/diario.dart';
 import 'package:apppale_app/main.dart';
+import 'package:apppale_app/riepilogo.dart';
+import 'package:apppale_app/tema.dart';
 import 'package:apppale_app/sprite.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -112,5 +115,19 @@ void main() {
     await tester.dragUntilVisible(find.text('CONFERMA ▶'), find.byType(ListView), const Offset(0, -300));
     await tester.pumpAndSettle();
     await foto(tester, '15-ponte');
+  });
+
+  testWidgets('card da condividere', skip: salta != null, (tester) async {
+    final dir = Directory.systemTemp.createTempSync('apppale');
+    await prepara(tester, dir);
+    final piano = pianoDiProva();
+    chiudiSettimana(piano, 1);
+    final a = calendario(piano).first;
+    await tester.pumpWidget(RepaintBoundary(
+      key: const Key('schermo'),
+      child: MaterialApp(theme: Arcade.tema(), home: PaginaRiepilogo(piano: piano, allenamento: a)),
+    ));
+    await tester.pumpAndSettle();
+    await foto(tester, '16-card-condividi');
   });
 }
