@@ -54,12 +54,12 @@ class Risposte {
 }
 
 class Onboarding extends StatefulWidget {
-  const Onboarding({super.key, required this.onPiano, this.onImporta, this.onAccedi});
+  const Onboarding({super.key, required this.onPiano, this.onImporta, this.onProfilo});
   final Future<void> Function(Json piano) onPiano;
   final VoidCallback? onImporta;
 
-  /// Accedi con Google e riprendi il piano salvato sul cloud (null: cloud non attivo).
-  final VoidCallback? onAccedi;
+  /// Apre il profilo dell'account (null: build senza cloud).
+  final VoidCallback? onProfilo;
 
   @override
   State<Onboarding> createState() => _OnboardingState();
@@ -149,7 +149,7 @@ class _OnboardingState extends State<Onboarding> {
       _Fase.titolo => _SchermataTitolo(
           onStart: () => setState(() => fase = _Fase.domande),
           onImporta: widget.onImporta,
-          onAccedi: widget.onAccedi,
+          onProfilo: widget.onProfilo,
         ),
       _Fase.generazione => const _Caricamento(),
       _Fase.pronto => _PianoPronto(
@@ -612,9 +612,9 @@ class _Nota extends StatelessWidget {
 
 // ------------------------------------------------------------- schermate
 class _SchermataTitolo extends StatelessWidget {
-  const _SchermataTitolo({required this.onStart, this.onImporta, this.onAccedi});
+  const _SchermataTitolo({required this.onStart, this.onImporta, this.onProfilo});
   final VoidCallback onStart;
-  final VoidCallback? onImporta, onAccedi;
+  final VoidCallback? onImporta, onProfilo;
 
   @override
   Widget build(BuildContext context) {
@@ -644,9 +644,9 @@ class _SchermataTitolo extends StatelessWidget {
             Lampeggiante(child: Text('PREMI START', textAlign: TextAlign.center, style: Arcade.titolo(11))),
             const SizedBox(height: 12),
             FilledButton(onPressed: onStart, child: const Text('START ▶')),
-            if (onAccedi != null) ...[
+            if (onProfilo != null) ...[
               const SizedBox(height: 8),
-              OutlinedButton.icon(onPressed: onAccedi, icon: const Icon(Icons.cloud_download_outlined), label: const Text('ACCEDI E RIPRENDI IL PIANO')),
+              TextButton.icon(onPressed: onProfilo, icon: const Icon(Icons.account_circle_outlined), label: const Text('PROFILO')),
             ],
             if (onImporta != null) ...[
               const SizedBox(height: 8),

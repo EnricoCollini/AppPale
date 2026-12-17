@@ -57,14 +57,27 @@ flutter build apk --release
 
 L'APK è in `app\build\app\outputs\flutter-apk\app-release.apk`. Con il telefono collegato basta `flutter install`.
 
-## Account e cloud (Firebase, facoltativo)
+## Account e cloud (Firebase)
 
-L'app resta offline: il piano vive sul telefono. Se accedi con Google (dal menu "Account e cloud" o, su un telefono nuovo, con "ACCEDI E RIPRENDI IL PIANO" nella schermata del titolo), il piano con il diario va anche su Firestore, in `utenti/{uid}/piani/attuale` (JSON compresso). Senza rete le modifiche restano in coda e partono quando torna. Se telefono e cloud sono cambiati tutti e due, l'app chiede quale versione tenere (quella scartata del telefono resta in `piano.bak.json`). Dalla pagina Account si può eliminare l'account e i dati sul cloud; il piano sul telefono resta.
+Si entra solo con un account: email e password (con registrazione e "password dimenticata") o Google. Ogni account ha i suoi file sul telefono (`utenti/{uid}/` nella cartella dell'app), quindi due persone sullo stesso telefono non si vedono i piani. L'app resta offline-first: il piano vive sul telefono e si copia su Firestore, che tiene una cache e manda le scritture quando torna la rete. L'invio parte a fine seduta, a ogni cambio del piano (recap, adattamento, nuovo ciclo, import) e comunque qualche secondo dopo ogni modifica o quando l'app va in background.
+
+Su Firestore i dati sono leggibili dalla console:
+
+| Documento | Cosa contiene |
+|---|---|
+| `utenti/{uid}` | profilo: nome, email, altezza, `piano_attivo` |
+| `utenti/{uid}/misure/{aaaa-mm-gg}` | peso e vita nel tempo |
+| `utenti/{uid}/piani/{id piano}` | il piano senza il diario, `modificato_il` |
+| `utenti/{uid}/piani/{id}/sedute/{seduta_id@settimana}` | una seduta fatta: esito e serie di ogni esercizio |
+
+Durante l'allenamento si riscrive solo la scheda della seduta del giorno. I piani dei cicli passati restano come storico. Il piano senza diario pesa ~420 KB per 6 giorni e 12 settimane (Firestore: massimo 1 MiB); oltre 700 KB si salva compresso. Se telefono e cloud sono cambiati tutti e due, l'app chiede quale versione tenere. Dalla pagina Profilo (icona in alto) si segnano peso e misure (l'ultimo peso va anche nel piano, per il ciclo successivo), si esce e si elimina l'account con tutti i dati, sul cloud e sul telefono.
+
+Le build senza `google-services.json` (e i test) partono senza accesso e funzionano solo offline.
 
 Cosa serve:
 
-1. `google-services.json` del progetto Firebase `paleapp-405ec` in `app\android\app\`. **Non è nel repo** (il repo è pubblico; è in `.gitignore`). Senza il file l'app si compila lo stesso e funziona solo offline, senza bottoni di accesso.
-2. In Firebase: Authentication → provider Google attivo, e lo SHA-1 della chiave che firma l'APK (per ora la chiave debug, che firma anche la release) registrato nell'app Android `it.apppale.app`. Dopo aver aggiunto lo SHA-1 va riscaricato `google-services.json`.
+1. `google-services.json` del progetto Firebase `paleapp-405ec` in `app\android\app\`. **Non è nel repo** (il repo è pubblico; è in `.gitignore`).
+2. In Firebase → Authentication: provider **Email/Password** e **Google** attivi, e lo SHA-1 della chiave che firma l'APK registrato nell'app Android `it.apppale.app` (dopo averlo aggiunto va riscaricato `google-services.json`).
 3. Le regole di Firestore in `firestore.rules`: ognuno legge e scrive solo `utenti/{suo uid}`, il resto è chiuso. Per pubblicarle: console Firebase → Firestore Database → Regole → incolla il file → Pubblica. Oppure da riga di comando:
 
 ```powershell

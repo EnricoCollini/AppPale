@@ -13,7 +13,8 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
-import 'account.dart';
+import 'accesso.dart';
+import 'profilo.dart';
 import 'adatta.dart';
 import 'archivio.dart';
 import 'catalogo.dart';
@@ -31,7 +32,8 @@ import 'tema.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // Firebase è facoltativo: senza google-services.json l'app va senza cloud
+  // senza google-services.json (build di prova) Firebase non parte e l'app
+  // va solo offline; con Firebase si entra solo con un account
   final cloud = await CloudFirebase.avvia();
   runApp(AppPale(cloud: cloud));
 }
@@ -47,7 +49,27 @@ class AppPale extends StatelessWidget {
       title: 'AppPale Arcade',
       debugShowCheckedModeBanner: false,
       theme: Arcade.tema(),
-      home: Home(archivio: archivio ?? Archivio(), cloud: cloud),
+      home: cloud == null ? Home(archivio: archivio ?? Archivio()) : PortaAccesso(cloud: cloud!, archivio: archivio ?? Archivio()),
+    );
+  }
+}
+
+/// Senza account la pagina di accesso, con l'account l'app con i suoi dati.
+class PortaAccesso extends StatelessWidget {
+  const PortaAccesso({super.key, required this.cloud, required this.archivio});
+  final Cloud cloud;
+  final Archivio archivio;
+
+  @override
+  Widget build(BuildContext context) {
+    return StreamBuilder<Account?>(
+      stream: cloud.cambiAccount,
+      initialData: cloud.account,
+      builder: (context, snap) {
+        final a = snap.data;
+        if (a == null) return PaginaAccesso(cloud: cloud);
+        return Home(key: ValueKey(a.uid), archivio: archivio.perUtente(a.uid), cloud: cloud);
+      },
     );
   }
 }
@@ -96,10 +118,11 @@ class Stato extends ChangeNotifier {
 
   Future<void> salvaOra() async {
     _timer?.cancel();
+    if (chiuso) return;
     if (piano != null) await archivio.salva(piano!);
     if (statoCloud.sporco) {
       await archivio.scriviStatoCloud(statoCloud.toJson());
-      _timerCloud ??= Timer(const Duration(seconds: 4), inviaCloud);
+      if (!_finito) _timerCloud ??= Timer(const Duration(seconds: 4), inviaCloud);
     }
   }
 
@@ -115,7 +138,7 @@ class Stato extends ChangeNotifier {
     _timerCloud?.cancel();
     _timerCloud = null;
     final c = cloud, p = piano;
-    if (c == null || c.account == null || p == null || !statoCloud.sporco) return;
+    if (chiuso || c == null || c.account == null || p == null || !statoCloud.sporco) return;
     final quando = statoCloud.modificatoIl ?? adessoUtc();
     try {
       await c.carica(p, quando);
@@ -180,26 +203,43 @@ class Stato extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<Account?> accedi() async {
-    final a = await cloud?.accedi();
-    notifyListeners();
-    return a;
-  }
-
+  /// Esce dall'account: il piano resta sul telefono (nella cartella di quell'account).
   Future<void> esci() async {
+    await salvaOra();
     await inviaCloud();
+    chiuso = true;
+    _timerCloud?.cancel();
     await cloud?.esci();
-    statoCloud = StatoCloud(sporco: true, modificatoIl: statoCloud.modificatoIl ?? adessoUtc());
-    await archivio.scriviStatoCloud(statoCloud.toJson());
-    notifyListeners();
   }
 
-  /// Cancella account e dati sul cloud; il piano sul telefono resta.
-  Future<void> eliminaAccount() async {
-    await cloud?.eliminaAccount();
-    statoCloud = StatoCloud(sporco: true, modificatoIl: adessoUtc());
-    await archivio.scriviStatoCloud(statoCloud.toJson());
-    notifyListeners();
+  /// Cancella tutto: dati sul cloud, account e file sul telefono.
+  Future<void> eliminaAccount({String? password}) async {
+    _timer?.cancel();
+    _timerCloud?.cancel();
+    final c = cloud;
+    if (c == null) return;
+    chiuso = true;
+    try {
+      await c.eliminaTutto(password: password);
+    } catch (_) {
+      chiuso = false;
+      rethrow;
+    }
+    await archivio.cancellaTutto();
+  }
+
+  /// Dopo "esci" o "elimina" non si scrive più niente.
+  bool chiuso = false;
+
+  /// Peso nuovo dal profilo: va anche nel profilo del piano, così il
+  /// prossimo ciclo parte dal peso di adesso.
+  void aggiornaPeso(double kg) {
+    final p = piano;
+    if (p == null) return;
+    final profilo = p['profilo'];
+    if (profilo is! Map || numero(profilo['peso_kg']) == kg) return;
+    profilo['peso_kg'] = kg;
+    modificato();
   }
 
   Future<void> sostituisci(Json nuovo) async {
@@ -212,6 +252,7 @@ class Stato extends ChangeNotifier {
     _segnaCambio();
     statoCloud.ricominciato = false;
     await salvaOra();
+    unawaited(inviaCloud());
     notifyListeners();
   }
 
@@ -230,6 +271,7 @@ class Stato extends ChangeNotifier {
     await archivio.salva(nuovo);
     _segnaCambio();
     await salvaOra();
+    unawaited(inviaCloud());
     notifyListeners();
   }
 
@@ -265,11 +307,19 @@ class Stato extends ChangeNotifier {
       ..ricominciato = true
       ..sporco = false;
     await archivio.scriviStatoCloud(statoCloud.toJson());
+    if (cloud?.account != null) {
+      try {
+        await cloud!.archiviaPiano();
+      } catch (_) {}
+    }
     notifyListeners();
   }
 
+  bool _finito = false;
+
   @override
   void dispose() {
+    _finito = true;
     _timer?.cancel();
     _timerCloud?.cancel();
     super.dispose();
@@ -420,6 +470,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
 
   /// Dopo aver chiuso una seduta: se il ciclo è finito, propone il ciclo successivo.
   Future<void> dopoEsito() async {
+    // seduta chiusa: va subito sul cloud
+    unawaited(stato.salvaOra().then((_) => stato.inviaCloud()));
     final piano = stato.piano;
     if (piano == null || prossimoAllenamento(piano) != null || !mounted) return;
     final ok = await showDialog<bool>(
@@ -526,34 +578,21 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     }
   }
 
-  Future<void> apriAccount() async {
+  Future<void> apriProfilo() async {
     await stato.salvaOra();
-    if (!mounted) return;
+    if (!mounted || stato.cloud == null) return;
     await Navigator.of(context).push(MaterialPageRoute<void>(
-      builder: (_) => PaginaAccount(
-        cloud: stato.cloud,
+      builder: (_) => PaginaProfilo(
+        cloud: stato.cloud!,
         statoCloud: stato.statoCloud,
-        onAccedi: stato.accedi,
+        pesoPiano: numero((stato.piano?['profilo'] as Map?)?['peso_kg']),
+        onPeso: stato.aggiornaPeso,
         onEsci: stato.esci,
         onElimina: stato.eliminaAccount,
         onSincronizza: () => sincronizza(avvisa: true),
       ),
     ));
     if (mounted) setState(() {});
-  }
-
-  /// Dal titolo dell'onboarding: accesso con Google e piano dal cloud.
-  Future<void> accediERiprendi() async {
-    try {
-      final a = await stato.accedi();
-      if (a == null) return;
-      // dopo "ricomincia" la copia sul cloud non torna da sola: qui la si chiede apposta
-      stato.statoCloud.ricominciato = false;
-      await sincronizza();
-      if (mounted && stato.piano == null) _avviso('Nessun piano sul cloud per ${a.email ?? a.nome ?? 'questo account'}: creane uno con START');
-    } catch (e) {
-      _avviso(erroreAccesso(e));
-    }
   }
 
   Future<void> ricomincia() async {
@@ -579,7 +618,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     if (piano == null) {
       return Onboarding(
         onImporta: importa,
-        onAccedi: stato.cloud == null ? null : accediERiprendi,
+        onProfilo: stato.cloud?.account == null ? null : apriProfilo,
         onPiano: (p) async {
           await stato.sostituisci(p);
           if (mounted) setState(() => tab = 0);
@@ -607,13 +646,13 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
       appBar: AppBar(
         title: Text(titoli[tab].toUpperCase()),
         actions: [
+          if (stato.cloud?.account != null) IconButton(onPressed: apriProfilo, tooltip: 'Profilo', icon: const Icon(Icons.account_circle_outlined)),
           PopupMenuButton<String>(
             onSelected: (v) => switch (v) {
               'adatta' => adatta(),
               'annulla' => annullaAdattamento(),
               'importa' => importa(),
               'ricomincia' => ricomincia(),
-              'account' => apriAccount(),
               _ => esportaPiano(),
             },
             itemBuilder: (_) => [
@@ -621,8 +660,6 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               if (stato.puoAnnullare) const PopupMenuItem(value: 'annulla', child: Text('Annulla l\'ultimo adattamento')),
               const PopupMenuItem(value: 'esporta', child: Text('Esporta JSON (copia o webapp)')),
               const PopupMenuItem(value: 'importa', child: Text('Importa un piano')),
-              PopupMenuItem(
-                  value: 'account', child: Text(stato.cloud?.account == null ? 'Account e cloud' : 'Account (${stato.cloud!.account!.nome ?? 'Google'})')),
               const PopupMenuItem(value: 'ricomincia', child: Text('Ricomincia da capo')),
             ],
           ),

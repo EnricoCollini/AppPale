@@ -10,10 +10,32 @@ import 'package:path_provider/path_provider.dart';
 import 'diario.dart';
 
 class Archivio {
-  Archivio([this._cartella]);
+  Archivio([this._cartella, this._sotto]);
   Directory? _cartella;
 
-  Future<Directory> _dir() async => _cartella ??= await getApplicationDocumentsDirectory();
+  /// Sottocartella (una per account), creata al primo uso.
+  final String? _sotto;
+  Directory? _pronta;
+
+  Future<Directory> _dir() async {
+    if (_pronta != null) return _pronta!;
+    final base = _cartella ??= await getApplicationDocumentsDirectory();
+    if (_sotto == null) return _pronta = base;
+    final d = Directory('${base.path}/$_sotto');
+    await d.create(recursive: true);
+    return _pronta = d;
+  }
+
+  /// I file di un account: chi entra con un altro account non vede il piano del primo.
+  Archivio perUtente(String uid) => Archivio(_cartella, 'utenti/$uid');
+
+  /// Cancella tutti i file dell'account (eliminazione dell'account).
+  Future<void> cancellaTutto() async {
+    await _coda.catchError((_) {});
+    final d = await _dir();
+    if (_sotto != null && await d.exists()) await d.delete(recursive: true);
+    _pronta = null;
+  }
   Future<File> _file(String nome) async => File('${(await _dir()).path}/$nome');
 
   Future<Json?> carica() async {
