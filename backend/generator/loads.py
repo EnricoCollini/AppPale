@@ -39,7 +39,8 @@ def passo_attrezzo(e: dict) -> float:
 
 def arrotonda(e: dict, kg: float) -> float:
     passo = passo_attrezzo(e)
-    v = math.floor(kg / passo) * passo
+    # al passo più vicino (la mezza in su): per difetto i pesi piccoli perdevano fino al 20-30%
+    v = math.floor(kg / passo + 0.5) * passo
     return max(v, passo)
 
 

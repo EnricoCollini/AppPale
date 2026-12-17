@@ -40,6 +40,10 @@ Il servizio è stateless: il piano è un JSON che il client conserva e rimanda.
 | POST | `/api/piani/analizza` | `{piano}` | Ricalcola l'analisi |
 | POST | `/api/piani/simula-log` | `{piano, seed?}` | Solo demo: riempie il diario |
 
+## App completa: AppPale Arcade
+
+In `app/` c'è l'app completa: onboarding arcade, **builder dentro l'app** (il motore di `backend/generator` portato in Dart, piani identici a parità di seed), diario, recap di fine settimana e ciclo successivo generato sul telefono, tutto offline. Si installa accanto all'app diario qui sotto. Dettagli in [app/README.md](app/README.md).
+
 ## App Android
 
 In `mobile/` c'è l'app Flutter da usare in palestra: importa il JSON del piano, registra kg e ripetizioni serie per serie, segna le sedute completate o saltate e a fine ciclo esporta il JSON da ricaricare qui per la continuazione. Istruzioni e build dell'APK in [mobile/README.md](mobile/README.md).

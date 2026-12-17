@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Splash di avvio: Pale sullo sfondo arcade (generato da app/tool/icona_pale.py) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@color/sfondo_arcade" />
+    <item>
+        <bitmap android:gravity="center" android:src="@drawable/splash_pale" />
+    </item>
+</layer-list>

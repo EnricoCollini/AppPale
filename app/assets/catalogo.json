@@ -1,0 +1,5656 @@
+{
+ "descrizione": "Generato da backend/scripts/esporta_catalogo.py: non modificare a mano.",
+ "esercizi": [
+  {
+   "id": "dumbbell_lateral_raise",
+   "nome": "Alzate laterali con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_laterali",
+   "cue_tecnici": [
+    "Gomiti leggermente flessi e un po' più alti dei polsi",
+    "Niente slancio: sali in 1 s, scendi in 2–3 s"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle"
+   ],
+   "gruppi": {
+    "deltoidi_laterali": 1.0,
+    "trapezio": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_lateral_raise",
+    "lateral_raise_machine"
+   ]
+  },
+  {
+   "id": "dumbbell_curl",
+   "nome": "Curl con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Gomiti fermi ai fianchi, supina il polso mentre sali",
+    "Niente slancio col busto"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_curl",
+    "barbell_curl",
+    "preacher_curl_machine"
+   ]
+  },
+  {
+   "id": "lat_pulldown",
+   "nome": "Lat machine",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Presa poco oltre le spalle, cosce bloccate sotto il pad",
+    "Tira la barra al petto alto portando i gomiti verso i fianchi",
+    "Niente slancio col busto all'indietro"
+   ],
+   "controindicazioni": [
+    "Non tirare dietro la nuca"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "assisted_pull_up_machine",
+    "machine_pulldown"
+   ]
+  },
+  {
+   "id": "leg_extension",
+   "nome": "Leg extension",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "quadricipiti",
+   "cue_tecnici": [
+    "Asse della macchina allineato al ginocchio",
+    "Pausa in estensione completa, discesa lenta"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore femoro-rotuleo: limitare l'ampiezza dove fa male"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "spanish_squat"
+   ]
+  },
+  {
+   "id": "leg_press",
+   "nome": "Leg press 45°",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bacino e lombari sempre a contatto con lo schienale",
+    "Scendi solo fin dove il bacino non si stacca",
+    "Non bloccare di scatto le ginocchia in estensione"
+   ],
+   "controindicazioni": [
+    "Evitare il distacco del bacino in basso in caso di problemi lombari",
+    "Non bloccare le ginocchia a fine spinta"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "goblet_squat_dumbbell",
+    "smith_machine_squat"
+   ]
+  },
+  {
+   "id": "barbell_bench_press",
+   "nome": "Panca piana con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "panca",
+    "rack"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Scapole addotte e depresse, piedi a terra, leggero arco",
+    "Barra sulla parte bassa del petto, avambracci verticali",
+    "Spingi indietro verso il rack, non solo in alto"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso",
+    "Usare fermi di sicurezza o uno spotter con carichi alti"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5,
+    "dorsali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 150,
+    "max_sec": 240
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "seated_cable_row",
+   "nome": "Pulley basso",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Busto fermo e verticale: niente dondolio",
+    "Tira verso l'ombelico, scapole indietro e in basso"
+   ],
+   "controindicazioni": [
+    "Mantenere la schiena neutra in allungamento"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "machine_row",
+    "chest_supported_dumbbell_row",
+    "inverted_row"
+   ]
+  },
+  {
+   "id": "cable_pushdown",
+   "nome": "Pushdown al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "tricipiti",
+   "cue_tecnici": [
+    "Gomiti fermi ai fianchi, spalle basse",
+    "Estendi fino in fondo, risali lento"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "tricep_extension_machine",
+    "overhead_dumbbell_extension",
+    "skull_crusher"
+   ]
+  },
+  {
+   "id": "back_squat_high_bar",
+   "nome": "Squat con bilanciere (high bar)",
+   "attrezzatura": [
+    "bilanciere",
+    "rack"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bilanciere sul trapezio, gomiti sotto la barra",
+    "Inspira e contrai l'addome prima di scendere (bracing)",
+    "Scendi almeno al parallelo, ginocchia nella direzione delle punte"
+   ],
+   "controindicazioni": [
+    "Cautela con ernie o protrusioni lombari: preferire belt squat o leg press",
+    "Usare un rack con fermi di sicurezza",
+    "Richiede mobilità adeguata di caviglia e anca"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "femorali": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 10,
+   "range_ripetizioni_consigliato": {
+    "min": 4,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 150,
+    "max_sec": 240
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "hack_squat",
+    "belt_squat"
+   ]
+  },
+  {
+   "id": "bulgarian_split_squat_dumbbell",
+   "nome": "Bulgarian split squat con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Dorso del piede posteriore sulla panca",
+    "Scendi in verticale, controlla il ginocchio anteriore"
+   ],
+   "controindicazioni": [
+    "La presa può limitare il carico: usare fasce se necessario"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_bulgarian_split_squat"
+   ]
+  },
+  {
+   "id": "standing_calf_raise_machine",
+   "nome": "Calf raise in piedi alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "polpacci",
+   "cue_tecnici": [
+    "Ginocchia tese ma non bloccate",
+    "Pausa di 1–2 s in allungamento"
+   ],
+   "controindicazioni": [
+    "Carico sulle spalle: cautela con problemi cervicali"
+   ],
+   "gruppi": {
+    "polpacci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
+  },
+  {
+   "id": "cable_crossover",
+   "nome": "Croci ai cavi",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "pettorali",
+   "cue_tecnici": [
+    "Passo avanti, busto leggermente inclinato",
+    "Chiudi le mani davanti al petto con gomiti morbidi"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "pec_deck",
+    "dumbbell_fly"
+   ]
+  },
+  {
+   "id": "hammer_curl",
+   "nome": "Curl a martello",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Presa neutra (pollici in alto) per tutto il movimento",
+    "Gomiti fermi"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0,
+    "avambracci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_curl",
+    "barbell_curl"
+   ]
+  },
+  {
+   "id": "barbell_curl",
+   "nome": "Curl con bilanciere",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Presa a larghezza spalle, gomiti fermi",
+    "Niente slancio dei fianchi"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico",
+    "Con dolore ai polsi preferire la barra EZ"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_curl",
+    "cable_curl",
+    "preacher_curl_machine"
+   ]
+  },
+  {
+   "id": "face_pull",
+   "nome": "Face pull",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Corda al cavo alto, tira verso la fronte aprendo le mani",
+    "Finisci con le mani all'altezza delle orecchie (extrarotazione)"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 1.0,
+    "dorsali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "band_pull_apart",
+    "reverse_pec_deck",
+    "rear_delt_dumbbell_fly",
+    "cable_external_rotation"
+   ]
+  },
+  {
+   "id": "barbell_hip_thrust",
+   "nome": "Hip thrust con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "panca"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Scapole appoggiate sul bordo della panca, bilanciere imbottito sull'anca",
+    "In alto tibie verticali e bacino in retroversione",
+    "Mento verso il petto: non iperestendere il collo"
+   ],
+   "controindicazioni": [
+    "Usare un pad sul bilanciere per proteggere le creste iliache"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hip_thrust_machine",
+    "cable_pull_through",
+    "single_leg_glute_bridge"
+   ]
+  },
+  {
+   "id": "lying_leg_curl",
+   "nome": "Leg curl sdraiato",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "femorali",
+   "cue_tecnici": [
+    "Bacino premuto sul pad, non sollevare il sedere",
+    "Discesa lenta in 2–3 s"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "polpacci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "seated_leg_curl",
+   "nome": "Leg curl seduto",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "femorali",
+   "cue_tecnici": [
+    "Busto leggermente in avanti per allungare i femorali",
+    "Fermacosce ben stretto"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "polpacci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "seated_dumbbell_shoulder_press",
+   "nome": "Lento seduto con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Schienale quasi verticale, manubri all'altezza delle orecchie",
+    "Gomiti leggermente avanti rispetto al busto"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "shoulder_press_machine",
+    "smith_shoulder_press",
+    "barbell_overhead_press"
+   ]
+  },
+  {
+   "id": "incline_dumbbell_press",
+   "nome": "Panca inclinata con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Panca a 30° circa: più inclinata diventa una spinta per le spalle",
+    "Manubri all'altezza della parte alta del petto"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5,
+    "tricipiti": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_bench_press",
+    "incline_barbell_bench_press",
+    "chest_press_machine"
+   ]
+  },
+  {
+   "id": "dumbbell_bench_press",
+   "nome": "Panca piana con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Scapole addotte e depresse, leggero arco",
+    "Manubri scendono ai lati del petto, gomiti a 45–60°",
+    "Spingi in alto convergendo leggermente"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_bench_press",
+    "chest_press_machine",
+    "barbell_bench_press"
+   ]
+  },
+  {
+   "id": "pec_deck",
+   "nome": "Pectoral machine",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "pettorali",
+   "cue_tecnici": [
+    "Maniglie all'altezza del petto, gomiti leggermente piegati",
+    "Scapole ferme contro lo schienale"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_crossover",
+    "dumbbell_fly"
+   ]
+  },
+  {
+   "id": "front_plank",
+   "nome": "Plank",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_extension",
+   "distretto": null,
+   "cue_tecnici": [
+    "Gomiti sotto le spalle, corpo in linea retta",
+    "Bacino leggermente in retroversione, glutei contratti"
+   ],
+   "controindicazioni": [
+    "Cautela con ipertensione (non trattenere il respiro)"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 60,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "dead_bug"
+   ]
+  },
+  {
+   "id": "one_arm_dumbbell_row",
+   "nome": "Rematore con manubrio a un braccio",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Mano e ginocchio sulla panca, schiena piatta",
+    "Tira il gomito verso l'anca, non verso l'alto"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica; non ruotare il busto per alzare di più"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "single_arm_cable_row"
+   ]
+  },
+  {
+   "id": "reverse_pec_deck",
+   "nome": "Reverse pec deck",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Petto contro lo schienale, braccia quasi tese",
+    "Apri spingendo con i gomiti"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 1.0,
+    "dorsali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "band_pull_apart",
+    "rear_delt_dumbbell_fly",
+    "face_pull",
+    "cable_rear_delt_fly"
+   ]
+  },
+  {
+   "id": "conventional_deadlift",
+   "nome": "Stacco da terra",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Barra sopra il centro del piede, tibie quasi a contatto",
+    "Attiva i dorsali (spalle 'in tasca') e togli il gioco dalla barra",
+    "Spingi il pavimento, la barra sale a contatto con le gambe"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con ernie o protrusioni lombari sintomatiche",
+    "Non arrotondare la zona lombare sotto carico"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 1.0,
+    "erettori": 1.0,
+    "quadricipiti": 0.5,
+    "trapezio": 0.5,
+    "dorsali": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 2,
+    "max": 6,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 180,
+    "max_sec": 300
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "trap_bar_deadlift",
+    "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "barbell_romanian_deadlift",
+   "nome": "Stacco rumeno con bilanciere",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Parti dall'alto, ginocchia leggermente flesse e ferme",
+    "Barra a contatto con le cosce, fianchi indietro",
+    "Scendi finché la schiena resta neutra (di solito a metà tibia)"
+   ],
+   "controindicazioni": [
+    "Cautela con ernie o protrusioni lombari"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "glutei": 1.0,
+    "erettori": 0.5,
+    "avambracci": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 9,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_romanian_deadlift",
+    "trap_bar_deadlift"
+   ]
+  },
+  {
+   "id": "hip_abduction_machine",
+   "nome": "Abductor machine",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "cue_tecnici": [
+    "Busto inclinato leggermente in avanti per più gluteo",
+    "Apri con controllo, pausa 1 s"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "glutei": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_hip_abduction",
+    "side_lying_hip_abduction"
+   ]
+  },
+  {
+   "id": "dumbbell_walking_lunge",
+   "nome": "Affondi in camminata con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Manubri ai fianchi, passi lunghi e controllati",
+    "Ginocchio posteriore vicino a terra ad ogni passo"
+   ],
+   "controindicazioni": [
+    "Serve spazio libero; ripetizioni contate per gamba"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "cable_lateral_raise",
+   "nome": "Alzata laterale al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_laterali",
+   "cue_tecnici": [
+    "Cavo basso, la maniglia parte da davanti o da dietro il corpo",
+    "Tensione costante per tutta l'ampiezza"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle"
+   ],
+   "gruppi": {
+    "deltoidi_laterali": 1.0,
+    "trapezio": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_lateral_raise",
+    "lateral_raise_machine"
+   ]
+  },
+  {
+   "id": "seated_calf_raise_machine",
+   "nome": "Calf raise seduto",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "polpacci",
+   "cue_tecnici": [
+    "Ginocchia a 90°: lavora soprattutto il soleo",
+    "Ampiezza completa"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "polpacci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
+  },
+  {
+   "id": "chest_press_machine",
+   "nome": "Chest press alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Maniglie all'altezza del petto medio",
+    "Scapole addotte e appoggiate allo schienale"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "crunch",
+   "nome": "Crunch",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "isolamento",
+   "distretto": "addome",
+   "cue_tecnici": [
+    "Arrotola la colonna sollevando le scapole",
+    "Mani alle tempie senza tirare la testa"
+   ],
+   "controindicazioni": [
+    "Cautela con ernia discale (flessione ripetuta)",
+    "Cautela con problemi cervicali"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 25,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "ab_crunch_machine",
+    "cable_crunch"
+   ]
+  },
+  {
+   "id": "overhead_cable_extension",
+   "nome": "Estensioni sopra la testa al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "tricipiti",
+   "cue_tecnici": [
+    "Di spalle al cavo, corda dietro la testa",
+    "Estendi in avanti e in alto, gomiti fermi"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "overhead_dumbbell_extension",
+    "skull_crusher"
+   ]
+  },
+  {
+   "id": "goblet_squat_dumbbell",
+   "nome": "Goblet squat con manubrio",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Manubrio verticale contro lo sterno, gomiti sotto",
+    "Scendi tra le gambe con il busto eretto",
+    "In basso i gomiti stanno all'interno delle ginocchia"
+   ],
+   "controindicazioni": [
+    "Il carico è limitato dalla presa: quando diventa leggero passare al bilanciere"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "leg_press"
+   ]
+  },
+  {
+   "id": "hack_squat",
+   "nome": "Hack squat",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Schiena e bacino aderenti allo schienale",
+    "Scendi in profondità mantenendo i talloni a terra",
+    "Non bloccare le ginocchia in alto"
+   ],
+   "controindicazioni": [
+    "Il carico grava sulle spalle: cautela con problemi cervicali o di spalla"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "heels_elevated_goblet_squat",
+    "front_squat"
+   ]
+  },
+  {
+   "id": "barbell_overhead_press",
+   "nome": "Lento avanti con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "rack"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Presa poco oltre le spalle, avambracci verticali",
+    "Glutei e addome contratti, sposta la testa per far passare la barra",
+    "In alto la barra è sopra il centro del piede"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press",
+    "Carico assiale: cautela con problemi lombari (non inarcare)"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5,
+    "pettorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 150,
+    "max_sec": 240
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "standing_dumbbell_shoulder_press",
+    "smith_shoulder_press"
+   ]
+  },
+  {
+   "id": "incline_barbell_bench_press",
+   "nome": "Panca inclinata con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "panca",
+    "rack"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Panca a 30° circa, barra sulla parte alta del petto",
+    "Scapole addotte per tutta la ripetizione"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso",
+    "Usare fermi di sicurezza o uno spotter"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5,
+    "tricipiti": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 5,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "incline_dumbbell_press",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "machine_row",
+   "nome": "Rematore alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Petto sul pad per tutta la serie",
+    "Tira con i gomiti, non con le mani"
+   ],
+   "controindicazioni": [
+    "Ottimo con problemi lombari: nessun carico sulla colonna"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "seated_cable_row",
+    "chest_supported_dumbbell_row",
+    "inverted_row"
+   ]
+  },
+  {
+   "id": "barbell_bent_over_row",
+   "nome": "Rematore con bilanciere",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Busto a 30–45°, schiena neutra, ginocchia morbide",
+    "Tira il bilanciere verso l'ombelico",
+    "Niente slancio col busto"
+   ],
+   "controindicazioni": [
+    "Carico isometrico elevato sulla zona lombare: cautela con lombalgia"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5,
+    "erettori": 0.5,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "chest_supported_dumbbell_row",
+    "dumbbell_bent_over_row",
+    "inverted_row"
+   ]
+  },
+  {
+   "id": "shoulder_press_machine",
+   "nome": "Shoulder press alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Schiena appoggiata, maniglie all'altezza delle spalle",
+    "Spingi in alto senza staccare la zona lombare"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "seated_dumbbell_shoulder_press",
+    "smith_shoulder_press"
+   ]
+  },
+  {
+   "id": "side_plank",
+   "nome": "Side plank",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_lateral_flexion",
+   "distretto": null,
+   "cue_tecnici": [
+    "Piedi sovrapposti o sfalsati, corpo in linea",
+    "Spingi il bacino in alto, non lasciarlo cadere"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore alla spalla d'appoggio"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 45,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "dumbbell_suitcase_hold",
+    "short_lever_copenhagen_plank"
+   ]
+  },
+  {
+   "id": "dumbbell_romanian_deadlift",
+   "nome": "Stacco rumeno con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Manubri vicini alle cosce, ginocchia leggermente flesse e ferme",
+    "Fianchi indietro finché senti tirare i femorali",
+    "Schiena neutra: fermati prima che si arrotondi"
+   ],
+   "controindicazioni": [
+    "Cautela con lombalgia; ridurre l'ampiezza se la schiena si flette"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "glutei": 1.0,
+    "erettori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_pull_through",
+    "trap_bar_deadlift",
+    "barbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "pull_up",
+   "nome": "Trazioni presa prona",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Presa prona poco oltre le spalle, parti a braccia tese",
+    "Petto verso la barra, spalle lontane dalle orecchie",
+    "Niente kipping: corpo fermo"
+   ],
+   "controindicazioni": [
+    "Cautela con tendinopatie di gomito"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 8,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "machine_pulldown",
+    "close_grip_lat_pulldown"
+   ]
+  },
+  {
+   "id": "hip_adduction_machine",
+   "nome": "Adductor machine",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "adduttori",
+   "cue_tecnici": [
+    "Parti da un'apertura confortevole, chiudi con controllo",
+    "Pausa 1 s a gambe chiuse"
+   ],
+   "controindicazioni": [
+    "Cautela con lesioni recenti all'inguine"
+   ],
+   "gruppi": {
+    "adduttori": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "dumbbell_reverse_lunge",
+   "nome": "Affondo indietro con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Passo indietro controllato, busto stabile",
+    "Spingi con il tallone anteriore per tornare"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "lateral_raise_machine",
+   "nome": "Alzate laterali alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_laterali",
+   "cue_tecnici": [
+    "Asse della macchina allineato alla spalla",
+    "Spingi con i gomiti, non con le mani"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle"
+   ],
+   "gruppi": {
+    "deltoidi_laterali": 1.0,
+    "trapezio": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_lateral_raise",
+    "cable_lateral_raise"
+   ]
+  },
+  {
+   "id": "rear_delt_dumbbell_fly",
+   "nome": "Alzate posteriori con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Busto flesso o petto su panca inclinata",
+    "Apri con i gomiti leggermente flessi, senza slancio"
+   ],
+   "controindicazioni": [
+    "Cautela con lombalgia nella versione a busto flesso"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 1.0,
+    "dorsali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "reverse_pec_deck",
+    "cable_rear_delt_fly",
+    "band_pull_apart"
+   ]
+  },
+  {
+   "id": "leg_press_calf_raise",
+   "nome": "Calf raise alla leg press",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "polpacci",
+   "cue_tecnici": [
+    "Avampiede sul bordo basso della pedana",
+    "Ginocchia tese, non sbloccare i fermi di sicurezza a vuoto"
+   ],
+   "controindicazioni": [
+    "Tenere i fermi di sicurezza della pressa inseriti"
+   ],
+   "gruppi": {
+    "polpacci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_single_leg_calf_raise"
+   ]
+  },
+  {
+   "id": "dumbbell_fly",
+   "nome": "Croci con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "isolamento",
+   "distretto": "pettorali",
+   "cue_tecnici": [
+    "Gomiti leggermente flessi e fissi",
+    "Scendi finché senti allungare il petto, non oltre"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle",
+    "Carichi moderati: la leva è lunga"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "pec_deck",
+    "cable_crossover"
+   ]
+  },
+  {
+   "id": "cable_crunch",
+   "nome": "Crunch al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "addome",
+   "cue_tecnici": [
+    "In ginocchio, corda ai lati della testa",
+    "Arrotola la colonna: i fianchi restano fermi"
+   ],
+   "controindicazioni": [
+    "Cautela con ernia discale"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "ab_crunch_machine",
+    "hanging_leg_raise"
+   ]
+  },
+  {
+   "id": "cable_curl",
+   "nome": "Curl al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Cavo basso, barra o corda",
+    "Gomiti fermi, tensione costante"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_curl",
+    "barbell_curl",
+    "preacher_curl_machine"
+   ]
+  },
+  {
+   "id": "preacher_curl_machine",
+   "nome": "Curl alla panca Scott",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Braccia ben appoggiate sul pad",
+    "Discesa controllata fino quasi a estensione, senza rimbalzo"
+   ],
+   "controindicazioni": [
+    "Rischio per il tendine distale del bicipite in estensione completa con carichi alti"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "barbell_curl",
+    "incline_dumbbell_curl",
+    "cable_curl"
+   ]
+  },
+  {
+   "id": "dead_bug",
+   "nome": "Dead bug",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_extension",
+   "distretto": null,
+   "cue_tecnici": [
+    "Supino, zona lombare schiacciata a terra",
+    "Estendi braccio e gamba opposti lentamente, espira"
+   ],
+   "controindicazioni": [
+    "Indicato anche in caso di lombalgia"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 45
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "front_plank",
+    "hollow_body_hold"
+   ]
+  },
+  {
+   "id": "overhead_dumbbell_extension",
+   "nome": "French press con manubrio",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "tricipiti",
+   "cue_tecnici": [
+    "Manubrio con due mani dietro la testa, gomiti verso l'alto",
+    "Allungamento completo in basso"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico",
+    "Cautela con limitazioni in flessione di spalla"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "overhead_cable_extension",
+    "skull_crusher",
+    "tricep_extension_machine"
+   ]
+  },
+  {
+   "id": "hip_thrust_machine",
+   "nome": "Hip thrust alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Mento verso il petto, costole giù",
+    "In alto: tibie verticali e bacino in retroversione"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica; evitare l'iperestensione lombare a fine movimento"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "glute_bridge",
+    "cable_pull_through",
+    "barbell_hip_thrust"
+   ]
+  },
+  {
+   "id": "back_extension_45",
+   "nome": "Iperestensioni a 45°",
+   "attrezzatura": [
+    "panca"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bordo del pad sotto le creste iliache, per lasciare libera l'anca",
+    "Scendi flettendo l'anca, non arrotondando la schiena",
+    "Risali fino all'allineamento, senza iperestendere"
+   ],
+   "controindicazioni": [
+    "Cautela con lombalgia acuta"
+   ],
+   "gruppi": {
+    "erettori": 1.0,
+    "glutei": 1.0,
+    "femorali": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_pull_through",
+    "hip_thrust_machine",
+    "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "cable_glute_kickback",
+   "nome": "Kickback al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "cue_tecnici": [
+    "Cavigliera al cavo basso, busto inclinato in avanti",
+    "Spingi la gamba indietro senza inarcare la zona lombare"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "glute_kickback_machine"
+   ]
+  },
+  {
+   "id": "hanging_knee_raise",
+   "nome": "Knee raise alla sbarra",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "isolamento",
+   "distretto": "addome",
+   "cue_tecnici": [
+    "Appeso, porta le ginocchia al petto arrotolando il bacino",
+    "Niente dondolio"
+   ],
+   "controindicazioni": [
+    "Si può fare anche alla stazione dip/captain's chair"
+   ],
+   "gruppi": {
+    "addome": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_crunch"
+   ]
+  },
+  {
+   "id": "close_grip_lat_pulldown",
+   "nome": "Lat machine presa stretta",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Maniglia a triangolo o presa supina stretta",
+    "Tira verso lo sterno, petto in alto"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "machine_pulldown",
+    "assisted_pull_up_machine",
+    "chin_up"
+   ]
+  },
+  {
+   "id": "cable_pallof_press",
+   "nome": "Pallof press al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "anti_rotation",
+   "distretto": null,
+   "cue_tecnici": [
+    "Cavo all'altezza del petto, piedi a larghezza anche",
+    "Braccia avanti senza che il busto ruoti verso il cavo"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "bird_dog"
+   ]
+  },
+  {
+   "id": "push_up",
+   "nome": "Piegamenti",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Corpo in plank rigido, glutei contratti",
+    "Petto a sfiorare terra, gomiti a circa 45°",
+    "Spingi via il pavimento a fine ripetizione"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore ai polsi: usare impugnature o manubri"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "chest_press_machine"
+   ]
+  },
+  {
+   "id": "straight_arm_pulldown",
+   "nome": "Pulldown a braccia tese",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "dorsali",
+   "cue_tecnici": [
+    "Busto leggermente inclinato, braccia quasi tese",
+    "Spingi la barra verso le cosce senza piegare i gomiti"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "tricipiti": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_pullover"
+   ]
+  },
+  {
+   "id": "skull_crusher",
+   "nome": "Skull crusher",
+   "attrezzatura": [
+    "bilanciere",
+    "panca"
+   ],
+   "schema": "isolamento",
+   "distretto": "tricipiti",
+   "cue_tecnici": [
+    "Barra EZ verso la fronte o dietro la testa",
+    "Gomiti fermi e stretti"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "overhead_dumbbell_extension",
+    "overhead_cable_extension",
+    "tricep_extension_machine"
+   ]
+  },
+  {
+   "id": "smith_machine_squat",
+   "nome": "Squat al multipower",
+   "attrezzatura": [
+    "multipower"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Piedi leggermente avanti rispetto al bilanciere",
+    "Regola i fermi di sicurezza prima di iniziare",
+    "Scendi in verticale con la schiena neutra"
+   ],
+   "controindicazioni": [
+    "Traiettoria fissa: adattare la posizione dei piedi per non stressare ginocchia e lombari"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hack_squat"
+   ]
+  },
+  {
+   "id": "assisted_pull_up_machine",
+   "nome": "Trazioni assistite alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Ginocchia sul pad, più contrappeso = più facile",
+    "Sali fino al mento sopra la barra, scendi controllato"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "lat_pulldown"
+   ]
+  },
+  {
+   "id": "chin_up",
+   "nome": "Trazioni presa supina",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Presa supina a larghezza spalle",
+    "Tira i gomiti verso i fianchi, mento sopra la barra"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore al gomito interno"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 7,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "close_grip_lat_pulldown",
+    "machine_pulldown"
+   ]
+  },
+  {
+   "id": "ab_wheel_rollout_kneeling",
+   "nome": "Ab wheel rollout in ginocchio",
+   "attrezzatura": [
+    "ab_wheel"
+   ],
+   "schema": "anti_extension",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bacino in retroversione e glutei contratti prima di partire",
+    "Rotola solo finché la zona lombare resta neutra"
+   ],
+   "controindicazioni": [
+    "Fermarsi se la zona lombare si inarca: segno che il core non regge l'ampiezza",
+    "Sconsigliato con lombalgia acuta"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "arnold_press",
+   "nome": "Arnold press",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Parti con i palmi verso di te, ruota mentre spingi",
+    "Rotazione fluida, senza strappi"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "shoulder_press_machine",
+    "smith_shoulder_press"
+   ]
+  },
+  {
+   "id": "ab_crunch_machine",
+   "nome": "Crunch alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "addome",
+   "cue_tecnici": [
+    "Arrotola il busto, non tirare con le braccia",
+    "Discesa controllata"
+   ],
+   "controindicazioni": [
+    "Cautela con ernia discale"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "core",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "crunch",
+    "cable_crunch"
+   ]
+  },
+  {
+   "id": "incline_dumbbell_curl",
+   "nome": "Curl su panca inclinata",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "isolamento",
+   "distretto": "bicipiti",
+   "cue_tecnici": [
+    "Panca a 45–60°, braccia che pendono dietro il busto",
+    "Allungamento massimo del bicipite in basso"
+   ],
+   "controindicazioni": [
+    "Cautela con problemi alla spalla anteriore"
+   ],
+   "gruppi": {
+    "bicipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "preacher_curl_machine",
+    "barbell_curl"
+   ]
+  },
+  {
+   "id": "parallel_bar_dip",
+   "nome": "Dip alle parallele",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Spalle basse e lontane dalle orecchie",
+    "Busto leggermente inclinato, scendi fino a circa 90° di gomito"
+   ],
+   "controindicazioni": [
+    "Evitare con dolore anteriore di spalla o instabilità"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 5,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "assisted_dip_machine"
+   ]
+  },
+  {
+   "id": "farmer_carry_dumbbell",
+   "nome": "Farmer walk con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "carry",
+   "distretto": null,
+   "cue_tecnici": [
+    "In piedi alto, spalle basse e indietro",
+    "Passi corti e rapidi, sguardo avanti"
+   ],
+   "controindicazioni": [
+    "Cautela con problemi lombari se i carichi sono molto alti"
+   ],
+   "gruppi": {
+    "avambracci": 1.0,
+    "trapezio": 1.0,
+    "addome": 1.0,
+    "polpacci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 40,
+    "unita": "metri"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "core",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": []
+  },
+  {
+   "id": "standing_dumbbell_shoulder_press",
+   "nome": "Lento in piedi con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Glutei e addome contratti: niente iperestensione lombare",
+    "Spingi in verticale, testa 'attraverso la finestra' in alto"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "barbell_overhead_press",
+    "smith_shoulder_press"
+   ]
+  },
+  {
+   "id": "smith_bench_press",
+   "nome": "Panca piana al multipower",
+   "attrezzatura": [
+    "multipower",
+    "panca"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Barra sopra la parte bassa del petto",
+    "Regola i fermi di sicurezza"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement o instabilità di spalla: ridurre l'ampiezza in basso"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "chest_press_machine",
+    "barbell_bench_press"
+   ]
+  },
+  {
+   "id": "chest_supported_dumbbell_row",
+   "nome": "Rematore con manubri su panca inclinata",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Petto sulla panca inclinata a 30–45°",
+    "Tira i gomiti indietro, pausa in alto"
+   ],
+   "controindicazioni": [
+    "Ottimo con problemi lombari"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "machine_row",
+    "seated_cable_row",
+    "inverted_row",
+    "t_bar_row"
+   ]
+  },
+  {
+   "id": "dumbbell_shrug",
+   "nome": "Scrollate con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "trapezio",
+   "cue_tecnici": [
+    "Solleva le spalle verso le orecchie in verticale",
+    "Nessuna rotazione delle spalle"
+   ],
+   "controindicazioni": [
+    "Cautela con problemi cervicali"
+   ],
+   "gruppi": {
+    "trapezio": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "barbell_shrug"
+   ]
+  },
+  {
+   "id": "dumbbell_split_squat",
+   "nome": "Split squat con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Manubri ai fianchi, spalle basse",
+    "Scendi in verticale, il ginocchio posteriore sfiora terra"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica oltre a quelle dello split squat"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "dumbbell_step_up",
+   "nome": "Step-up con manubri",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Rialzo all'altezza del ginocchio o poco sotto",
+    "Sali senza spinta del piede a terra, scendi controllato"
+   ],
+   "controindicazioni": [
+    "Rialzo stabile e antiscivolo"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "t_bar_row",
+   "nome": "T-bar row",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bilanciere in un angolo o nel landmine, maniglia a V",
+    "Petto alto, tira verso lo sterno"
+   ],
+   "controindicazioni": [
+    "Carico sulla zona lombare: esiste anche la versione alla macchina con appoggio al petto"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "chest_supported_dumbbell_row",
+    "inverted_row"
+   ]
+  },
+  {
+   "id": "cable_woodchop",
+   "nome": "Woodchop al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "rotation",
+   "distretto": null,
+   "cue_tecnici": [
+    "Cavo alto, tira in diagonale verso l'anca opposta",
+    "Il piede posteriore ruota: la rotazione parte dalle anche"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con lombalgia acuta"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 6,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "reverse_lunge_bodyweight",
+   "nome": "Affondo indietro a corpo libero",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Fai un passo indietro e scendi controllato",
+    "Torna spingendo con il piede anteriore"
+   ],
+   "controindicazioni": [
+    "Più gentile sul ginocchio dell'affondo in avanti"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "dumbbell_reverse_lunge"
+   ]
+  },
+  {
+   "id": "cable_rear_delt_fly",
+   "nome": "Aperture posteriori ai cavi",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Cavi incrociati all'altezza delle spalle",
+    "Apri le braccia all'indietro, gomiti morbidi"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 1.0,
+    "dorsali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "reverse_pec_deck",
+    "rear_delt_dumbbell_fly",
+    "band_pull_apart"
+   ]
+  },
+  {
+   "id": "bird_dog",
+   "nome": "Bird dog",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_rotation",
+   "distretto": null,
+   "cue_tecnici": [
+    "In quadrupedia, estendi braccio e gamba opposti",
+    "Bacino fermo: immagina un bicchiere d'acqua sulla zona lombare"
+   ],
+   "controindicazioni": [
+    "Indicato anche in caso di lombalgia (McGill big 3)"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 45
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "cable_pallof_press"
+   ]
+  },
+  {
+   "id": "low_to_high_cable_fly",
+   "nome": "Croci ai cavi dal basso",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "pettorali",
+   "cue_tecnici": [
+    "Cavi bassi, porta le mani verso l'alto davanti al viso",
+    "Gomiti morbidi e fissi"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "pec_deck"
+   ]
+  },
+  {
+   "id": "front_squat",
+   "nome": "Front squat",
+   "attrezzatura": [
+    "bilanciere",
+    "rack"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bilanciere sui deltoidi anteriori, gomiti alti",
+    "Busto verticale per tutta la ripetizione",
+    "In risalita spingi i gomiti verso l'alto"
+   ],
+   "controindicazioni": [
+    "Richiede mobilità di polsi, gomiti e spalle (in alternativa presa a braccia incrociate)",
+    "Usare un rack con fermi di sicurezza"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 150,
+    "max_sec": 240
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hack_squat",
+    "smith_machine_squat"
+   ]
+  },
+  {
+   "id": "glute_kickback_machine",
+   "nome": "Kickback alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "cue_tecnici": [
+    "Petto sul pad, spingi con il tallone",
+    "Niente iperestensione lombare a fine movimento"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_glute_kickback"
+   ]
+  },
+  {
+   "id": "hanging_leg_raise",
+   "nome": "Leg raise alla sbarra",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "isolamento",
+   "distretto": "addome",
+   "cue_tecnici": [
+    "Gambe tese fino all'orizzontale o oltre",
+    "Arrotola il bacino in alto, discesa lenta"
+   ],
+   "controindicazioni": [
+    "Richiede flessibilità dei femorali"
+   ],
+   "gruppi": {
+    "addome": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 3,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_crunch"
+   ]
+  },
+  {
+   "id": "smith_shoulder_press",
+   "nome": "Lento al multipower",
+   "attrezzatura": [
+    "multipower",
+    "panca"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Panca sotto la barra, la barra scende davanti al viso",
+    "Regola i fermi di sicurezza"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con impingement subacromiale sintomatico: ridurre l'ampiezza o preferire il landmine press",
+    "Non portare la barra dietro la nuca"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "deltoidi_laterali": 0.5,
+    "tricipiti": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "seated_dumbbell_shoulder_press",
+    "shoulder_press_machine",
+    "barbell_overhead_press"
+   ]
+  },
+  {
+   "id": "glute_bridge",
+   "nome": "Ponte glutei",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Talloni vicini ai glutei, spingi con i talloni",
+    "Bacino in retroversione in alto: niente iperestensione lombare"
+   ],
+   "controindicazioni": [
+    "Se compaiono crampi ai femorali avvicinare i piedi"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "hip_thrust_machine",
+    "cable_pull_through",
+    "back_extension_45"
+   ]
+  },
+  {
+   "id": "machine_pulldown",
+   "nome": "Pulldown alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Cosce bloccate, petto alto",
+    "Tira le leve verso i fianchi"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "lat_pulldown",
+    "close_grip_lat_pulldown",
+    "pull_up"
+   ]
+  },
+  {
+   "id": "single_arm_cable_row",
+   "nome": "Pulley a un braccio",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "In piedi o in ginocchio, il busto non ruota",
+    "Allunga bene in avanti, poi tira il gomito indietro"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "one_arm_dumbbell_row"
+   ]
+  },
+  {
+   "id": "dumbbell_pullover",
+   "nome": "Pullover con manubrio",
+   "attrezzatura": [
+    "manubri",
+    "panca"
+   ],
+   "schema": "isolamento",
+   "distretto": "dorsali",
+   "cue_tecnici": [
+    "Supino o di traverso sulla panca, manubrio con due mani",
+    "Porta il manubrio dietro la testa con gomiti leggermente flessi"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con instabilità di spalla",
+    "Non scendere oltre la mobilità disponibile"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "pettorali": 1.0,
+    "tricipiti": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "straight_arm_pulldown"
+   ]
+  },
+  {
+   "id": "dumbbell_bent_over_row",
+   "nome": "Rematore con due manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Busto a circa 45°, schiena neutra",
+    "Tira i manubri verso i fianchi"
+   ],
+   "controindicazioni": [
+    "Carico isometrico sulla zona lombare: cautela con lombalgia"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "seated_cable_row",
+    "inverted_row",
+    "barbell_bent_over_row"
+   ]
+  },
+  {
+   "id": "russian_twist_bodyweight",
+   "nome": "Russian twist a corpo libero",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "rotation",
+   "distretto": null,
+   "cue_tecnici": [
+    "Seduto, busto inclinato indietro con la schiena neutra",
+    "Ruota spalle e torace, non solo le braccia"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con ernia discale lombare (flessione + rotazione)"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "cable_woodchop"
+   ]
+  },
+  {
+   "id": "barbell_shrug",
+   "nome": "Scrollate con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "rack"
+   ],
+   "schema": "isolamento",
+   "distretto": "trapezio",
+   "cue_tecnici": [
+    "Presa poco oltre le cosce, braccia tese",
+    "Su e giù in verticale, pausa in alto"
+   ],
+   "controindicazioni": [
+    "Cautela con problemi cervicali"
+   ],
+   "gruppi": {
+    "trapezio": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_shrug"
+   ]
+  },
+  {
+   "id": "split_squat_bodyweight",
+   "nome": "Split squat a corpo libero",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Passo lungo, piedi a larghezza anche (come su due binari)",
+    "Scendi in verticale finché il ginocchio posteriore sfiora terra",
+    "Peso distribuito su tutto il piede anteriore"
+   ],
+   "controindicazioni": [
+    "Mettere un cuscino sotto il ginocchio posteriore se dà fastidio"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "dumbbell_split_squat"
+   ]
+  },
+  {
+   "id": "trap_bar_deadlift",
+   "nome": "Stacco con trap bar",
+   "attrezzatura": [
+    "trap_bar"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Centrati nella barra, presa neutra",
+    "Petto alto, schiena neutra, spingi il pavimento con le gambe",
+    "Chiudi anca e ginocchia insieme"
+   ],
+   "controindicazioni": [
+    "Carico assiale elevato: cautela con ernie o protrusioni lombari"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "quadricipiti": 1.0,
+    "femorali": 1.0,
+    "erettori": 0.5,
+    "trapezio": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "neutral_grip_pull_up",
+   "nome": "Trazioni presa neutra",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Palmi che si guardano sulle maniglie parallele",
+    "Petto verso le maniglie"
+   ],
+   "controindicazioni": [
+    "Spesso la presa più tollerata da spalle e gomiti"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "avambracci": 1.0,
+    "deltoidi_posteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "close_grip_lat_pulldown",
+    "machine_pulldown"
+   ]
+  },
+  {
+   "id": "tricep_extension_machine",
+   "nome": "Tricipiti alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "tricipiti",
+   "cue_tecnici": [
+    "Gomiti allineati all'asse della macchina",
+    "Estensione completa e controllata"
+   ],
+   "controindicazioni": [
+    "Cautela con epicondilite o dolore al gomito: ridurre il carico"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 5,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_pushdown",
+    "skull_crusher",
+    "overhead_dumbbell_extension"
+   ]
+  },
+  {
+   "id": "cable_hip_abduction",
+   "nome": "Abduzione al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "cue_tecnici": [
+    "Cavigliera al cavo basso, gamba esterna lavora",
+    "Busto fermo, non inclinarti"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "glutei": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hip_abduction_machine",
+    "side_lying_hip_abduction"
+   ]
+  },
+  {
+   "id": "dumbbell_front_raise",
+   "nome": "Alzate frontali con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_anteriori",
+   "cue_tecnici": [
+    "Braccia quasi tese, sali fino all'altezza degli occhi",
+    "Niente slancio col busto"
+   ],
+   "controindicazioni": [
+    "Cautela con impingement di spalla: non superare l'altezza delle spalle"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "pettorali": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "smith_bulgarian_split_squat",
+   "nome": "Bulgarian split squat al multipower",
+   "attrezzatura": [
+    "multipower",
+    "panca"
+   ],
+   "schema": "lunge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Panca dietro, piede anteriore leggermente avanti rispetto alla barra",
+    "Scendi in verticale lungo la guida"
+   ],
+   "controindicazioni": [
+    "Carico sulla colonna: cautela con problemi lombari"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 1.0,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "bulgarian_split_squat_dumbbell"
+   ]
+  },
+  {
+   "id": "assisted_dip_machine",
+   "nome": "Dip assistiti alla macchina",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Ginocchia sul pad, busto leggermente inclinato",
+    "Scendi fino a circa 90° di gomito, spalle lontane dalle orecchie"
+   ],
+   "controindicazioni": [
+    "Evitare la discesa profonda con dolore anteriore di spalla"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "parallel_bar_dip",
+    "seated_dumbbell_shoulder_press"
+   ]
+  },
+  {
+   "id": "heels_elevated_goblet_squat",
+   "nome": "Goblet squat con talloni rialzati",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Talloni su un rialzo di 2–5 cm (dischi o cuneo)",
+    "Ginocchia avanti oltre le punte, busto verticale",
+    "Discesa lenta e controllata"
+   ],
+   "controindicazioni": [
+    "Forte enfasi sul ginocchio: cautela in caso di tendinopatia rotulea"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hack_squat",
+    "pendulum_squat",
+    "smith_machine_squat"
+   ]
+  },
+  {
+   "id": "hollow_body_hold",
+   "nome": "Hollow body hold",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_extension",
+   "distretto": null,
+   "cue_tecnici": [
+    "Zona lombare a terra, spalle e gambe sollevate",
+    "Ginocchia piegate o braccia lungo i fianchi per facilitare"
+   ],
+   "controindicazioni": [
+    "Fermarsi se la zona lombare si inarca: segno che il core non regge l'ampiezza"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 40,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": []
+  },
+  {
+   "id": "kettlebell_swing",
+   "nome": "Kettlebell swing",
+   "attrezzatura": [
+    "kettlebell"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "È un hinge, non uno squat: fianchi indietro, tibie quasi verticali",
+    "La spinta viene dall'anca, le braccia accompagnano",
+    "In alto: corpo in plank, glutei contratti"
+   ],
+   "controindicazioni": [
+    "Sconsigliato con lombalgia acuta (componente balistica)"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 1.0,
+    "erettori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 4.0,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "cable_pull_through",
+    "dumbbell_romanian_deadlift",
+    "barbell_hip_thrust"
+   ]
+  },
+  {
+   "id": "single_leg_extension",
+   "nome": "Leg extension a una gamba",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "isolamento",
+   "distretto": "quadricipiti",
+   "cue_tecnici": [
+    "Una gamba per volta, corregge gli squilibri",
+    "Contrazione di 1 s in alto"
+   ],
+   "controindicazioni": [
+    "Come la leg extension"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 5.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "spanish_squat"
+   ]
+  },
+  {
+   "id": "half_kneeling_pallof_press",
+   "nome": "Pallof press in ginocchio",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "anti_rotation",
+   "distretto": null,
+   "cue_tecnici": [
+    "Ginocchio vicino al cavo a terra, gluteo contratto",
+    "Base stretta: più difficile mantenere la posizione"
+   ],
+   "controindicazioni": [
+    "Cuscino sotto il ginocchio"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "close_grip_bench_press",
+   "nome": "Panca presa stretta",
+   "attrezzatura": [
+    "bilanciere",
+    "panca",
+    "rack"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Mani a larghezza spalle, non più strette",
+    "Gomiti vicini al busto in discesa"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore ai polsi o ai gomiti"
+   ],
+   "gruppi": {
+    "tricipiti": 1.0,
+    "pettorali": 1.0,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 5,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "pendulum_squat",
+   "nome": "Pendulum squat",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Schiena aderente al pad per tutta la ripetizione",
+    "Discesa profonda e controllata",
+    "Spingi con tutta la pianta, non solo con le punte"
+   ],
+   "controindicazioni": [
+    "Macchina non presente in tutte le palestre"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "heels_elevated_goblet_squat",
+    "barbell_box_squat"
+   ]
+  },
+  {
+   "id": "side_plank_knees",
+   "nome": "Side plank sulle ginocchia",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "anti_lateral_flexion",
+   "distretto": null,
+   "cue_tecnici": [
+    "Gomito sotto la spalla, ginocchia piegate",
+    "Linea retta da ginocchia a testa"
+   ],
+   "controindicazioni": [
+    "Cautela con dolore alla spalla d'appoggio"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 30,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 45
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "corpo libero",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "dumbbell_suitcase_hold",
+    "side_plank",
+    "short_lever_copenhagen_plank"
+   ]
+  },
+  {
+   "id": "bodyweight_squat",
+   "nome": "Squat a corpo libero",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Piedi a larghezza spalle, punte leggermente extraruotate",
+    "Petto alto, busto e tibie circa paralleli",
+    "Scendi fin dove mantieni la schiena neutra"
+   ],
+   "controindicazioni": [
+    "Ridurre la profondità in caso di dolore femoro-rotuleo"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "leg_press",
+    "goblet_squat_dumbbell"
+   ]
+  },
+  {
+   "id": "back_squat_low_bar",
+   "nome": "Squat low bar",
+   "attrezzatura": [
+    "bilanciere",
+    "rack"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bilanciere sotto la spina della scapola, presa stretta",
+    "Busto più inclinato, fianchi indietro",
+    "Il bilanciere resta sopra il centro del piede"
+   ],
+   "controindicazioni": [
+    "La posizione della presa stressa spalle e gomiti",
+    "Cautela con problemi lombari, come per lo squat high bar"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "quadricipiti": 1.0,
+    "adduttori": 1.0,
+    "femorali": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 6,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 180,
+    "max_sec": 300
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "hack_squat",
+    "belt_squat"
+   ]
+  },
+  {
+   "id": "single_leg_rdl_dumbbell",
+   "nome": "Stacco rumeno monopodalico con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Manubrio nella mano opposta alla gamba d'appoggio",
+    "Bacino parallelo al pavimento, ginocchio d'appoggio morbido"
+   ],
+   "controindicazioni": [
+    "Tenersi a un appoggio con la mano libera se l'equilibrio è precario"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "glutei": 1.0,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "single_leg_glute_bridge"
+   ]
+  },
+  {
+   "id": "sumo_deadlift",
+   "nome": "Stacco sumo",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Gambe larghe, punte extraruotate, ginocchia sopra i piedi",
+    "Busto più verticale rispetto al convenzionale",
+    "Spingi le ginocchia in fuori mentre stacchi"
+   ],
+   "controindicazioni": [
+    "Richiede buona mobilità d'anca: cautela con problemi agli adduttori"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "adduttori": 1.0,
+    "quadricipiti": 1.0,
+    "femorali": 0.5,
+    "erettori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 2,
+    "max": 6,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 180,
+    "max_sec": 300
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "trap_bar_deadlift",
+    "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "suitcase_carry_dumbbell",
+   "nome": "Suitcase carry con manubrio",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "carry",
+   "distretto": null,
+   "cue_tecnici": [
+    "Un solo manubrio: non inclinarti né verso il peso né dalla parte opposta",
+    "Spalle in bolla"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "addome": 1.0,
+    "avambracci": 1.0,
+    "glutei": 0.5,
+    "trapezio": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 40,
+    "unita": "metri"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.0,
+   "ruolo": "core",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": []
+  },
+  {
+   "id": "dumbbell_suitcase_hold",
+   "nome": "Tenuta valigia con manubrio",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "anti_lateral_flexion",
+   "distretto": null,
+   "cue_tecnici": [
+    "In piedi fermo con un manubrio da un lato",
+    "Spalle e bacino in bolla"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 4,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 40,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 45
+   },
+   "passo_kg": 2.0,
+   "ruolo": "core",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "side_plank_knees",
+    "side_plank"
+   ]
+  },
+  {
+   "id": "side_lying_hip_abduction",
+   "nome": "Abduzione d'anca da sdraiato",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "isolamento",
+   "distretto": "glutei",
+   "cue_tecnici": [
+    "Sul fianco, gamba superiore tesa e leggermente indietro",
+    "Solleva senza ruotare la punta verso l'alto"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "glutei": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 25,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "hip_abduction_machine",
+    "cable_hip_abduction"
+   ]
+  },
+  {
+   "id": "belt_squat",
+   "nome": "Belt squat",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Cintura sui fianchi, il carico pende dal bacino",
+    "Mani sulle maniglie solo per l'equilibrio",
+    "Scendi in profondità con il busto eretto"
+   ],
+   "controindicazioni": [
+    "Nessuna controindicazione specifica; verificare la regolazione della cintura"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 120
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "goblet_squat_dumbbell"
+   ]
+  },
+  {
+   "id": "barbell_box_squat",
+   "nome": "Box squat con bilanciere",
+   "attrezzatura": [
+    "bilanciere",
+    "rack",
+    "panca"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Siediti sul box mantenendo la tensione, senza rilassarti",
+    "Tibie più verticali, fianchi indietro",
+    "Riparti dal box spingendo forte con i piedi"
+   ],
+   "controindicazioni": [
+    "Non lasciarsi cadere sul box: compressione della colonna",
+    "Usare un rack con fermi di sicurezza"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "femorali": 0.5,
+    "adduttori": 0.5,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "smith_machine_squat",
+    "hack_squat",
+    "belt_squat"
+   ]
+  },
+  {
+   "id": "dumbbell_single_leg_calf_raise",
+   "nome": "Calf raise a una gamba con manubrio",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "polpacci",
+   "cue_tecnici": [
+    "Manubrio dal lato della gamba che lavora, mano libera all'appoggio",
+    "Discesa completa sotto il gradino"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "polpacci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "standing_calf_raise_machine",
+    "leg_press_calf_raise"
+   ]
+  },
+  {
+   "id": "short_lever_copenhagen_plank",
+   "nome": "Copenhagen plank a leva corta",
+   "attrezzatura": [
+    "panca",
+    "corpo_libero"
+   ],
+   "schema": "anti_lateral_flexion",
+   "distretto": null,
+   "cue_tecnici": [
+    "Ginocchio della gamba superiore sulla panca, gamba inferiore libera",
+    "Solleva il bacino in linea"
+   ],
+   "controindicazioni": [
+    "Cautela con lesioni recenti agli adduttori o all'inguine"
+   ],
+   "gruppi": {
+    "addome": 1.0
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 30,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "core",
+   "nota_carico": "",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "side_plank"
+   ]
+  },
+  {
+   "id": "half_kneeling_landmine_press",
+   "nome": "Landmine press in ginocchio",
+   "attrezzatura": [
+    "bilanciere"
+   ],
+   "schema": "push_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Ginocchio a terra dal lato del braccio che spinge",
+    "Spingi in alto e in avanti, protrai la scapola in fondo"
+   ],
+   "controindicazioni": [
+    "Serve un attacco landmine"
+   ],
+   "gruppi": {
+    "deltoidi_anteriori": 1.0,
+    "pettorali": 1.0,
+    "tricipiti": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "standing_dumbbell_shoulder_press"
+   ]
+  },
+  {
+   "id": "single_leg_press",
+   "nome": "Leg press monolaterale",
+   "attrezzatura": [
+    "macchina"
+   ],
+   "schema": "squat",
+   "distretto": null,
+   "cue_tecnici": [
+    "Piede al centro della pedana",
+    "Ginocchio allineato al secondo dito del piede",
+    "Carico ridotto rispetto al bilaterale, discesa controllata"
+   ],
+   "controindicazioni": [
+    "Stesse cautele della leg press: bacino sempre in appoggio"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5,
+    "adduttori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 5.0,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "nordic_curl",
+   "nome": "Nordic curl",
+   "attrezzatura": [
+    "corpo_libero",
+    "panca"
+   ],
+   "schema": "isolamento",
+   "distretto": "femorali",
+   "cue_tecnici": [
+    "In ginocchio con le caviglie bloccate (panca o partner)",
+    "Scendi il più lentamente possibile con il corpo dritto"
+   ],
+   "controindicazioni": [
+    "Grande indolenzimento: introdurre con volume molto basso",
+    "Cuscino sotto le ginocchia"
+   ],
+   "gruppi": {
+    "femorali": 1.0,
+    "glutei": 0.5,
+    "polpacci": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 4,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 3,
+    "max": 8,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 90,
+    "max_sec": 150
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": []
+  },
+  {
+   "id": "decline_bench_press",
+   "nome": "Panca declinata",
+   "attrezzatura": [
+    "bilanciere",
+    "panca",
+    "rack"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Piedi bloccati, barra sulla parte bassa del petto",
+    "Discesa controllata"
+   ],
+   "controindicazioni": [
+    "Sconsigliata con ipertensione (testa in basso)",
+    "Usare uno spotter"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 3,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 10,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 120,
+    "max_sec": 180
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "dumbbell_bench_press",
+    "smith_bench_press"
+   ]
+  },
+  {
+   "id": "knee_push_up",
+   "nome": "Piegamenti sulle ginocchia",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "push_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Linea retta da ginocchia a testa: non piegare l'anca",
+    "Scendi con il petto, non con il mento"
+   ],
+   "controindicazioni": [
+    "Cuscino sotto le ginocchia se danno fastidio"
+   ],
+   "gruppi": {
+    "pettorali": 1.0,
+    "tricipiti": 0.5,
+    "deltoidi_anteriori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "chest_press_machine"
+   ]
+  },
+  {
+   "id": "single_leg_glute_bridge",
+   "nome": "Ponte glutei monopodalico",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Bacino in bolla: non deve ruotare né cadere",
+    "Spingi con il tallone della gamba a terra"
+   ],
+   "controindicazioni": [
+    "Se compaiono crampi ai femorali avvicinare il piede"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 8,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "single_leg_rdl_dumbbell"
+   ]
+  },
+  {
+   "id": "cable_pull_through",
+   "nome": "Pull-through al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "hinge",
+   "distretto": null,
+   "cue_tecnici": [
+    "Di spalle al cavo basso, corda tra le gambe",
+    "Movimento solo d'anca: le braccia restano passive",
+    "Chiudi stringendo i glutei, senza inarcare"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica; ridurre il carico se tira in avanti e fa perdere l'equilibrio"
+   ],
+   "gruppi": {
+    "glutei": 1.0,
+    "femorali": 1.0,
+    "erettori": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "hip_thrust_machine",
+    "dumbbell_romanian_deadlift"
+   ]
+  },
+  {
+   "id": "inverted_row",
+   "nome": "Rematore inverso",
+   "attrezzatura": [
+    "multipower"
+   ],
+   "schema": "pull_orizzontale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Sotto la barra del multipower (o di un bilanciere nel rack), corpo in plank",
+    "Petto alla barra, glutei contratti"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 0.5,
+    "bicipiti": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 2,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 6,
+    "max": 12,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 60,
+    "max_sec": 90
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "chest_supported_dumbbell_row",
+    "seated_cable_row"
+   ]
+  },
+  {
+   "id": "cable_external_rotation",
+   "nome": "Rotazione esterna al cavo",
+   "attrezzatura": [
+    "cavi"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Gomito al fianco a 90°, un asciugamano arrotolato tra gomito e busto",
+    "Ruota l'avambraccio verso l'esterno senza staccare il gomito, lento in discesa"
+   ],
+   "controindicazioni": [
+    "Carico leggero: è un esercizio di controllo, non di forza massima"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 30,
+    "max_sec": 60
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "kg indicativi: le macchine variano, regola sul RIR",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "face_pull",
+    "prone_y_raise",
+    "band_pull_apart"
+   ]
+  },
+  {
+   "id": "weighted_pull_up",
+   "nome": "Trazioni zavorrate",
+   "attrezzatura": [
+    "sbarra"
+   ],
+   "schema": "pull_verticale",
+   "distretto": null,
+   "cue_tecnici": [
+    "Zavorra con cintura o manubrio tra i piedi",
+    "Stessa tecnica delle trazioni, discesa controllata"
+   ],
+   "controindicazioni": [
+    "Cautela con tendinopatie di gomito",
+    "Serve una cintura da zavorra"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "bicipiti": 0.5,
+    "deltoidi_posteriori": 0.5,
+    "avambracci": 0.5
+   },
+   "tipo": "multiarticolare",
+   "livello": 4,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 2,
+    "max": 6,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 150,
+    "max_sec": 240
+   },
+   "passo_kg": 2.5,
+   "ruolo": "accessorio",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "machine_pulldown",
+    "close_grip_lat_pulldown"
+   ]
+  },
+  {
+   "id": "dumbbell_wrist_curl",
+   "nome": "Wrist curl con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "avambracci",
+   "cue_tecnici": [
+    "Avambracci appoggiati sulle cosce, palmi in alto",
+    "Flessione completa del polso"
+   ],
+   "controindicazioni": [
+    "Cautela con tunnel carpale o tendiniti del polso"
+   ],
+   "gruppi": {
+    "avambracci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "reverse_wrist_curl_dumbbell",
+   "nome": "Wrist curl inverso con manubri",
+   "attrezzatura": [
+    "manubri"
+   ],
+   "schema": "isolamento",
+   "distretto": "avambracci",
+   "cue_tecnici": [
+    "Palmi in basso, avambracci appoggiati",
+    "Carico leggero: gli estensori sono deboli"
+   ],
+   "controindicazioni": [
+    "Usato anche nella riabilitazione dell'epicondilite: dosare con attenzione"
+   ],
+   "gruppi": {
+    "avambracci": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 3,
+   "range_ripetizioni_consigliato": {
+    "min": 12,
+    "max": 20,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.0,
+   "ruolo": "isolamento",
+   "nota_carico": "kg per manubrio",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": []
+  },
+  {
+   "id": "band_pull_apart",
+   "nome": "Pull apart con elastico",
+   "attrezzatura": [
+    "elastici"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Braccia tese davanti, apri fino a toccare il petto con l'elastico",
+    "Spalle basse"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "deltoidi_posteriori": 1.0,
+    "dorsali": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 2,
+   "range_ripetizioni_consigliato": {
+    "min": 15,
+    "max": 25,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "",
+   "progressione": "Doppia progressione: quando chiudi tutte le serie al massimo del range con il RIR target, aumenta il carico del salto minimo e riparti dal minimo del range.",
+   "alternative": [
+    "reverse_pec_deck",
+    "face_pull",
+    "rear_delt_dumbbell_fly",
+    "cable_external_rotation"
+   ]
+  },
+  {
+   "id": "spanish_squat",
+   "nome": "Spanish squat",
+   "attrezzatura": [
+    "elastici"
+   ],
+   "schema": "isolamento",
+   "distretto": "quadricipiti",
+   "cue_tecnici": [
+    "Elastico spesso dietro le ginocchia, ancorato davanti",
+    "Siediti indietro con le tibie verticali e tieni la posizione"
+   ],
+   "controindicazioni": [
+    "Usato spesso nella tendinopatia rotulea: dosare con il fisioterapista"
+   ],
+   "gruppi": {
+    "quadricipiti": 1.0,
+    "glutei": 0.5
+   },
+   "tipo": "isolamento",
+   "livello": 2,
+   "popolarita": 2,
+   "range_ripetizioni_consigliato": {
+    "min": 20,
+    "max": 45,
+    "unita": "secondi"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "",
+   "progressione": "Aumenta di 5 s (o 5 m) quando completi tutte le serie in cima al range; poi passa a una variante più difficile.",
+   "alternative": [
+    "leg_extension",
+    "single_leg_extension"
+   ]
+  },
+  {
+   "id": "prone_y_raise",
+   "nome": "Y raise prono",
+   "attrezzatura": [
+    "corpo_libero"
+   ],
+   "schema": "isolamento",
+   "distretto": "spalle_posteriori",
+   "cue_tecnici": [
+    "Prono a terra o su panca inclinata, pollici in alto",
+    "Solleva le braccia a Y senza alzare le spalle verso le orecchie"
+   ],
+   "controindicazioni": [
+    "Nessuna specifica"
+   ],
+   "gruppi": {
+    "dorsali": 1.0,
+    "deltoidi_posteriori": 1.0
+   },
+   "tipo": "isolamento",
+   "livello": 1,
+   "popolarita": 2,
+   "range_ripetizioni_consigliato": {
+    "min": 10,
+    "max": 15,
+    "unita": "ripetizioni"
+   },
+   "recupero_consigliato": {
+    "min_sec": 45,
+    "max_sec": 75
+   },
+   "passo_kg": 2.5,
+   "ruolo": "isolamento",
+   "nota_carico": "corpo libero",
+   "progressione": "Prima aumenta le ripetizioni fino al massimo del range, poi aggiungi zavorra (+1,25-2,5 kg) o passa alla variante più difficile.",
+   "alternative": [
+    "band_pull_apart",
+    "reverse_pec_deck",
+    "face_pull",
+    "cable_external_rotation"
+   ]
+  }
+ ]
+}
