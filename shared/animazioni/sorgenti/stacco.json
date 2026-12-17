@@ -1,0 +1,33 @@
+{
+ "vista": "lato",
+ "ancora": {"tipo": "caviglia", "xy": [30, 58]},
+ "fps": 10,
+ "varianti": [
+  {"id": "stacco_da_terra", "esercizi": ["conventional_deadlift", "trap_bar_deadlift", "sumo_deadlift"],
+   "attrezzi": [{"tipo": "bilanciere", "su": "mano"}],
+   "keyframes": [
+    {"pose": {"busto": 118, "braccio": 0, "avambraccio": 0, "coscia": 62, "tibia": -22}, "passi": 10, "pausa": 3},
+    {"pose": {"busto": 180, "braccio": 0, "avambraccio": 0, "coscia": 0, "tibia": 0}, "passi": 8, "pausa": 2}]},
+  {"id": "stacco_rumeno_bilanciere", "esercizi": ["barbell_romanian_deadlift"],
+   "attrezzi": [{"tipo": "bilanciere", "su": "mano"}],
+   "keyframes": [
+    {"pose": {"busto": 180, "braccio": 0, "avambraccio": 0, "coscia": 5, "tibia": -3}, "passi": 10, "pausa": 2},
+    {"pose": {"busto": 98, "braccio": 0, "avambraccio": 0, "coscia": 22, "tibia": -10}, "passi": 8, "pausa": 1}]},
+  {"id": "stacco_rumeno_manubri", "esercizi": ["dumbbell_romanian_deadlift", "single_leg_rdl_dumbbell"],
+   "attrezzi": [{"tipo": "manubrio", "su": "mano"}, {"tipo": "manubrio", "su": "mano2"}],
+   "keyframes": [
+    {"pose": {"busto": 180, "braccio": 0, "avambraccio": 0, "coscia": 5, "tibia": -3}, "passi": 10, "pausa": 2},
+    {"pose": {"busto": 98, "braccio": 0, "avambraccio": 0, "coscia": 22, "tibia": -10}, "passi": 8, "pausa": 1}]},
+  {"id": "kettlebell_swing", "esercizi": ["kettlebell_swing"],
+   "attrezzi": [{"tipo": "kettlebell", "su": "mano"}],
+   "keyframes": [
+    {"pose": {"busto": 115, "braccio": -25, "avambraccio": -25, "coscia": 30, "tibia": -18}, "passi": 6},
+    {"pose": {"busto": 182, "braccio": 92, "avambraccio": 92, "coscia": 0, "tibia": 0}, "passi": 6, "pausa": 1}]},
+  {"id": "pull_through_cavo", "esercizi": ["cable_pull_through"],
+   "ancora": {"tipo": "caviglia", "xy": [38, 58]},
+   "attrezzi": [{"tipo": "rett", "xy": [2, 20, 6, 59], "colore": "telaio"}, {"tipo": "cavo", "da": [7, 54], "su": "mano"}],
+   "keyframes": [
+    {"pose": {"busto": 180, "braccio": 0, "avambraccio": -5, "coscia": 8, "tibia": -5}, "passi": 10, "pausa": 2},
+    {"pose": {"busto": 105, "braccio": -15, "avambraccio": -20, "coscia": 28, "tibia": -14}, "passi": 8, "pausa": 1}]}
+ ]
+}

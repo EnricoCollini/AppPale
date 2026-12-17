@@ -1,0 +1,16 @@
+{
+ "vista": "fronte",
+ "fps": 10,
+ "varianti": [
+  {"id": "plank_laterale", "esercizi": ["side_plank", "short_lever_copenhagen_plank"],
+   "ancora": {"tipo": "caviglia", "xy": [10, 57]},
+   "keyframes": [
+    {"pose": {"busto": 108, "braccio": -18, "avambraccio": 72, "braccio2": 108, "avambraccio2": 108, "coscia": -72, "tibia": -72, "coscia2": -74, "tibia2": -74, "piede": 18, "piede2": 18}, "passi": 10, "pausa": 4},
+    {"pose": {"busto": 106, "braccio": -16, "avambraccio": 72, "braccio2": 106, "avambraccio2": 106, "coscia": -74, "tibia": -74, "coscia2": -76, "tibia2": -76, "piede": 16, "piede2": 16}, "passi": 10, "pausa": 4}]},
+  {"id": "plank_laterale_ginocchia", "esercizi": ["side_plank_knees"],
+   "ancora": {"tipo": "ginocchio", "xy": [20, 56]},
+   "keyframes": [
+    {"pose": {"busto": 112, "braccio": -22, "avambraccio": 68, "braccio2": 112, "avambraccio2": 112, "coscia": -68, "tibia": -150, "coscia2": -70, "tibia2": -150, "piede": -60, "piede2": -60}, "passi": 10, "pausa": 4},
+    {"pose": {"busto": 110, "braccio": -20, "avambraccio": 68, "braccio2": 110, "avambraccio2": 110, "coscia": -70, "tibia": -150, "coscia2": -72, "tibia2": -150, "piede": -60, "piede2": -60}, "passi": 10, "pausa": 4}]}
+ ]
+}

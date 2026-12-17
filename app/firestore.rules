@@ -1,0 +1,46 @@
+rules_version = '2';
+
+// AppPale Arcade: ogni utente legge e scrive solo i propri dati, sotto
+// utenti/{uid}:
+//   utenti/{uid}                              profilo
+//   utenti/{uid}/misure/{aaaa-mm-gg}          peso e misure
+//   utenti/{uid}/piani/{pianoId}              piano senza diario
+//   utenti/{uid}/piani/{pianoId}/sedute/{id}  una seduta fatta
+// Tutto il resto è chiuso.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mio(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /utenti/{uid} {
+      allow read, delete: if mio(uid);
+      allow create, update: if mio(uid)
+        && request.resource.data.keys().hasOnly(['nome', 'email', 'altezza_cm', 'piano_attivo', 'ultimo_accesso', 'aggiornato'])
+        && (!('altezza_cm' in request.resource.data) || request.resource.data.altezza_cm is number);
+
+      match /misure/{data} {
+        allow read, delete: if mio(uid);
+        allow create, update: if mio(uid)
+          && request.resource.data.keys().hasOnly(['data', 'peso_kg', 'vita_cm', 'aggiornato'])
+          && request.resource.data.data == data
+          && request.resource.data.peso_kg is number;
+      }
+
+      match /piani/{pianoId} {
+        allow read, delete: if mio(uid);
+        allow create, update: if mio(uid)
+          && request.resource.data.keys().hasOnly(['piano_id', 'nome', 'settimane', 'creato_il', 'modificato_il', 'aggiornato', 'formato', 'piano', 'dati'])
+          && request.resource.data.modificato_il is string;
+
+        match /sedute/{seduta} {
+          allow read, write: if mio(uid);
+        }
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

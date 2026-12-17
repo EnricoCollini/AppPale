@@ -1,0 +1,297 @@
+{
+ "vista": "lato",
+ "ancora": {
+  "tipo": "caviglia",
+  "xy": [
+   30,
+   58
+  ]
+ },
+ "fps": 10,
+ "braccia_solidali": true,
+ "keyframes": [
+  {
+   "pose": {
+    "busto": 178,
+    "braccio": 155,
+    "avambraccio": -20,
+    "coscia": 0,
+    "tibia": 0
+   },
+   "passi": 9,
+   "pausa": 3
+  },
+  {
+   "pose": {
+    "busto": 135,
+    "braccio": 155,
+    "avambraccio": -20,
+    "coscia": 82,
+    "tibia": -32
+   },
+   "passi": 7,
+   "pausa": 1
+  }
+ ],
+ "varianti": [
+  {
+   "id": "squat_bilanciere",
+   "esercizi": [
+    "back_squat_high_bar",
+    "back_squat_low_bar",
+    "smith_machine_squat", "barbell_box_squat"],
+   "attrezzi": [
+    {
+     "tipo": "bilanciere",
+     "su": "spalla",
+     "off": [
+      -4,
+      -2
+     ]
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 178,
+      "braccio": -30,
+      "avambraccio": 150,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 135,
+      "braccio": -30,
+      "avambraccio": 150,
+      "coscia": 82,
+      "tibia": -32
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "front_squat",
+   "esercizi": [
+    "front_squat"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "bilanciere",
+     "su": "spalla",
+     "off": [
+      3,
+      -1
+     ]
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 100,
+      "avambraccio": 200,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 155,
+      "braccio": 100,
+      "avambraccio": 200,
+      "coscia": 85,
+      "tibia": -38
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "goblet_squat",
+   "esercizi": [
+    "goblet_squat_dumbbell",
+    "heels_elevated_goblet_squat"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "manubrio",
+     "su": "mano",
+     "raggio": 3.5
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 20,
+      "avambraccio": 165,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 150,
+      "braccio": 20,
+      "avambraccio": 165,
+      "coscia": 85,
+      "tibia": -36
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "squat_corpo_libero",
+   "esercizi": [
+    "bodyweight_squat", "spanish_squat"],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 0,
+      "avambraccio": 0,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 140,
+      "braccio": 130,
+      "avambraccio": 130,
+      "coscia": 82,
+      "tibia": -32
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "belt_squat",
+   "esercizi": [
+    "belt_squat"
+   ],
+   "attrezzi": [
+    {
+     "tipo": "disco",
+     "su": "anca",
+     "off": [
+      2,
+      8
+     ],
+     "raggio": 5,
+     "colore": "disco"
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 180,
+      "braccio": 40,
+      "avambraccio": 20,
+      "coscia": 0,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 160,
+      "braccio": 60,
+      "avambraccio": 40,
+      "coscia": 82,
+      "tibia": -32
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  },
+  {
+   "id": "hack_squat",
+   "esercizi": [
+    "hack_squat",
+    "pendulum_squat"
+   ],
+   "ancora": {
+    "tipo": "caviglia",
+    "xy": [
+     36,
+     54
+    ]
+   },
+   "attrezzi": [
+    {
+     "tipo": "segmento",
+     "da": [
+      44,
+      56
+     ],
+     "a": [
+      20,
+      56
+     ],
+     "colore": "telaio",
+     "spessore": 3,
+     "gambe": true
+    },
+    {
+     "tipo": "segmento",
+     "su": "anca",
+     "da": [
+      -4,
+      3
+     ],
+     "a": [
+      -9,
+      -14
+     ],
+     "colore": "imbottitura",
+     "spessore": 3,
+     "dietro": true
+    }
+   ],
+   "keyframes": [
+    {
+     "pose": {
+      "busto": 200,
+      "braccio": 170,
+      "avambraccio": -10,
+      "coscia": -20,
+      "tibia": 0
+     },
+     "passi": 9,
+     "pausa": 3
+    },
+    {
+     "pose": {
+      "busto": 200,
+      "braccio": 170,
+      "avambraccio": -10,
+      "coscia": 70,
+      "tibia": -40
+     },
+     "passi": 7,
+     "pausa": 1
+    }
+   ]
+  }
+ ]
+}

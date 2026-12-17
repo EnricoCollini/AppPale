@@ -1,0 +1,18 @@
+{
+ "id": "hyperextension_45",
+ "esercizi": ["back_extension_45"],
+ "vista": "lato",
+ "ancora": {"tipo": "caviglia", "xy": [14, 52]},
+ "fps": 10,
+ "braccia_solidali": true,
+ "attrezzi": [
+  {"tipo": "segmento", "da": [8, 56], "a": [20, 56], "colore": "telaio", "spessore": 3},
+  {"tipo": "segmento", "da": [14, 57], "a": [34, 59], "colore": "telaio", "spessore": 2},
+  {"tipo": "segmento", "da": [31, 46], "a": [34, 59], "colore": "telaio", "spessore": 2},
+  {"tipo": "segmento", "da": [27, 44], "a": [35, 50], "colore": "imbottitura", "spessore": 4}
+ ],
+ "keyframes": [
+  {"pose": {"busto": 135, "braccio": 160, "avambraccio": -50, "coscia": -45, "tibia": -45, "piede": 45}, "passi": 9, "pausa": 2},
+  {"pose": {"busto": 25, "braccio": 160, "avambraccio": -50, "coscia": -45, "tibia": -45, "piede": 45}, "passi": 9, "pausa": 1}
+ ]
+}

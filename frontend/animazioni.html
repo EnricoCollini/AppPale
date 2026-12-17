@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AppPale · Esercizi animati</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .galleria { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .galleria figure { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .galleria figcaption { font-size: 0.95rem; }
+    .galleria figcaption small { display: block; color: var(--muted); font-size: 0.75rem; }
+    .senza { width: 128px; height: 128px; background: var(--bg2); border: 2px dashed var(--border); display: grid; place-items: center; color: var(--muted); font-size: 0.75rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">AppPale <span>esercizi animati</span></div>
+    <div class="topbar-actions">
+      <input type="search" id="cerca" placeholder="Cerca per nome…" autocomplete="off">
+      <a class="ghost btn-link" href="index.html">Torna al piano</a>
+    </div>
+  </header>
+  <main id="contenuto"><p class="muted">Caricamento…</p></main>
+  <script src="sprite.js"></script>
+  <script>
+    const NOMI_SCHEMI = {
+      squat: "Squat", hinge: "Hinge (stacchi e ponti)", lunge: "Affondi", push_orizzontale: "Spinte orizzontali",
+      push_verticale: "Spinte verticali", pull_orizzontale: "Tirate orizzontali", pull_verticale: "Tirate verticali",
+      isolamento: "Isolamento", carry: "Trasporti", rotation: "Rotazioni", anti_rotation: "Anti-rotazione",
+      anti_extension: "Anti-estensione", anti_lateral_flexion: "Anti-flessione laterale",
+    };
+    let esercizi = [];
+
+    function disegna() {
+      const q = document.getElementById("cerca").value.trim().toLowerCase();
+      const main = document.getElementById("contenuto");
+      main.innerHTML = "";
+      const gruppi = {};
+      for (const e of esercizi) {
+        if (q && !e.nome.toLowerCase().includes(q)) continue;
+        (gruppi[e.schema] ||= []).push(e);
+      }
+      for (const [schema, lista] of Object.entries(gruppi)) {
+        const card = document.createElement("section");
+        card.className = "card";
+        card.innerHTML = `<h2>${NOMI_SCHEMI[schema] || schema} <small class="muted">${lista.length}</small></h2>`;
+        const griglia = document.createElement("div");
+        griglia.className = "galleria";
+        for (const e of lista.sort((a, b) => a.nome.localeCompare(b.nome))) {
+          const fig = document.createElement("figure");
+          const sp = Animazioni.elemento(e.id, 2);
+          if (sp) fig.append(sp);
+          else fig.insertAdjacentHTML("beforeend", '<div class="senza">senza animazione</div>');
+          const cap = document.createElement("figcaption");
+          cap.textContent = e.nome;
+          const sm = document.createElement("small");
+          sm.textContent = e.animazione || "";
+          cap.append(sm);
+          fig.append(cap);
+          griglia.append(fig);
+        }
+        card.append(griglia);
+        main.append(card);
+      }
+      if (!main.children.length) main.innerHTML = '<p class="muted">Nessun esercizio trovato.</p>';
+    }
+
+    (async () => {
+      await Animazioni.carica();
+      const r = await fetch("/api/esercizi");
+      esercizi = (await r.json()).esercizi;
+      document.getElementById("cerca").addEventListener("input", disegna);
+      disegna();
+    })();
+  </script>
+</body>
+</html>
