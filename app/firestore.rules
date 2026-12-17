@@ -1,0 +1,24 @@
+rules_version = '2';
+
+// AppPale Arcade: ogni utente legge e scrive solo i propri dati,
+// in utenti/{uid}/piani/attuale (piano + diario compressi).
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /utenti/{uid} {
+      allow read, delete: if request.auth != null && request.auth.uid == uid;
+
+      match /piani/{pianoDoc} {
+        allow read, delete: if request.auth != null && request.auth.uid == uid;
+        allow create, update: if request.auth != null
+          && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['dati', 'piano_id', 'modificato_il', 'aggiornato', 'formato'])
+          && request.resource.data.dati is bytes
+          && request.resource.data.dati.size() < 900 * 1024;
+      }
+    }
+    // tutto il resto è chiuso
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

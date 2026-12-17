@@ -47,3 +47,9 @@ kotlin {
 flutter {
     source = "../.."
 }
+
+// Firebase (login e cloud) solo se c'è google-services.json: senza, l'app
+// si compila lo stesso e funziona offline senza account.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}

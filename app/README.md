@@ -49,12 +49,30 @@ Come per `mobile/`: Flutter 3.50 o più recente e Android Studio con l'Android S
 cd paleapp\AppPale
 git pull
 cd app
+flutter clean
 flutter pub get
 flutter test
 flutter build apk --release
 ```
 
 L'APK è in `app\build\app\outputs\flutter-apk\app-release.apk`. Con il telefono collegato basta `flutter install`.
+
+## Account e cloud (Firebase, facoltativo)
+
+L'app resta offline: il piano vive sul telefono. Se accedi con Google (dal menu "Account e cloud" o, su un telefono nuovo, con "ACCEDI E RIPRENDI IL PIANO" nella schermata del titolo), il piano con il diario va anche su Firestore, in `utenti/{uid}/piani/attuale` (JSON compresso). Senza rete le modifiche restano in coda e partono quando torna. Se telefono e cloud sono cambiati tutti e due, l'app chiede quale versione tenere (quella scartata del telefono resta in `piano.bak.json`). Dalla pagina Account si può eliminare l'account e i dati sul cloud; il piano sul telefono resta.
+
+Cosa serve:
+
+1. `google-services.json` del progetto Firebase `paleapp-405ec` in `app\android\app\`. **Non è nel repo** (il repo è pubblico; è in `.gitignore`). Senza il file l'app si compila lo stesso e funziona solo offline, senza bottoni di accesso.
+2. In Firebase: Authentication → provider Google attivo, e lo SHA-1 della chiave che firma l'APK (per ora la chiave debug, che firma anche la release) registrato nell'app Android `it.apppale.app`. Dopo aver aggiunto lo SHA-1 va riscaricato `google-services.json`.
+3. Le regole di Firestore in `firestore.rules`: ognuno legge e scrive solo `utenti/{suo uid}`, il resto è chiuso. Per pubblicarle: console Firebase → Firestore Database → Regole → incolla il file → Pubblica. Oppure da riga di comando:
+
+```powershell
+npm install -g firebase-tools
+firebase login
+cd app
+firebase deploy --only firestore:rules
+```
 
 ## Motore del builder
 

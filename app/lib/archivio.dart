@@ -53,6 +53,19 @@ class Archivio {
     await cancellaPrimaAdattamento();
   }
 
+  /// Cosa sa il telefono della copia sul cloud (vedi cloud.dart).
+  Future<Json?> leggiStatoCloud() async {
+    final f = await _file('cloud.json');
+    if (!await f.exists()) return null;
+    try {
+      return jsonDecode(await f.readAsString()) as Json;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> scriviStatoCloud(Json stato) async => (await _file('cloud.json')).writeAsString(jsonEncode(stato), flush: true);
+
   /// Il piano com'era prima dell'ultimo adattamento, per "annulla".
   Future<void> salvaPrimaAdattamento(Json piano) async {
     await _coda.catchError((_) {});

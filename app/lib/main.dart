@@ -13,9 +13,11 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'account.dart';
 import 'adatta.dart';
 import 'archivio.dart';
 import 'catalogo.dart';
+import 'cloud.dart';
 import 'diario.dart';
 import 'mascotte.dart';
 import 'motore/motore.dart';
@@ -27,14 +29,17 @@ import 'seduta.dart';
 import 'sprite.dart';
 import 'tema.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  runApp(const AppPale());
+  // Firebase è facoltativo: senza google-services.json l'app va senza cloud
+  final cloud = await CloudFirebase.avvia();
+  runApp(AppPale(cloud: cloud));
 }
 
 class AppPale extends StatelessWidget {
-  const AppPale({super.key, this.archivio});
+  const AppPale({super.key, this.archivio, this.cloud});
   final Archivio? archivio;
+  final Cloud? cloud;
 
   @override
   Widget build(BuildContext context) {
@@ -42,15 +47,21 @@ class AppPale extends StatelessWidget {
       title: 'AppPale Arcade',
       debugShowCheckedModeBanner: false,
       theme: Arcade.tema(),
-      home: Home(archivio: archivio ?? Archivio()),
+      home: Home(archivio: archivio ?? Archivio(), cloud: cloud),
     );
   }
 }
 
 /// Stato condiviso: il piano e il suo salvataggio.
 class Stato extends ChangeNotifier {
-  Stato(this.archivio);
+  Stato(this.archivio, [this.cloud]);
   final Archivio archivio;
+
+  /// Account e copia sul cloud (null: build senza Firebase).
+  final Cloud? cloud;
+  StatoCloud statoCloud = StatoCloud();
+  Timer? _timerCloud;
+  bool sincronizzando = false;
   Json? piano;
   Catalogo? catalogo;
   bool caricato = false;
@@ -66,12 +77,14 @@ class Stato extends ChangeNotifier {
     }
     piano = await archivio.carica();
     primaAdattamento = await archivio.caricaPrimaAdattamento();
+    statoCloud = StatoCloud.daJson(await archivio.leggiStatoCloud());
     caricato = true;
     notifyListeners();
   }
 
   /// Da chiamare dopo ogni modifica al piano: ridisegna subito, salva dopo un attimo.
   void modificato({bool subito = false}) {
+    _segnaCambio();
     notifyListeners();
     _timer?.cancel();
     if (subito) {
@@ -84,6 +97,109 @@ class Stato extends ChangeNotifier {
   Future<void> salvaOra() async {
     _timer?.cancel();
     if (piano != null) await archivio.salva(piano!);
+    if (statoCloud.sporco) {
+      await archivio.scriviStatoCloud(statoCloud.toJson());
+      _timerCloud ??= Timer(const Duration(seconds: 4), inviaCloud);
+    }
+  }
+
+  // ------------------------------------------------------------ cloud
+  void _segnaCambio() {
+    statoCloud
+      ..sporco = true
+      ..modificatoIl = adessoUtc();
+  }
+
+  /// Manda il piano sul cloud se è cambiato (offline resta in coda in Firestore).
+  Future<void> inviaCloud() async {
+    _timerCloud?.cancel();
+    _timerCloud = null;
+    final c = cloud, p = piano;
+    if (c == null || c.account == null || p == null || !statoCloud.sporco) return;
+    final quando = statoCloud.modificatoIl ?? adessoUtc();
+    try {
+      await c.carica(p, quando);
+      statoCloud
+        ..sincronizzato = quando
+        ..sporco = false
+        ..ricominciato = false;
+      await archivio.scriviStatoCloud(statoCloud.toJson());
+    } catch (_) {
+      // riprova al prossimo salvataggio
+    }
+  }
+
+  /// Confronta telefono e cloud. Ritorna la copia del cloud quando sono
+  /// cambiati tutti e due (la scelta la fa la persona), altrimenti null.
+  Future<CopiaCloud?> sincronizza() async {
+    final c = cloud;
+    if (c == null || c.account == null || sincronizzando) return null;
+    sincronizzando = true;
+    notifyListeners();
+    try {
+      final remoto = await c.scarica();
+      switch (decidi(locale: piano, remoto: remoto, st: statoCloud)) {
+        case Azione.niente:
+          if (remoto != null && piano != null) {
+            statoCloud
+              ..sincronizzato = remoto.modificatoIl
+              ..sporco = false;
+            await archivio.scriviStatoCloud(statoCloud.toJson());
+          }
+        case Azione.invia:
+          if (!statoCloud.sporco) _segnaCambio();
+          await inviaCloud();
+        case Azione.prendi:
+          await prendiDalCloud(remoto!);
+        case Azione.conflitto:
+          return remoto;
+      }
+      return null;
+    } catch (_) {
+      return null; // offline o cloud non raggiungibile: si riprova più tardi
+    } finally {
+      sincronizzando = false;
+      notifyListeners();
+    }
+  }
+
+  Future<void> prendiDalCloud(CopiaCloud remoto) async {
+    await salvaOra();
+    if (piano != null) await archivio.copiaDiSicurezza();
+    piano = remoto.piano;
+    await archivio.salva(remoto.piano);
+    statoCloud = StatoCloud(sincronizzato: remoto.modificatoIl, modificatoIl: remoto.modificatoIl);
+    await archivio.scriviStatoCloud(statoCloud.toJson());
+    notifyListeners();
+  }
+
+  /// Conflitto risolto tenendo il piano del telefono: sovrascrive il cloud.
+  Future<void> tieniTelefono() async {
+    _segnaCambio();
+    await inviaCloud();
+    notifyListeners();
+  }
+
+  Future<Account?> accedi() async {
+    final a = await cloud?.accedi();
+    notifyListeners();
+    return a;
+  }
+
+  Future<void> esci() async {
+    await inviaCloud();
+    await cloud?.esci();
+    statoCloud = StatoCloud(sporco: true, modificatoIl: statoCloud.modificatoIl ?? adessoUtc());
+    await archivio.scriviStatoCloud(statoCloud.toJson());
+    notifyListeners();
+  }
+
+  /// Cancella account e dati sul cloud; il piano sul telefono resta.
+  Future<void> eliminaAccount() async {
+    await cloud?.eliminaAccount();
+    statoCloud = StatoCloud(sporco: true, modificatoIl: adessoUtc());
+    await archivio.scriviStatoCloud(statoCloud.toJson());
+    notifyListeners();
   }
 
   Future<void> sostituisci(Json nuovo) async {
@@ -93,6 +209,9 @@ class Stato extends ChangeNotifier {
     primaAdattamento = null;
     piano = nuovo;
     await archivio.salva(nuovo);
+    _segnaCambio();
+    statoCloud.ricominciato = false;
+    await salvaOra();
     notifyListeners();
   }
 
@@ -109,6 +228,8 @@ class Stato extends ChangeNotifier {
     }
     piano = nuovo;
     await archivio.salva(nuovo);
+    _segnaCambio();
+    await salvaOra();
     notifyListeners();
   }
 
@@ -130,6 +251,8 @@ class Stato extends ChangeNotifier {
     primaAdattamento = null;
     await archivio.salva(prima);
     await archivio.cancellaPrimaAdattamento();
+    _segnaCambio();
+    await salvaOra();
     notifyListeners();
   }
 
@@ -138,26 +261,32 @@ class Stato extends ChangeNotifier {
     await salvaOra();
     await archivio.archivia();
     piano = null;
+    statoCloud
+      ..ricominciato = true
+      ..sporco = false;
+    await archivio.scriviStatoCloud(statoCloud.toJson());
     notifyListeners();
   }
 
   @override
   void dispose() {
     _timer?.cancel();
+    _timerCloud?.cancel();
     super.dispose();
   }
 }
 
 class Home extends StatefulWidget {
-  const Home({super.key, required this.archivio});
+  const Home({super.key, required this.archivio, this.cloud});
   final Archivio archivio;
+  final Cloud? cloud;
 
   @override
   State<Home> createState() => _HomeState();
 }
 
 class _HomeState extends State<Home> with WidgetsBindingObserver {
-  late final Stato stato = Stato(widget.archivio);
+  late final Stato stato = Stato(widget.archivio, widget.cloud);
   int tab = 0;
 
   @override
@@ -165,12 +294,44 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     stato.addListener(() => setState(() {}));
-    stato.avvia();
+    stato.avvia().then((_) => sincronizza());
+  }
+
+  /// Telefono e cloud: se sono cambiati tutti e due chiede quale tenere.
+  Future<void> sincronizza({bool avvisa = false}) async {
+    final remoto = await stato.sincronizza();
+    if (!mounted) return;
+    if (remoto == null) {
+      if (avvisa) _avviso('Piano sincronizzato');
+      return;
+    }
+    final scelta = await showDialog<String>(
+      context: context,
+      barrierDismissible: false,
+      builder: (c) => AlertDialog(
+        title: const Text('Due versioni del piano'),
+        content: Text('Il piano sul telefono e quello salvato sul cloud sono diversi.\n\n'
+            'Telefono: ${descriviPiano(stato.piano)}\nCloud: ${descriviPiano(remoto.piano)} (salvato ${dataCloud(remoto.modificatoIl)})\n\n'
+            'Quello che non tieni resta in una copia di sicurezza sul telefono.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, 'cloud'), child: const Text('Usa il cloud')),
+          FilledButton(onPressed: () => Navigator.pop(c, 'telefono'), child: const Text('Tieni il telefono')),
+        ],
+      ),
+    );
+    if (scelta == 'cloud') {
+      await stato.prendiDalCloud(remoto);
+      _avviso('Piano preso dal cloud');
+    } else if (scelta == 'telefono') {
+      await stato.tieniTelefono();
+      _avviso('Piano del telefono salvato sul cloud');
+    }
   }
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState s) {
-    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive) stato.salvaOra();
+    if (s == AppLifecycleState.paused || s == AppLifecycleState.inactive) stato.salvaOra().then((_) => stato.inviaCloud());
+    if (s == AppLifecycleState.resumed) sincronizza();
   }
 
   @override
@@ -365,6 +526,36 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     }
   }
 
+  Future<void> apriAccount() async {
+    await stato.salvaOra();
+    if (!mounted) return;
+    await Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PaginaAccount(
+        cloud: stato.cloud,
+        statoCloud: stato.statoCloud,
+        onAccedi: stato.accedi,
+        onEsci: stato.esci,
+        onElimina: stato.eliminaAccount,
+        onSincronizza: () => sincronizza(avvisa: true),
+      ),
+    ));
+    if (mounted) setState(() {});
+  }
+
+  /// Dal titolo dell'onboarding: accesso con Google e piano dal cloud.
+  Future<void> accediERiprendi() async {
+    try {
+      final a = await stato.accedi();
+      if (a == null) return;
+      // dopo "ricomincia" la copia sul cloud non torna da sola: qui la si chiede apposta
+      stato.statoCloud.ricominciato = false;
+      await sincronizza();
+      if (mounted && stato.piano == null) _avviso('Nessun piano sul cloud per ${a.email ?? a.nome ?? 'questo account'}: creane uno con START');
+    } catch (e) {
+      _avviso(erroreAccesso(e));
+    }
+  }
+
   Future<void> ricomincia() async {
     final ok = await showDialog<bool>(
       context: context,
@@ -388,6 +579,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
     if (piano == null) {
       return Onboarding(
         onImporta: importa,
+        onAccedi: stato.cloud == null ? null : accediERiprendi,
         onPiano: (p) async {
           await stato.sostituisci(p);
           if (mounted) setState(() => tab = 0);
@@ -421,6 +613,7 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               'annulla' => annullaAdattamento(),
               'importa' => importa(),
               'ricomincia' => ricomincia(),
+              'account' => apriAccount(),
               _ => esportaPiano(),
             },
             itemBuilder: (_) => [
@@ -428,6 +621,8 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
               if (stato.puoAnnullare) const PopupMenuItem(value: 'annulla', child: Text('Annulla l\'ultimo adattamento')),
               const PopupMenuItem(value: 'esporta', child: Text('Esporta JSON (copia o webapp)')),
               const PopupMenuItem(value: 'importa', child: Text('Importa un piano')),
+              PopupMenuItem(
+                  value: 'account', child: Text(stato.cloud?.account == null ? 'Account e cloud' : 'Account (${stato.cloud!.account!.nome ?? 'Google'})')),
               const PopupMenuItem(value: 'ricomincia', child: Text('Ricomincia da capo')),
             ],
           ),
