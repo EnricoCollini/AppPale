@@ -13,6 +13,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:share_plus/share_plus.dart';
 
+import 'adatta.dart';
 import 'archivio.dart';
 import 'catalogo.dart';
 import 'diario.dart';
@@ -64,6 +65,7 @@ class Stato extends ChangeNotifier {
       catalogo = null; // senza catalogo restano le alternative del piano
     }
     piano = await archivio.carica();
+    primaAdattamento = await archivio.caricaPrimaAdattamento();
     caricato = true;
     notifyListeners();
   }
@@ -87,8 +89,47 @@ class Stato extends ChangeNotifier {
   Future<void> sostituisci(Json nuovo) async {
     await salvaOra();
     await archivio.copiaDiSicurezza();
+    await archivio.cancellaPrimaAdattamento();
+    primaAdattamento = null;
     piano = nuovo;
     await archivio.salva(nuovo);
+    notifyListeners();
+  }
+
+  /// Il piano prima dell'ultimo adattamento (per annullarlo), se c'è.
+  Json? primaAdattamento;
+
+  /// Stesso piano adattato: tiene la versione di prima per "annulla".
+  Future<void> adatta(Json nuovo) async {
+    await salvaOra();
+    final vecchio = piano;
+    if (vecchio != null) {
+      await archivio.salvaPrimaAdattamento(vecchio);
+      primaAdattamento = vecchio;
+    }
+    piano = nuovo;
+    await archivio.salva(nuovo);
+    notifyListeners();
+  }
+
+  /// Si può annullare finché dopo l'adattamento non si è registrato nulla
+  /// nelle settimane cambiate.
+  bool get puoAnnullare {
+    final p = piano, prima = primaAdattamento;
+    if (p == null || prima == null) return false;
+    final ultimo = ((p['adattamenti'] as List?) ?? const []).lastOrNull as Map?;
+    if (ultimo == null) return false;
+    final dalla = intero(ultimo['settimana']) ?? 1;
+    return !calendario(p).any((a) => a.settimana >= dalla && esitoSeduta(a.seduta, a.settimana) != null);
+  }
+
+  Future<void> annullaAdattamento() async {
+    final prima = primaAdattamento;
+    if (prima == null) return;
+    piano = prima;
+    primaAdattamento = null;
+    await archivio.salva(prima);
+    await archivio.cancellaPrimaAdattamento();
     notifyListeners();
   }
 
@@ -251,18 +292,77 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
   }
 
   /// Recap di fine settimana: mantieni (un tocco) o adatta da qui.
-  void recapMantieni(int settimana, String fatica) {
+  /// Anche con "mantieni" lo scarico si sposta se il volume fatto o la
+  /// fatica lo chiedono (scarico dinamico).
+  Future<void> recapMantieni(int settimana, String fatica) async {
     final piano = stato.piano!;
+    final scaricoPrima = prossimoScarico(piano, settimana);
     salvaRecap(piano, datiRecap(piano, settimana), fatica: fatica, scelta: 'mantieni');
     stato.modificato(subito: true);
-    _avviso('Si continua con il piano: settimana ${settimana + 1}!');
+    Json? nuovo;
+    try {
+      final m = await Motore.carica();
+      nuovo = m.riprogrammaScarico(copia(piano), dalla: settimana + 1, volumePct: volumiFatti(piano, settimana + 1), fatica: fatica);
+    } catch (_) {
+      nuovo = null; // se il motore non ce la fa il piano resta com'è
+    }
+    if (nuovo != null) {
+      await stato.adatta(nuovo);
+      final dopo = prossimoScarico(nuovo, settimana);
+      if (dopo == null) {
+        _avviso('Hai già scaricato abbastanza: niente scarico fino alla fine del piano.');
+      } else if (scaricoPrima == null || dopo < scaricoPrima) {
+        _avviso('Ti serve recuperare: scarico anticipato alla settimana $dopo.');
+      } else {
+        _avviso('Settimana leggera = mezzo scarico: lo scarico si sposta alla settimana $dopo.');
+      }
+    } else {
+      _avviso('Si continua con il piano: settimana ${settimana + 1}!');
+    }
   }
 
   Future<void> recapAdatta(int settimana, String fatica) async {
     final piano = stato.piano!;
     salvaRecap(piano, datiRecap(piano, settimana), fatica: fatica, scelta: 'adatta');
     stato.modificato(subito: true);
-    await nuovoCiclo(daSettimana: settimana);
+    await adatta(dalla: settimana + 1, fatica: fatica);
+  }
+
+  /// Adatta lo stesso piano dalla settimana [dalla] (dall'ultima settimana si passa al ciclo successivo).
+  Future<void> adatta({int? dalla, String? fatica}) async {
+    final piano = stato.piano;
+    if (piano == null) return;
+    final sett = settimanePiano(piano);
+    dalla ??= (settimanaInCorso(piano) ?? sett.last.$1) + 1;
+    if (dalla > sett.last.$1) return nuovoCiclo(daSettimana: dalla - 1);
+    await stato.salvaOra();
+    if (!mounted) return;
+    final fatto = await Navigator.of(context).push<bool>(MaterialPageRoute(
+      builder: (_) => PaginaAdatta(piano: piano, dalla: dalla!, fatica: fatica ?? faticaSettimana(piano, dalla - 1), onAdattato: stato.adatta),
+    ));
+    if (fatto == true && mounted) {
+      setState(() => tab = 0);
+      final a = ((stato.piano?['adattamenti'] as List?) ?? const []).lastOrNull as Map?;
+      _avviso(a?['tipo'] == 'ponte' ? 'Settimana ponte pronta: poi si torna al piano!' : 'Piano adattato dalla settimana $dalla!');
+    }
+  }
+
+  Future<void> annullaAdattamento() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: const Text('Annullare l\'adattamento?'),
+        content: const Text('Torni al piano com\'era prima dell\'ultimo adattamento. Il diario delle settimane fatte resta.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c, false), child: const Text('No')),
+          FilledButton(onPressed: () => Navigator.pop(c, true), child: const Text('Annulla adattamento')),
+        ],
+      ),
+    );
+    if (ok == true) {
+      await stato.annullaAdattamento();
+      _avviso('Adattamento annullato: piano di prima ripristinato.');
+    }
   }
 
   Future<void> ricomincia() async {
@@ -317,13 +417,15 @@ class _HomeState extends State<Home> with WidgetsBindingObserver {
         actions: [
           PopupMenuButton<String>(
             onSelected: (v) => switch (v) {
-              'adatta' => nuovoCiclo(daSettimana: settimanaInCorso(piano)),
+              'adatta' => adatta(),
+              'annulla' => annullaAdattamento(),
               'importa' => importa(),
               'ricomincia' => ricomincia(),
               _ => esportaPiano(),
             },
             itemBuilder: (_) => [
               if (settimanaInCorso(piano) != null) const PopupMenuItem(value: 'adatta', child: Text('Adatta il piano da qui')),
+              if (stato.puoAnnullare) const PopupMenuItem(value: 'annulla', child: Text('Annulla l\'ultimo adattamento')),
               const PopupMenuItem(value: 'esporta', child: Text('Esporta JSON (copia o webapp)')),
               const PopupMenuItem(value: 'importa', child: Text('Importa un piano')),
               const PopupMenuItem(value: 'ricomincia', child: Text('Ricomincia da capo')),
@@ -422,7 +524,7 @@ class TabPiano extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
           child: Text(
-              'Settimana ${w.key}${w.value.first.tipo == 'scarico' ? ' · scarico' : ''}'
+              'Settimana ${w.key}${w.value.first.tipo == 'scarico' ? ' · scarico' : ''}${w.value.first.ponte ? ' · ponte' : ''}'
               '${recapFatti[w.key] != null ? ' · ${recapFatti[w.key]!['fatica']}' : ''}',
               style: Theme.of(context).textTheme.titleSmall?.copyWith(color: Theme.of(context).colorScheme.primary)),
         ),

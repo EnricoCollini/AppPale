@@ -102,7 +102,15 @@ void main() {
     await tocca(tester, find.text('NORMALE'));
     await foto(tester, '12-recap');
     await tocca(tester, find.text('ADATTA'));
-    await attendi(tester, find.text('SOLLEVATE'));
+    await attendi(tester, find.text('ANTEPRIMA · SETTIMANA 2'));
     await foto(tester, '13-adatta');
+    await tester.scrollUntilVisible(find.text('CONFERMA ▶'), 300, scrollable: find.byType(Scrollable).first);
+    await tester.pumpAndSettle();
+    await foto(tester, '14-anteprima');
+    await tester.dragUntilVisible(find.text('SOLO 1 SETTIMANA'), find.byType(ListView), const Offset(0, 300));
+    await tocca(tester, find.text('SOLO 1 SETTIMANA'));
+    await tester.dragUntilVisible(find.text('CONFERMA ▶'), find.byType(ListView), const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await foto(tester, '15-ponte');
   });
 }

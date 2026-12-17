@@ -178,7 +178,9 @@ int rirSettimana(DatiMotore db, int k, int nCarico, int livello, Map slot, Map p
   if (livello == 1) {
     rir = (db.c('RIR_PRINCIPIANTE') as List)[math.min(k, 3)] as int;
   } else {
-    rir = ((db.m('RIR_SETTIMANE')['$nCarico'] as List)[k]) as int;
+    // blocchi irregolari (piano adattato): tabella da 4 e ultima voce oltre la fine
+    final tab = (db.m('RIR_SETTIMANE')['$nCarico'] ?? db.m('RIR_SETTIMANE')['4']) as List;
+    rir = tab[math.min(k, tab.length - 1)] as int;
     if ((slot['ruolo'] == 'isolamento' || slot['ruolo'] == 'core') && k >= 2 && livello >= 3) rir = math.max(0, rir - 1);
   }
   final e = slot['esercizio'] as Map;
@@ -529,6 +531,17 @@ class Generatore {
       final eid = mantieni[sl['chiave']] as String?;
       Json? e = eid != null ? db.get(eid) : null;
       if (e != null && (sel.esclusi.contains(e['id']) || scelteSeduta.any((x) => x['id'] == e!['id']))) e = null;
+      if (e == null && sl['ruolo'] == 'principale') {
+        // piano adattato con un altro split: gli esercizi principali passano
+        // al giorno che ha lo stesso schema di movimento
+        for (final alt in (((ctxCont['principali_schema'] as Map?) ?? const {})[sl['schema']] as List?) ?? const []) {
+          final c = db.get(alt as String);
+          if (c != null && !sel.esclusi.contains(alt) && !usati.contains(alt) && !scelteSeduta.any((x) => x['id'] == alt)) {
+            e = c;
+            break;
+          }
+        }
+      }
       e ??= scegli(sl, sel, scelteSeduta, usati);
       if (e == null && sl['schema'] == 'isolamento') {
         sl['_vuoto'] = true;
@@ -915,7 +928,8 @@ class Generatore {
         sl['serie_sett'] = <int>[];
       }
     }
-    var k = 0;
+    // piano adattato: il blocco può riprendere a metà rampa
+    var k = (blocco['k_inizio'] as int?) ?? 0;
     for (final t in tipi) {
       if (t == 'carico') {
         if (k > 0) bilancia(sedute, targetSettimana(target, bloccoIdx, k), soloAumenti: true, nuoviSlot: false, usati: usati);
@@ -961,17 +975,19 @@ class Generatore {
     }
     final g = crescitaSettimanale(db, L);
     final sett = <Json>[];
-    var k = 0;
+    final k0 = (blocco['k_inizio'] as int?) ?? 0;
+    final nRir = k0 + nCarico;
+    var k = k0;
     double? ultimoKg;
     final settimane = blocco['settimane'] as List;
     for (var i = 0; i < settimane.length; i++) {
       final w = settimane[i] as Map;
       final serie = (sl['serie_sett'] as List)[i];
       if (w['tipo'] == 'carico') {
-        final rir = rirSettimana(db, k, nCarico, L, sl, p);
+        final rir = rirSettimana(db, k, nRir, L, sl, p);
         double? kg;
         if (vero(e1)) {
-          final e1k = e1! * math.pow(1 + g, settimaneCaricoPrecedenti + k);
+          final e1k = e1! * math.pow(1 + g, settimaneCaricoPrecedenti + k - k0);
           kg = arrotonda(e, caricoDaE1rm(e1k, rr['min'] as num, rir));
           ultimoKg = kg;
         }
@@ -979,6 +995,10 @@ class Generatore {
         k++;
       } else {
         double? kg;
+        if (ultimoKg == null && vero(e1)) {
+          // scarico in testa al blocco (piano adattato): parte dal carico della settimana
+          ultimoKg = arrotonda(e, caricoDaE1rm(e1! * math.pow(1 + g, settimaneCaricoPrecedenti), rr['min'] as num, rirSettimana(db, k, math.max(nRir, 1), L, sl, p)));
+        }
         if (ultimoKg != null) kg = e['tipo'] == 'multiarticolare' ? arrotonda(e, ultimoKg * 0.9) : ultimoKg;
         sett.add({'settimana': w['settimana'], 'tipo': 'scarico', 'serie': serie, 'rir': db.c('RIR_SCARICO'), 'carico_kg': kg});
       }
@@ -1087,14 +1107,19 @@ class Generatore {
     avvisi.addAll(avvSplit);
     final sedute = creaSedute(sequenza);
     final usati = scegliEsercizi(sedute, ctxCont['mantieni'] as Map?);
+    // piano adattato: blocchi e posizione nella rampa li decide l'adattamento
+    final struttura = ctxCont['struttura'] as List?;
+    final blocchiDef = struttura != null
+        ? [for (final b in struttura) Map<String, dynamic>.from(b as Map)]
+        : strutturaBlocchi(settimane, L, p['obiettivo'] as String);
+    int rampa(int bIdx) => (blocchiDef[bIdx]['rampa'] as int?) ?? bIdx;
     serieIniziali(sedute);
-    bilancia(sedute, targetSettimana(target, 0, 0), usati: usati);
+    bilancia(sedute, targetSettimana(target, rampa(0), 0), usati: usati);
     riempiTempo(sedute, usati);
     bilanciaPushPull(sedute);
     controllaDurata(sedute);
     ordina(sedute);
 
-    final blocchiDef = strutturaBlocchi(settimane, L, p['obiettivo'] as String);
     final blocchi = <Json>[];
     var settimaneCarico = 0;
     final storico = {for (final s in sedute) for (final sl in _slots(s)) (sl['esercizio'] as Map)['id'] as String};
@@ -1102,12 +1127,12 @@ class Generatore {
       final blocco = blocchiDef[bIdx];
       if (bIdx > 0) {
         ruota(sedute, storico);
-        bilancia(sedute, targetSettimana(target, bIdx, 0), usati: usati);
+        bilancia(sedute, targetSettimana(target, rampa(bIdx), 0), usati: usati);
         bilanciaPushPull(sedute);
         controllaDurata(sedute);
         ordina(sedute);
       }
-      final nCarico = progressioneSerie(sedute, blocco, bIdx, usati);
+      final nCarico = progressioneSerie(sedute, blocco, rampa(bIdx), usati);
       blocchi.add(esportaBlocco(sedute, blocco, nCarico, settimaneCarico, bIdx));
       settimaneCarico += nCarico;
     }

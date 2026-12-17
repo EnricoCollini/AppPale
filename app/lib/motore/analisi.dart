@@ -32,7 +32,8 @@ Json analizza(DatiMotore db, Json piano) {
   final blocchi = piano['blocchi'] as List;
   for (var bIdx = 0; bIdx < blocchi.length; bIdx++) {
     final blocco = blocchi[bIdx] as Map;
-    var kCarico = 0;
+    var kCarico = (blocco['k_inizio'] as int?) ?? 0;
+    final rampa = (blocco['rampa'] as int?) ?? bIdx;
     final settimane = blocco['settimane'] as List;
     for (var wI = 0; wI < settimane.length; wI++) {
       final w = settimane[wI] as Map;
@@ -83,7 +84,7 @@ Json analizza(DatiMotore db, Json piano) {
         };
         if (target.containsKey(g)) {
           final t = target[g] as Map;
-          final int? tgt = w['tipo'] == 'carico' ? _targetSett(t, bIdx, kCarico) : null;
+          final int? tgt = w['tipo'] == 'carico' ? _targetSett(t, rampa, kCarico) : null;
           riga.addAll({'target': tgt, 'tier': t['tier'], 'mrv': t['mrv']});
           String stato;
           if (tgt != null) {

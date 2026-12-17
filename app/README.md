@@ -9,9 +9,14 @@ L'app completa di AppPale: **onboarding**, **builder del piano dentro l'app**, d
 1. **Onboarding arcade**: Pale, un kettlebell pixel art, fa le domande del questionario della webapp una alla volta (nome, corpo, stile di vita, livello, obiettivo, giorni e durata, split, zone prioritarie, sport e focus, infortuni, durata del piano), mostra la "scheda giocatore" e genera il piano.
 2. **Piano generato sul telefono** dal motore in `lib/motore/`: è il porting in Dart di `backend/generator`, con lo stesso generatore casuale di Python. A parità di profilo e seed il piano è **identico** a quello della webapp (vedi Test).
 3. **Diario in palestra**: le schermate dell'app `mobile/` (Oggi, Piano, Progressi, swap, aggiunta esercizi, riscaldamento, card di fine seduta).
-4. **Recap di fine settimana**: quando tutte le sedute della settimana hanno un esito, in Oggi e in cima a Piano compare il recap (sedute fatte, volume fatto rispetto al previsto, tonnellate, cosa arriva la settimana dopo) con la domanda sulla fatica (fresco, normale, stanco). **Mantieni** è a un tocco; **Adatta** apre la ripianificazione da quella settimana (giorni, durata, peso, split, durata del piano).
-5. **Fine ciclo**: riepilogo (esercizi in progresso, fermi o in calo, costanza, suggerimenti) e **ciclo successivo** generato sul telefono dai carichi del diario. Lo stesso dal menu con "Adatta il piano da qui".
-6. **Import/export del JSON** restano: per una copia o per usare il piano con la webapp.
+4. **Recap di fine settimana**: quando tutte le sedute della settimana hanno un esito, in Oggi e in cima a Piano compare il recap (sedute fatte, volume fatto rispetto al previsto, tonnellate, cosa arriva la settimana dopo) con la domanda sulla fatica (fresco, normale, stanco). **Mantieni** è a un tocco (e sposta lo scarico se serve, vedi sotto); **Adatta** apre l'adattamento del piano.
+5. **Adatta il piano** (dal recap o dal menu "Adatta il piano da qui"): resta **lo stesso piano** (stesso id, stessa durata, niente promozione di livello) e cambia dalla settimana dopo:
+   - **da qui in avanti**: giorni, durata, split, infortuni, esercizi da cambiare. Le settimane fatte e il diario restano; i carichi partono dal diario; gli esercizi principali restano (con un altro split passano al giorno con lo stesso schema di movimento, es. la panca del full body va nel giorno Push); la **rampa di volume** continua da dov'era (se eri alla settimana 2 del blocco, il nuovo split parte dalla 2);
+   - **solo 1 settimana**: **settimana ponte** con 2 o 3 full body a circa un terzo del volume, ai carichi previsti, poi il piano riprende da dov'era (il piano si allunga di una settimana);
+   - prima di confermare c'è l'**anteprima** della settimana (sedute, serie per muscolo prima e dopo, prossimo scarico) con gli avvisi del documento (calo di volume col nuovo split, secondo cambio di split in tre settimane); dal menu si **annulla** l'ultimo adattamento finché non si registra una seduta nelle settimane cambiate.
+6. **Scarico dinamico**: lo scarico arriva quando serve, non a data fissa. Ogni settimana sopra l'85% del volume previsto vale 1, tra 60 e 85% vale mezza, al 60% o meno vale come scarico e azzera il contatore; la settimana ponte dimezza il contatore. Lo scarico arriva quando il contatore tocca la soglia del livello (3 da intermedio in su, 7 novizio, 11 principiante: con tutte le settimane piene è il calendario di prima). "Stanco" nel recap con un principale in stallo o in calo lo anticipa alla settimana dopo. Il controllo gira a ogni "Mantieni": se lo scarico si sposta, Pale lo dice.
+7. **Fine ciclo**: riepilogo (esercizi in progresso, fermi o in calo, costanza, suggerimenti) e **ciclo successivo** generato sul telefono dai carichi del diario.
+8. **Import/export del JSON** restano: per una copia o per usare il piano con la webapp.
 
 ## Dati nuovi nel piano JSON (facoltativi)
 
@@ -21,7 +26,19 @@ L'app completa di AppPale: **onboarding**, **builder del piano dentro l'app**, d
 "feedback": {"fatica": 3}
 ```
 
-`feedback.fatica` (scala 1-5) è il campo che il motore già usa nel ciclo successivo: con fatica 4 o più il volume riparte più basso. La webapp ignora `recap_settimane`. `volume_pct` di ogni settimana è il dato su cui si appoggerà lo scarico dinamico (settimana sotto il 60% = scarico).
+`feedback.fatica` (scala 1-5) è il campo che il motore già usa nel ciclo successivo: con fatica 4 o più il volume riparte più basso. La webapp ignora `recap_settimane`.
+
+Un piano adattato ha in più (sempre facoltativi, la webapp li ignora e il piano resta leggibile):
+
+```json
+"blocchi": [{"indice": 2, "rampa": 0, "k_inizio": 1, "pos_inizio": 1, "ponte": true,
+             "settimane": [{"settimana": 2, "tipo": "carico", "ponte": true}], ...}],
+"adattamenti": [{"settimana": 2, "data": "2026-12-17", "tipo": "adatta",
+                 "modifiche": {"metodologia": "push_pull_legs"}, "split": "push_pull_legs",
+                 "scarico_settimana": 4, "note": ["..."]}]
+```
+
+`rampa` e `k_inizio` dicono da che punto della rampa di volume riparte il blocco; `tipo` dell'adattamento è `adatta`, `ponte` o `scarico` (scarico spostato da "Mantieni"). Il volume fatto di una settimana conta le serie del diario; una seduta segnata come fatta senza serie registrate conta per intero.
 
 ## Build dell'APK sul PC (Windows)
 
@@ -69,13 +86,14 @@ python app/tool/genera_golden.py    # piani di riferimento per il test di equiva
 
 - `test/motore_golden_test.dart`: per 12 profili (livelli, split, sport, infortuni, zone, 4-8-12 settimane) il motore Dart genera lo **stesso JSON** del builder Python, più ciclo successivo e riepilogo da un diario simulato. Per una verifica più ampia: `python app/tool/genera_golden.py --casuali 120 --file /tmp/casuali.json.gz` e poi `GOLDEN=/tmp/casuali.json.gz flutter test test/motore_golden_test.dart` (120 profili casuali: tutti identici).
 - `test/arcade_test.dart`: onboarding fino al piano salvato, recap con fatica e "mantieni", ciclo successivo generato sul telefono.
+- `test/adattamento_test.dart`: cambio di split con la stessa rampa e gli stessi principali, due cambi di fila, settimana ponte, settimana fatta a metà che sposta lo scarico (l'esempio del documento: scarico dalla 4 alla 7), "stanco" con un principale fermo che lo anticipa, e i flussi in app (Mantieni che sposta lo scarico, Adatta con anteprima, conferma e annulla, settimana ponte).
 - `test/screenshot_test.dart`: schermate con i font veri, solo con `SCREENSHOT=cartella`.
 - gli altri test vengono dall'app `mobile/` (diario, swap, catalogo, preparazione).
 
 ## Prossimi passi
 
-Il recap è il punto d'ingresso dell'adattamento settimanale. Oggi "Adatta" usa la ripianificazione a metà piano già presente nel motore (nuovo ciclo dalla settimana dopo). I passi successivi, come da documento "Piano adattivo settimana per settimana":
+L'adattamento gira tutto nel motore dell'app (`lib/motore/adattamento.dart`); il builder Python non ha ancora l'equivalente, quindi i piani adattati non hanno un test di identità col backend (i piani normali sì, e non cambiano). Restano, dal documento "Piano adattivo settimana per settimana":
 
-1. `adatta_piano`: stesso piano e stessa posizione nella rampa di volume quando si cambia split o giorni;
-2. settimana ponte ("solo la prossima settimana" con meno giorni, poi ritorno al piano);
-3. scarico dinamico: contatore di fatica dalle `volume_pct` dei recap, scarico spostato o anticipato con "stanco".
+1. suggerimenti automatici nel recap (aderenza bassa due settimane di fila, due principali in stallo, ripetizioni sempre sopra il range);
+2. rientro dopo settimane saltate del tutto (carichi -5/10% e rampa dall'inizio del blocco);
+3. le soglie dello scarico dinamico vanno verificate su qualche ciclo vero.

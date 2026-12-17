@@ -8,8 +8,8 @@
 //                        "volume_pct": 96, "tonnellaggio_kg": 8120}]
 //   "feedback": {"fatica": 3}   (l'ultima fatica, scala 1-5: la usa il ciclo successivo)
 //
-// Questa è la base dell'adattamento settimanale: la volume_pct di ogni
-// settimana servirà allo scarico dinamico (sotto il 60% conta come scarico).
+// La volume_pct di ogni settimana alimenta lo scarico dinamico
+// (motore/adattamento.dart): al 60% o meno la settimana vale come scarico.
 
 import 'diario.dart';
 
@@ -71,12 +71,7 @@ DatiRecap datiRecap(Json piano, int settimana) {
   final cal = calendario(piano).where((a) => a.settimana == settimana).toList();
   final sett = settimanePiano(piano);
   final i = sett.indexWhere((w) => w.$1 == settimana);
-  final perGruppo = seriePerGruppo(piano, settimana);
-  var pian = 0.0, fatte = 0.0;
-  for (final v in perGruppo.values) {
-    pian += v.pianificate;
-    fatte += v.fatte;
-  }
+  final (pian, fatte) = serieSettimana(piano, settimana);
   return DatiRecap(
     settimana: settimana,
     tipo: i >= 0 ? sett[i].$2 : 'carico',
@@ -89,6 +84,50 @@ DatiRecap datiRecap(Json piano, int settimana) {
     ultima: i == sett.length - 1,
   );
 }
+
+/// Serie previste e fatte nella settimana. Una seduta segnata come completata
+/// senza serie nel diario conta come fatta per intero (non tutti registrano i kg).
+(double, double) serieSettimana(Json piano, int settimana) {
+  var pian = 0.0, fatte = 0.0;
+  for (final a in calendario(piano).where((a) => a.settimana == settimana)) {
+    var p = 0.0, f = 0.0;
+    var registrata = false;
+    for (final ex in esercizi(a.seduta)) {
+      p += numero(prescrizione(ex, settimana)['serie']) ?? 0;
+      final v = voceDiario(ex, settimana);
+      if (v != null && serieVoce(v).isNotEmpty) {
+        registrata = true;
+        f += serieVoce(v).length;
+      }
+    }
+    if (!registrata && esitoSeduta(a.seduta, settimana) == 'completata') f = p;
+    pian += p;
+    fatte += f;
+  }
+  return (pian, fatte);
+}
+
+/// % del volume previsto fatta in ogni settimana prima di [dalla] (per lo scarico dinamico).
+Map<int, int> volumiFatti(Json piano, int dalla) => {
+      for (final (n, _) in settimanePiano(piano))
+        if (n < dalla)
+          n: () {
+            final (p, f) = serieSettimana(piano, n);
+            return p <= 0 ? 100 : (f / p * 100).round();
+          }()
+    };
+
+/// Prossima settimana di scarico dopo [settimana] (null se non ce n'è).
+int? prossimoScarico(Json piano, int settimana) {
+  for (final (n, t) in settimanePiano(piano)) {
+    if (n > settimana && t == 'scarico') return n;
+  }
+  return null;
+}
+
+/// La fatica detta nel recap della settimana (null se non c'è recap).
+String? faticaSettimana(Json piano, int settimana) =>
+    recapSalvati(piano).where((r) => intero(r['settimana']) == settimana).firstOrNull?['fatica']?.toString();
 
 /// Salva il recap della settimana e la fatica (anche in feedback, per il ciclo dopo).
 void salvaRecap(Json piano, DatiRecap d, {required String fatica, required String scelta, String? data}) {

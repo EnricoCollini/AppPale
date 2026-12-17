@@ -4,6 +4,7 @@
 
 import 'package:flutter/services.dart';
 
+import 'adattamento.dart' as adattamento;
 import 'continuazione.dart' as continuazione;
 import 'dati.dart';
 import 'planner.dart';
@@ -36,6 +37,19 @@ class Motore {
   Json riepilogo(Json piano) => riepilogoCiclo(db, piano);
 
   int settimanaRaggiunta(Json piano) => continuazione.settimanaRaggiunta(piano);
+
+  /// Stesso piano, rigenerato dalla settimana [dalla]: carichi dal diario,
+  /// stessa rampa, scarico dal contatore di fatica (vedi adattamento.dart).
+  Json adatta(Json piano,
+          {required int dalla, Map? modifiche, bool soloProssima = false, Map<int, int> volumePct = const {}, String? fatica, int? seed}) =>
+      adattamento.adattaPiano(db, piano,
+          dalla: dalla, modifiche: modifiche, soloProssima: soloProssima, volumePct: volumePct, fatica: fatica, seed: seed);
+
+  /// Dopo "mantieni": il piano con lo scarico spostato, o null se non cambia.
+  Json? riprogrammaScarico(Json piano, {required int dalla, Map<int, int> volumePct = const {}, String? fatica}) =>
+      adattamento.riprogrammaScarico(db, piano, dalla: dalla, volumePct: volumePct, fatica: fatica);
+
+  double sogliaScarico(int livello) => adattamento.sogliaScarico(livello);
 
   // --------------------------------------------------------- etichette
   Map<String, String> _nomi(String tabella) => {for (final e in db.m(tabella).entries) e.key: e.value.toString()};

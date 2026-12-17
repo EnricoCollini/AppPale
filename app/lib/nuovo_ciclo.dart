@@ -308,7 +308,12 @@ class _CardRecapState extends State<CardRecap> {
   @override
   Widget build(BuildContext context) {
     final d = datiRecap(widget.piano, widget.settimana);
-    final prossima = d.prossimaScarico ? 'La prossima è una settimana di scarico: meno serie e carichi più leggeri.' : 'La prossima settimana si sale un po\' di volume.';
+    final scarico = prossimoScarico(widget.piano, d.settimana);
+    final prossima = d.prossimaScarico
+        ? 'La prossima è una settimana di scarico: meno serie e carichi più leggeri.'
+        : 'La prossima settimana si sale un po\' di volume. '
+            '${scarico == null ? 'Niente scarico fino alla fine del piano.' : 'Scarico previsto alla settimana $scarico'}'
+            '${scarico == null ? '' : ': si sposta se il volume fatto o la fatica lo chiedono.'}';
     return Riquadro(
       accento: Arcade.giallo,
       margin: const EdgeInsets.fromLTRB(16, 12, 16, 8),

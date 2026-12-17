@@ -50,6 +50,29 @@ class Archivio {
     if (await f.exists()) await f.rename((await _file('piano.archiviato.json')).path);
     final bak = await _file('piano.bak.json');
     if (await bak.exists()) await bak.delete();
+    await cancellaPrimaAdattamento();
+  }
+
+  /// Il piano com'era prima dell'ultimo adattamento, per "annulla".
+  Future<void> salvaPrimaAdattamento(Json piano) async {
+    await _coda.catchError((_) {});
+    await (await _file('piano.prima_adattamento.json')).writeAsString(jsonEncode(piano), flush: true);
+  }
+
+  Future<Json?> caricaPrimaAdattamento() async {
+    final f = await _file('piano.prima_adattamento.json');
+    if (!await f.exists()) return null;
+    try {
+      final d = jsonDecode(await f.readAsString());
+      return sembraUnPiano(d) ? d as Json : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> cancellaPrimaAdattamento() async {
+    final f = await _file('piano.prima_adattamento.json');
+    if (await f.exists()) await f.delete();
   }
 
   /// Prima di sostituire il piano con uno nuovo ne tiene una copia.

@@ -98,6 +98,9 @@ class Allenamento {
   final String tipo; // carico | scarico
   String get nome => seduta['nome']?.toString() ?? 'Seduta';
   String get chiave => '${seduta['seduta_id']}@$settimana';
+
+  /// Settimana ponte (piano adattato "solo per una settimana").
+  bool get ponte => settimaneBlocco(blocco).any((w) => intero(w['settimana']) == settimana && w['ponte'] == true);
 }
 
 /// Tutte le sedute del piano, nell'ordine in cui vanno fatte.
