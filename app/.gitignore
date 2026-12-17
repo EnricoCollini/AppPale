@@ -49,3 +49,8 @@ app.*.map.json
 
 # configurazione Firebase del progetto: resta sul PC di chi compila
 android/app/google-services.json
+
+# chiave di firma per Google Play: mai nel repo
+android/key.properties
+*.jks
+*.keystore

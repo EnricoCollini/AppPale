@@ -514,4 +514,8 @@ Azione decidi({required Json? locale, required CopiaCloud? remoto, required Stat
   return Azione.conflitto;
 }
 
+/// Pagine pubbliche (GitHub Pages del repo).
+const urlPrivacy = 'https://enricocollini.github.io/AppPale/privacy.html';
+const urlEliminaAccount = 'https://enricocollini.github.io/AppPale/elimina-account.html';
+
 String adessoUtc() => DateTime.now().toUtc().toIso8601String();

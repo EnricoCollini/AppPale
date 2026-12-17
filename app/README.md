@@ -87,6 +87,21 @@ cd app
 firebase deploy --only firestore:rules
 ```
 
+## Pubblicazione su Google Play
+
+- **Firma**: la release si firma con la chiave in `android/key.properties` (fuori dal repo, come il file `.jks`). Senza il file si firma con la chiave debug, come prima. Esempio di `android/key.properties`:
+
+```
+storeFile=C:/Users/TUONOME/apppale-upload.jks
+storePassword=...
+keyAlias=upload
+keyPassword=...
+```
+
+- **Build per lo store**: `flutter build appbundle --release` → `build\app\outputs\bundle\release\app-release.aab`. A ogni nuova versione si alza il numero dopo il `+` in `pubspec.yaml` (`version: 1.0.0+1`).
+- **Pagine pubbliche** (GitHub Pages dalla cartella `docs/` di main): `privacy.html` e `elimina-account.html`.
+- **Grafica dello store**: `play/` (icona 512, feature graphic 1024 × 500, schermate 1080 × 1920). Si rigenerano con `python tool/grafica_play.py` e `PLAY=play flutter test test/play_test.dart`.
+
 ## Motore del builder
 
 ```
