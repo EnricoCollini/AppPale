@@ -4,6 +4,7 @@
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'cloud.dart';
 import 'diario.dart';
@@ -301,7 +302,11 @@ class _PaginaProfiloState extends State<PaginaProfilo> {
           icon: const Icon(Icons.logout),
           label: const Text('ESCI'),
         ),
-        const SizedBox(height: 24),
+        TextButton(
+          onPressed: () => launchUrl(Uri.parse(urlPrivacy), mode: LaunchMode.externalApplication),
+          child: const Text('Informativa sulla privacy'),
+        ),
+        const SizedBox(height: 16),
         TextButton(
           onPressed: lavoro ? null : _elimina,
           child: const Text('Elimina account e tutti i miei dati', style: TextStyle(color: Arcade.rosso)),

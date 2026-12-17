@@ -2,9 +2,11 @@
 // dimenticata) o Google. Senza account l'app non parte.
 
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import 'cloud.dart';
 import 'mascotte.dart';
+import 'onboarding.dart' show AvvisoSalute;
 import 'sprite.dart';
 import 'tema.dart';
 
@@ -189,6 +191,12 @@ class _PaginaAccessoState extends State<PaginaAccesso> {
                     'Piano e diario si salvano sul tuo account: li ritrovi se cambi telefono e li cancelli quando vuoi dal profilo.',
                     textAlign: TextAlign.center,
                     style: testo.bodySmall?.copyWith(color: Arcade.muted),
+                  ),
+                  const SizedBox(height: 8),
+                  const AvvisoSalute(),
+                  TextButton(
+                    onPressed: () => launchUrl(Uri.parse(urlPrivacy), mode: LaunchMode.externalApplication),
+                    child: const Text('Informativa sulla privacy'),
                   ),
                 ]),
               ),

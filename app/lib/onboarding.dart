@@ -187,6 +187,7 @@ class _OnboardingState extends State<Onboarding> {
               if (errore != null)
                 Riquadro(accento: Arcade.rosso, child: Text('Non riesco a creare il piano: $errore')),
               if (m == null) const Center(child: CircularProgressIndicator()) else d.contenuto(context, m),
+              if (passo == domande.length - 1) ...[const SizedBox(height: 16), const AvvisoSalute()],
             ]),
           ),
           Container(
@@ -620,9 +621,24 @@ class _SchermataTitolo extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.all(24),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+        // sui telefoni bassi si scorre, sugli altri gli spazi restano elastici
+        child: LayoutBuilder(
+          builder: (context, vincoli) => SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: ConstrainedBox(
+              constraints: BoxConstraints(minHeight: vincoli.maxHeight - 48),
+              child: IntrinsicHeight(
+                child: _contenuto(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _contenuto() {
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
             const Spacer(),
             Text('APPPALE',
                 textAlign: TextAlign.center,
@@ -640,6 +656,8 @@ class _SchermataTitolo extends StatelessWidget {
               'Il tuo piano di allenamento, costruito sul telefono e adattato settimana dopo settimana.',
               textAlign: TextAlign.center,
             ),
+            const SizedBox(height: 12),
+            const AvvisoSalute(),
             const Spacer(),
             Lampeggiante(child: Text('PREMI START', textAlign: TextAlign.center, style: Arcade.titolo(11))),
             const SizedBox(height: 12),
@@ -652,10 +670,7 @@ class _SchermataTitolo extends StatelessWidget {
               const SizedBox(height: 8),
               TextButton(onPressed: onImporta, child: const Text('HO GIÀ UN PIANO JSON')),
             ],
-          ]),
-        ),
-      ),
-    );
+          ]);
   }
 }
 
@@ -804,5 +819,20 @@ class _Stat extends StatelessWidget {
             Text(etichetta, style: Arcade.titolo(6, color: Arcade.muted)),
           ]),
         ),
+      );
+}
+
+/// Avviso sulla salute (richiesto per le app di fitness su Google Play).
+class AvvisoSalute extends StatelessWidget {
+  const AvvisoSalute({super.key});
+
+  static const testo = 'AppPale non è un dispositivo medico e non sostituisce il parere di un medico o di un professionista. '
+      'Se hai problemi di salute, infortuni o dubbi, chiedi al medico prima di allenarti. Fermati se senti dolore.';
+
+  @override
+  Widget build(BuildContext context) => Text(
+        testo,
+        textAlign: TextAlign.center,
+        style: Theme.of(context).textTheme.bodySmall?.copyWith(color: Arcade.muted),
       );
 }
