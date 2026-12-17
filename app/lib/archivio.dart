@@ -1,0 +1,58 @@
+// Salvataggio del piano sul telefono: un file JSON nella cartella dell'app.
+// Scrittura atomica (file temporaneo + rename) e copia del piano precedente,
+// così un crash a metà salvataggio non perde il diario.
+
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:path_provider/path_provider.dart';
+
+import 'diario.dart';
+
+class Archivio {
+  Archivio([this._cartella]);
+  Directory? _cartella;
+
+  Future<Directory> _dir() async => _cartella ??= await getApplicationDocumentsDirectory();
+  Future<File> _file(String nome) async => File('${(await _dir()).path}/$nome');
+
+  Future<Json?> carica() async {
+    for (final nome in ['piano.json', 'piano.bak.json']) {
+      final f = await _file(nome);
+      if (!await f.exists()) continue;
+      try {
+        final d = jsonDecode(await f.readAsString());
+        if (sembraUnPiano(d)) return d as Json;
+      } catch (_) {
+        // file rovinato: si prova la copia
+      }
+    }
+    return null;
+  }
+
+  Future<void> _coda = Future.value();
+
+  /// I salvataggi vanno in fila: due scritture insieme non si pestano i piedi.
+  Future<void> salva(Json piano) {
+    final testo = jsonEncode(piano); // fotografia del piano adesso
+    return _coda = _coda.catchError((_) {}).then((_) async {
+      final tmp = await _file('piano.tmp.json');
+      await tmp.writeAsString(testo, flush: true);
+      await tmp.rename((await _file('piano.json')).path);
+    });
+  }
+
+  /// Prima di sostituire il piano con uno nuovo ne tiene una copia.
+  Future<void> copiaDiSicurezza() async {
+    final f = await _file('piano.json');
+    if (await f.exists()) await f.copy((await _file('piano.bak.json')).path);
+  }
+}
+
+/// Il JSON da esportare per la webapp (indentato come quello che scarica la webapp).
+String esporta(Json piano) => const JsonEncoder.withIndent('  ').convert(piano);
+
+String nomeFileEsportazione(Json piano) {
+  final id = (piano['id'] ?? 'piano').toString();
+  return 'piano-${id.length > 8 ? id.substring(0, 8) : id}-diario-${oggiIso()}.json';
+}
