@@ -2,7 +2,7 @@
 
 L'app completa di AppPale: **onboarding**, **builder del piano dentro l'app**, diario in palestra, **recap di fine settimana** e **ciclo successivo** generato sul telefono. Funziona offline: niente PC, niente server.
 
-È una cartella nuova, separata da `mobile/` (l'app diario che importa il JSON dalla webapp) e dalla webapp: quelle restano com'erano. Ha un altro applicationId (`it.apppale.app`, nome "AppPale Arcade"), quindi si installa **accanto** all'app attuale senza toccarne i dati.
+È una cartella nuova, separata da `mobile/` (l'app diario che importa il JSON dalla webapp) e dalla webapp: quelle restano com'erano. Ha un altro applicationId (`it.apppale.com`, nome "AppPale Arcade"), quindi si installa **accanto** all'app attuale senza toccarne i dati.
 
 ## Cosa fa
 
@@ -77,7 +77,7 @@ Le build senza `google-services.json` (e i test) partono senza accesso e funzion
 Cosa serve:
 
 1. `google-services.json` del progetto Firebase `paleapp-405ec` in `app\android\app\`. **Non è nel repo** (il repo è pubblico; è in `.gitignore`).
-2. In Firebase → Authentication: provider **Email/Password** e **Google** attivi, e lo SHA-1 della chiave che firma l'APK registrato nell'app Android `it.apppale.app` (dopo averlo aggiunto va riscaricato `google-services.json`).
+2. In Firebase → Authentication: provider **Email/Password** e **Google** attivi, e lo SHA-1 della chiave che firma l'APK registrato nell'app Android `it.apppale.com` (dopo averlo aggiunto va riscaricato `google-services.json`).
 3. Le regole di Firestore in `firestore.rules`: ognuno legge e scrive solo `utenti/{suo uid}`, il resto è chiuso. Per pubblicarle: console Firebase → Firestore Database → Regole → incolla il file → Pubblica. Oppure da riga di comando:
 
 ```powershell

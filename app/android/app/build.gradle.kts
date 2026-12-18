@@ -15,7 +15,7 @@ val keyProperties = Properties().apply {
 val firmaPlay = keyProperties.getProperty("storeFile") != null
 
 android {
-    namespace = "it.apppale.app"
+    namespace = "it.apppale.com"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -25,7 +25,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "it.apppale.app"
+        applicationId = "it.apppale.com"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
