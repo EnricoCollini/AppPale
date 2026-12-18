@@ -234,9 +234,12 @@ class CloudFirebase implements Cloud {
     } on FirebaseAuthException catch (e) {
       throw ErroreCloud(messaggioAccesso(e.code, e.message));
     } on GoogleSignInException catch (e) {
-      throw ErroreCloud(e.code == GoogleSignInExceptionCode.clientConfigurationError || '${e.description}'.contains('serverClientId')
-          ? 'Accesso con Google non configurato: serve il google-services.json scaricato dopo aver attivato Google in Firebase.'
-          : 'Accesso con Google non riuscito (${e.code.name}).');
+      throw ErroreCloud(messaggioGoogle(e.code.name, e.description));
+    } on ErroreCloud {
+      rethrow;
+    } catch (e) {
+      // qualunque altra cosa (canale nativo, rete): mai un errore muto
+      throw ErroreCloud('Accesso non riuscito: $e');
     }
   }
 
@@ -247,7 +250,9 @@ class CloudFirebase implements Cloud {
       if (idToken == null) throw const ErroreCloud('Google non ha dato il token di accesso.');
       return GoogleAuthProvider.credential(idToken: idToken);
     } on GoogleSignInException catch (e) {
-      if (e.code == GoogleSignInExceptionCode.canceled) return null;
+      // annullato davvero dalla persona (nessun dettaglio): niente credenziale.
+      // Con un dettaglio ("[16] Account reauth failed") è Google che rifiuta l'app.
+      if (e.code == GoogleSignInExceptionCode.canceled && (e.description ?? '').trim().isEmpty) return null;
       rethrow;
     }
   }
@@ -265,7 +270,7 @@ class CloudFirebase implements Cloud {
   @override
   Future<Account?> accediGoogle() => _protetto(() async {
         final cred = await _credenzialeGoogle();
-        if (cred == null) return null;
+        if (cred == null) throw const ErroreCloud('Accesso con Google annullato.');
         final r = await _auth.signInWithCredential(cred);
         _registraProfilo(r.user);
         return _daUtente(r.user);
@@ -460,10 +465,30 @@ class _Inviato {
   final Map<String, int> sedute;
 }
 
+/// Errori di Google Sign-In in italiano. Su Android un'app non autorizzata
+/// (impronta SHA-1 della firma non registrata in Firebase, o json vecchio)
+/// arriva come "canceled" con il dettaglio "[16] Account reauth failed".
+String messaggioGoogle(String codice, String? dettaglio) {
+  final d = (dettaglio ?? '').trim();
+  const configurazione = 'Google non riconosce questa versione dell\'app. Va aggiunta in Firebase l\'impronta SHA-1 '
+      'della firma (per l\'app scaricata da Play: quella di "Firma dell\'app" in Play Console), poi riprova tra qualche minuto.';
+  if (codice == 'clientConfigurationError' || codice == 'providerConfigurationError' || d.contains('serverClientId')) {
+    return 'Accesso con Google non configurato: serve il google-services.json scaricato dopo aver attivato Google in Firebase.';
+  }
+  if (codice == 'canceled') {
+    return d.isEmpty ? 'Accesso con Google annullato.' : '$configurazione\n(dettaglio: $d)';
+  }
+  if (codice == 'interrupted') return 'Accesso con Google interrotto: riprova.';
+  if (codice == 'uiUnavailable') return 'Non riesco ad aprire la scelta dell\'account Google: riprova.';
+  return 'Accesso con Google non riuscito ($codice${d.isEmpty ? '' : ': $d'}).';
+}
+
 /// Messaggi di Firebase Auth in italiano.
 String messaggioAccesso(String codice, [String? altro]) => switch (codice) {
       'invalid-email' => 'L\'email non è scritta bene.',
-      'user-not-found' || 'wrong-password' || 'invalid-credential' || 'INVALID_LOGIN_CREDENTIALS' => 'Email o password sbagliate.',
+      'user-not-found' => 'Non c\'è un account con questa email: tocca NUOVO ACCOUNT per crearlo.',
+      'wrong-password' || 'invalid-credential' || 'INVALID_LOGIN_CREDENTIALS' =>
+        'Email o password sbagliate. Se non hai ancora un account, tocca NUOVO ACCOUNT; se l\'hai creato con Google, usa ENTRA CON GOOGLE.',
       'email-already-in-use' => 'C\'è già un account con questa email: entra, o recupera la password.',
       'weak-password' => 'Password troppo debole: almeno 6 caratteri.',
       'user-disabled' => 'Questo account è stato disattivato.',

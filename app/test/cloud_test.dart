@@ -178,6 +178,13 @@ void main() {
     });
   });
 
+  test('errori di Google sempre con un messaggio', () {
+    expect(messaggioGoogle('canceled', null), 'Accesso con Google annullato.');
+    expect(messaggioGoogle('canceled', '[16] Account reauth failed.'), contains('impronta SHA-1'));
+    expect(messaggioGoogle('clientConfigurationError', null), contains('google-services.json'));
+    expect(messaggioGoogle('unknownError', 'boh'), contains('boh'));
+  });
+
   group('chi vince tra telefono e cloud', () {
     final a = comeJson(pianoDiProva());
     final b = comeJson(pianoDiProva())..['avvisi'] = ['altro'];
@@ -218,7 +225,7 @@ void main() {
     expect(find.text('START ▶'), findsNothing);
 
     await entra(tester, 'e@example.com', 'sbagliata');
-    expect(find.text('Email o password sbagliate.'), findsOneWidget);
+    expect(find.textContaining('Email o password sbagliate.'), findsOneWidget);
 
     await tocca(tester, find.text('Password dimenticata?'));
     await tester.pumpAndSettle();
